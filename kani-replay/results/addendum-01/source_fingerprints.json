@@ -1,0 +1,154 @@
+{
+  "upstream": {
+    "exact_predecessor": {
+      "commit": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "commit_timestamp": "2026-07-19T20:16:43+00:00",
+      "toolchain_toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-11-25\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]\n",
+      "kani_config_toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"d4df833c8f8f18e632e7b0a7945bb2161f708990\"\n",
+      "function_sha256": {
+        "mod_inv_function": "35c5bc0a0ca7b84205f7932656a7977243ebd97e0574c52c945fe2d44fdad1bd",
+        "align_offset_body_except_mod_inv": "a29a975894e3c1134ceea9fbf0f1d0282511a338df6eecc0f72b0f85dbcea475",
+        "const_ptr_align_offset": "12aa1bf071e59c62322b5ab345975e9f60b4eb097059059ff81c9be120095f21",
+        "mut_ptr_align_offset": "0aad3225e791f785350e72885c70563f5e8e48cb653806a9e468bf5ac774d65b",
+        "slice_align_to": "38394f129cf389381904f8fea0ae93d1d1059f79b4a8505a540992907e485706",
+        "slice_align_to_mut": "79bc07c28c34e853de5c1bbc49ebb8f27b4e8837109fc51c6a15eef97565ec27"
+      },
+      "verification_modules_sha256": {
+        "ptr": "d62ec6313ef038dc39f39df1130081e5513b9e72f21d3d809023a0973066d7dc",
+        "slice": "19d2622a1d6da8deee95f0d3b99feee648e32b1e9fd4238e86ac20106231abbe"
+      },
+      "sentinel_invocation_lines": [
+        "    gen_align_to_harnesses!(align_to_from_u16, u16);"
+      ],
+      "mod_inv_attributes": [
+        "#[safety::requires(m.is_power_of_two())]",
+        "#[safety::requires(x < m)]",
+        "#[safety::requires(x % 2 != 0)]",
+        "#[cfg_attr(not(kani),",
+        "safety::ensures(|result| wrapping_mul(*result, x) % m == 1))]"
+      ],
+      "build_script_sha256": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+      "workflows_sha256": "0e6182925e57110ca97a3e41d4f655e1af0fcb5fe6d7ac24caf195b6ed71e3b8",
+      "safety_kani_adapter_sha256": "43fbdd23ae200765be957c3fb8f91211538f32413c4607e7c03a5b43d5916b08",
+      "marker_internal_attributes": {
+        "rustc_do_not_implement_via_object": 9
+      }
+    },
+    "exact_pr_head": {
+      "commit": "987d76cf28b9bfceb680cb21ba3074f20ae10504",
+      "commit_timestamp": "2026-08-03T16:37:38+00:00",
+      "toolchain_toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-11-25\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]\n",
+      "kani_config_toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"d4df833c8f8f18e632e7b0a7945bb2161f708990\"\n",
+      "function_sha256": {
+        "mod_inv_function": "35c5bc0a0ca7b84205f7932656a7977243ebd97e0574c52c945fe2d44fdad1bd",
+        "align_offset_body_except_mod_inv": "a29a975894e3c1134ceea9fbf0f1d0282511a338df6eecc0f72b0f85dbcea475",
+        "const_ptr_align_offset": "12aa1bf071e59c62322b5ab345975e9f60b4eb097059059ff81c9be120095f21",
+        "mut_ptr_align_offset": "0aad3225e791f785350e72885c70563f5e8e48cb653806a9e468bf5ac774d65b",
+        "slice_align_to": "38394f129cf389381904f8fea0ae93d1d1059f79b4a8505a540992907e485706",
+        "slice_align_to_mut": "79bc07c28c34e853de5c1bbc49ebb8f27b4e8837109fc51c6a15eef97565ec27"
+      },
+      "verification_modules_sha256": {
+        "ptr": "d62ec6313ef038dc39f39df1130081e5513b9e72f21d3d809023a0973066d7dc",
+        "slice": "19d2622a1d6da8deee95f0d3b99feee648e32b1e9fd4238e86ac20106231abbe"
+      },
+      "sentinel_invocation_lines": [
+        "    gen_align_to_harnesses!(align_to_from_u16, u16);"
+      ],
+      "mod_inv_attributes": [
+        "#[safety::requires(m.is_power_of_two())]",
+        "#[safety::requires(x < m)]",
+        "#[safety::requires(m == 1 || x % 2 != 0)]",
+        "#[cfg_attr(not(kani),",
+        "safety::ensures(|result| wrapping_mul(*result, x) % m == 1 % m))]"
+      ],
+      "build_script_sha256": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+      "workflows_sha256": "0e6182925e57110ca97a3e41d4f655e1af0fcb5fe6d7ac24caf195b6ed71e3b8",
+      "safety_kani_adapter_sha256": "43fbdd23ae200765be957c3fb8f91211538f32413c4607e7c03a5b43d5916b08",
+      "marker_internal_attributes": {
+        "rustc_do_not_implement_via_object": 9
+      }
+    },
+    "matched_historical_pin": {
+      "commit": "d106d2f1dce51b510482a1dd95a45a9a3b152904",
+      "commit_timestamp": "2026-09-12T18:33:11+00:00",
+      "toolchain_toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2026-02-05\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]\n",
+      "kani_config_toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"152c6a8c875d9886a67e229247b4826d6105ccfd\"\n",
+      "function_sha256": {
+        "mod_inv_function": "35c5bc0a0ca7b84205f7932656a7977243ebd97e0574c52c945fe2d44fdad1bd",
+        "align_offset_body_except_mod_inv": "a29a975894e3c1134ceea9fbf0f1d0282511a338df6eecc0f72b0f85dbcea475",
+        "const_ptr_align_offset": "12aa1bf071e59c62322b5ab345975e9f60b4eb097059059ff81c9be120095f21",
+        "mut_ptr_align_offset": "0aad3225e791f785350e72885c70563f5e8e48cb653806a9e468bf5ac774d65b",
+        "slice_align_to": "38394f129cf389381904f8fea0ae93d1d1059f79b4a8505a540992907e485706",
+        "slice_align_to_mut": "79bc07c28c34e853de5c1bbc49ebb8f27b4e8837109fc51c6a15eef97565ec27"
+      },
+      "verification_modules_sha256": {
+        "ptr": "d62ec6313ef038dc39f39df1130081e5513b9e72f21d3d809023a0973066d7dc",
+        "slice": "19d2622a1d6da8deee95f0d3b99feee648e32b1e9fd4238e86ac20106231abbe"
+      },
+      "sentinel_invocation_lines": [
+        "    gen_align_to_harnesses!(align_to_from_u16, u16);"
+      ],
+      "mod_inv_attributes": [
+        "#[safety::requires(m.is_power_of_two())]",
+        "#[safety::requires(x < m)]",
+        "#[safety::requires(m == 1 || x % 2 != 0)]",
+        "#[cfg_attr(not(kani),",
+        "safety::ensures(|result| wrapping_mul(*result, x) % m == 1 % m))]"
+      ],
+      "build_script_sha256": "0e9e7fa85aa3cfc91f522b8928223ff030048718c633a2afcf09b44fabf1fd0c",
+      "workflows_sha256": "3091b636c4dec757633ac8176681aa58bb14c3f9423701c2b1a61409bce8574d",
+      "safety_kani_adapter_sha256": "43fbdd23ae200765be957c3fb8f91211538f32413c4607e7c03a5b43d5916b08",
+      "marker_internal_attributes": {
+        "rustc_do_not_implement_via_object": 0
+      }
+    }
+  },
+  "kani": {
+    "author_pin": {
+      "commit": "152c6a8c875d9886a67e229247b4826d6105ccfd",
+      "rust_toolchain_toml": "# Copyright Kani Contributors\n# SPDX-License-Identifier: Apache-2.0 OR MIT\n\n[toolchain]\nchannel = \"nightly-2026-02-05\"\ncomponents = [\"llvm-tools\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]\n",
+      "dependencies": "CBMC_MAJOR=\"6\"\nCBMC_MINOR=\"10\"\nCBMC_VERSION=\"6.10.0\"\n\nKISSAT_VERSION=\"4.0.1\"\n",
+      "files": {
+        "cli": {
+          "path": "kani-driver/src/call_single_file.rs",
+          "sha256": "1c956f2c418c63d8c0cc6fda785a1aec803b6e08fd3f222d8ebccefecbe9df14",
+          "anchor_line": 162
+        },
+        "selection": {
+          "path": "kani-compiler/src/kani_middle/transform/contracts.rs",
+          "sha256": "6b1ea822657b3565234461ff2ccc34cd49b123901110c385a2bfc82a8fbe7301",
+          "anchor_line": 463,
+          "contract_mode_body_sha256": "2f991ac272112a87f5bee20e367d3e6671aa8e15f3fd62a3058de579d742a247"
+        },
+        "macro": {
+          "path": "library/kani_macros/src/sysroot/contracts/mod.rs",
+          "sha256": "b1891d393767517ac01b1000e800ff2cd5f996374a65489a4a1c612da235e5ba",
+          "anchor_line": 119
+        }
+      }
+    },
+    "repository_pin": {
+      "commit": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "rust_toolchain_toml": "# Copyright Kani Contributors\n# SPDX-License-Identifier: Apache-2.0 OR MIT\n\n[toolchain]\nchannel = \"nightly-2025-11-25\"\ncomponents = [\"llvm-tools\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]\n",
+      "dependencies": "CBMC_MAJOR=\"6\"\nCBMC_MINOR=\"8\"\nCBMC_VERSION=\"6.8.0\"\n\nKISSAT_VERSION=\"4.0.1\"\n",
+      "files": {
+        "cli": {
+          "path": "kani-driver/src/call_single_file.rs",
+          "sha256": "1c956f2c418c63d8c0cc6fda785a1aec803b6e08fd3f222d8ebccefecbe9df14",
+          "anchor_line": 162
+        },
+        "selection": {
+          "path": "kani-compiler/src/kani_middle/transform/contracts.rs",
+          "sha256": "7972ef8f2ee9c60cb2b5abd45b62ef9bed0280a45bd2181af8fbcd33e461441a",
+          "anchor_line": 460,
+          "contract_mode_body_sha256": "2f991ac272112a87f5bee20e367d3e6671aa8e15f3fd62a3058de579d742a247"
+        },
+        "macro": {
+          "path": "library/kani_macros/src/sysroot/contracts/mod.rs",
+          "sha256": "b1891d393767517ac01b1000e800ff2cd5f996374a65489a4a1c612da235e5ba",
+          "anchor_line": 119
+        }
+      }
+    }
+  }
+}

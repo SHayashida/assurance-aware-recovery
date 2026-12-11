@@ -1,0 +1,185 @@
+{
+  "utc": "2026-12-09T15:41:48.227653+00:00",
+  "native_csv_sha256": "6751a6993acccee995b9ded1c8212dccdfd9ef025904194b27109b3befcaf819",
+  "native_rows": [
+    {
+      "variant_id": "O",
+      "mode": "A",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "FAIL",
+      "reason": "reported property counterexample",
+      "elapsed_s": "68.589",
+      "exit_code": "1",
+      "pre_checked": "CHECKED",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "True",
+      "failed_property_ids": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-O-A-sentinel.000001.log",
+      "log_sha256": "e8acdeef8490ee0687bbd64c48d28b37e2af07a1f97efe48106319781a01c904"
+    },
+    {
+      "variant_id": "O",
+      "mode": "B",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "UNKNOWN",
+      "reason": "missing exact harness listing",
+      "elapsed_s": "63.501",
+      "exit_code": "0",
+      "pre_checked": "SUPPRESSED_DEPENDENCY",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "False",
+      "failed_property_ids": "",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-O-B-sentinel.000001.log",
+      "log_sha256": "a0f3292d62650b65d731be25e4e60d83cffbef09257398f7581b4f5a5a40e1e4"
+    },
+    {
+      "variant_id": "GP",
+      "mode": "A",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "UNKNOWN",
+      "reason": "missing exact harness listing",
+      "elapsed_s": "69.291",
+      "exit_code": "0",
+      "pre_checked": "CHECKED",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "False",
+      "failed_property_ids": "",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-GP-A-sentinel.000001.log",
+      "log_sha256": "69b56d80b94c4e0ab7127d535f0748abb5cbd02f3829cfeaf3b930597697a59a"
+    },
+    {
+      "variant_id": "GP",
+      "mode": "B",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "UNKNOWN",
+      "reason": "missing exact harness listing",
+      "elapsed_s": "59.997",
+      "exit_code": "0",
+      "pre_checked": "SUPPRESSED_DEPENDENCY",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "False",
+      "failed_property_ids": "",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-GP-B-sentinel.000001.log",
+      "log_sha256": "921190b4f96f98d732e5c1266608e09dadb9ee92ba4ff664d8ef0c0160c8617c"
+    },
+    {
+      "variant_id": "G",
+      "mode": "A",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "UNKNOWN",
+      "reason": "missing exact harness listing",
+      "elapsed_s": "67.836",
+      "exit_code": "0",
+      "pre_checked": "CHECKED",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "False",
+      "failed_property_ids": "",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-G-A-sentinel.000001.log",
+      "log_sha256": "9716c3f9ae29f2560bb7c4e8225ade713eef330c52a3b3d460175eeb8fdd399e"
+    },
+    {
+      "variant_id": "G",
+      "mode": "B",
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "verdict": "UNKNOWN",
+      "reason": "missing exact harness listing",
+      "elapsed_s": "57.932",
+      "exit_code": "0",
+      "pre_checked": "SUPPRESSED_DEPENDENCY",
+      "post_checked": "COMPILED_OUT",
+      "target_fail": "False",
+      "failed_property_ids": "",
+      "unwind_status": "PASS",
+      "log_path": "logs/pr622-upstream-pin/622-G-B-sentinel.000001.log",
+      "log_sha256": "5f1ab29bba3fd0f1136f16fa9ad36a6bcf3cf887b3143baf64b853287085db53"
+    }
+  ],
+  "native_command_receipts": [
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:30:49.719520+00:00",
+      "ended_at": "2026-12-09T15:31:57.561093+00:00",
+      "exit_code": 0,
+      "command_id": "622-G-A-sentinel",
+      "receipt_sha256": "42b6b108d56362180a14e8343acf272f33ebf23e94618c848ec019a7aa7c7a1f"
+    },
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:31:57.573807+00:00",
+      "ended_at": "2026-12-09T15:32:55.508847+00:00",
+      "exit_code": 0,
+      "command_id": "622-G-B-sentinel",
+      "receipt_sha256": "705860d4c8d1e75e0ed78e68abd39769c90c91c4963601687e2defc1077e58cb"
+    },
+    {
+      "status": "TIMEOUT",
+      "started_at": "2026-12-09T15:20:49.691849+00:00",
+      "ended_at": "2026-12-09T15:30:49.711939+00:00",
+      "exit_code": -9,
+      "command_id": "622-G-list",
+      "receipt_sha256": "24ae6efc5d8e56f11d0deac362235d6b7af69e01067130d6996864785fb74766"
+    },
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:18:39.473438+00:00",
+      "ended_at": "2026-12-09T15:19:48.769720+00:00",
+      "exit_code": 0,
+      "command_id": "622-GP-A-sentinel",
+      "receipt_sha256": "0fbbefb472b59fb1b53b67106780204ad1f0e26a6a8c48e1a3272701df2a75f6"
+    },
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:19:48.786312+00:00",
+      "ended_at": "2026-12-09T15:20:48.789607+00:00",
+      "exit_code": 0,
+      "command_id": "622-GP-B-sentinel",
+      "receipt_sha256": "55c4779b5a805b7b077ff5120b74b70fed905c8d567e74282a021855e7830c7d"
+    },
+    {
+      "status": "TIMEOUT",
+      "started_at": "2026-12-09T15:08:39.430449+00:00",
+      "ended_at": "2026-12-09T15:18:39.465210+00:00",
+      "exit_code": -9,
+      "command_id": "622-GP-list",
+      "receipt_sha256": "4b7015b23866bf80c6b32d783c9ffd7134deef7a575f6f269cb52a96532fadeb"
+    },
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:06:26.361233+00:00",
+      "ended_at": "2026-12-09T15:07:34.956667+00:00",
+      "exit_code": 1,
+      "command_id": "622-O-A-sentinel",
+      "receipt_sha256": "5cb8f0528b8e1d511d5a7f5c1dd17bc8a293affe41f3e76057dbd77a40868518"
+    },
+    {
+      "status": "EXITED",
+      "started_at": "2026-12-09T15:07:34.988194+00:00",
+      "ended_at": "2026-12-09T15:08:38.492306+00:00",
+      "exit_code": 0,
+      "command_id": "622-O-B-sentinel",
+      "receipt_sha256": "fde88ad580290f4134e4b9d74cc221a30039aeb71682019e58b0a19ab7f8a7ef"
+    },
+    {
+      "status": "TIMEOUT",
+      "started_at": "2026-12-09T14:56:26.284359+00:00",
+      "ended_at": "2026-12-09T15:06:26.348579+00:00",
+      "exit_code": -9,
+      "command_id": "622-O-list",
+      "receipt_sha256": "6fba73f130850a71dbf287f87a2d964a5a97680efa14fd2b2671a060ff31b404"
+    },
+    {
+      "status": "RUNNING",
+      "started_at": "2026-12-09T15:32:56.362138+00:00",
+      "ended_at": null,
+      "exit_code": null,
+      "command_id": "622-P-list",
+      "receipt_sha256": "012a45d5ed17fd50e5d63072bf33e0e9e60157b0341358fc66a7dd6459443e51"
+    }
+  ],
+  "prior_addendum_01_manifest_sha256": "cd294cb7926ee282204e7a241b19871af4630c831d5dfeaabcea032d93da28ab"
+}

@@ -1,0 +1,585 @@
+$ cd /replay/results/standalone-kani-checked
+$ /work/kani/scripts/kani /replay/results/standalone-kani-checked/E.rs -Z unstable-options -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness local_caller --exact --cbmc-args --object-bits 12
+Kani Rust Verifier 0.67.0 (standalone)
+warning: crate `E` should have a snake case name
+  |
+  = help: convert the identifier to snake case: `e`
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: 1 warning emitted
+
+Checking harness local_caller...
+CBMC 6.10.0 (cbmc-6.10.0)
+CBMC version 6.10.0 (cbmc-6.10.0) 64-bit x86_64 linux
+Reading GOTO program from file /replay/results/standalone-kani-checked/E__RNvCs4j44ZqBvgar_1E12local_caller.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 12 object bits, 52 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNCNCNvCs4j44ZqBvgar_1E7mod_invs1_00B5_.0 iteration 1 file /replay/results/standalone-kani-checked/E.rs line 41 column 5 function mod_inv::{closure#3}::{closure#0} thread 0
+Unwinding loop _RNCNCNvCs4j44ZqBvgar_1E7mod_invs1_00B5_.0 iteration 2 file /replay/results/standalone-kani-checked/E.rs line 41 column 5 function mod_inv::{closure#3}::{closure#0} thread 0
+Unwinding loop _RNCNCNvCs4j44ZqBvgar_1E7mod_invs1_00B5_.0 iteration 3 file /replay/results/standalone-kani-checked/E.rs line 41 column 5 function mod_inv::{closure#3}::{closure#0} thread 0
+Runtime Symex: 0.0614788s
+size of program expression: 877 steps
+slicing removed 484 assignments
+Generated 143 VCC(s), 25 remaining after simplification
+Runtime Postprocess Equation: 0.000565709s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0514753s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000574167s
+Solving with CaDiCaL 3.0.0
+25049 variables, 126693 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00727012s
+Runtime decision procedure: 0.061621s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+25050 variables, 126694 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00302654s
+Runtime decision procedure: 0.00345129s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+25051 variables, 126695 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.00610442s
+Runtime decision procedure: 0.00622496s
+
+RESULTS:
+Check 1: mod_inv::{closure#3}::{closure#0}.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: E.rs:29:32 in function mod_inv::{closure#3}::{closure#0}
+
+Check 2: mod_inv::{closure#3}::{closure#0}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: E.rs:30:45 in function mod_inv::{closure#3}::{closure#0}
+
+Check 3: mod_inv::{closure#3}::{closure#0}.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: E.rs:30:40 in function mod_inv::{closure#3}::{closure#0}
+
+Check 4: mod_inv::{closure#3}::{closure#0}.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: E.rs:30:23 in function mod_inv::{closure#3}::{closure#0}
+
+Check 5: mod_inv::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: E.rs:14:18 in function mod_inv::{closure#1}
+
+Check 6: mod_inv::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: E.rs:14:18 in function mod_inv::{closure#0}
+
+Check 7: mod_inv::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: E.rs:14:18 in function mod_inv::{closure#2}
+
+Check 8: local_caller.cover.1
+	 - Status: SATISFIED
+	 - Description: "modulus-one caller reached"
+	 - Location: E.rs:67:5 in function local_caller
+
+Check 9: local_caller.cover.2
+	 - Status: UNSATISFIABLE
+	 - Description: "modulus-one caller returned"
+	 - Location: E.rs:69:5 in function local_caller
+
+Check 10: local_caller.assertion.1
+	 - Status: SUCCESS
+	 - Description: ""caller range""
+	 - Location: E.rs:70:5 in function local_caller
+
+Check 11: mod_inv::{closure#3}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 12: mod_inv::{closure#3}.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 13: mod_inv::{closure#3}.assertion.2
+	 - Status: FAILURE
+	 - Description: "x % 2 != 0"
+	 - Location: E.rs:16:1 in function mod_inv::{closure#3}
+
+Check 14: mod_inv::{closure#3}.assertion.3
+	 - Status: SUCCESS
+	 - Description: "x < m"
+	 - Location: E.rs:15:1 in function mod_inv::{closure#3}
+
+Check 15: mod_inv::{closure#3}.assertion.4
+	 - Status: SUCCESS
+	 - Description: "m.is_power_of_two()"
+	 - Location: E.rs:14:18 in function mod_inv::{closure#3}
+
+Check 16: mod_inv::{closure#3}.assertion.5
+	 - Status: SUCCESS
+	 - Description: "|result| wrapping_mul(*result, x) % m == 1"
+	 - Location: E.rs:17:1 in function mod_inv::{closure#3}
+
+Check 17: mod_inv.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: E.rs:29:32 in function mod_inv
+
+Check 18: mod_inv.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to subtract with overflow"
+	 - Location: E.rs:30:45 in function mod_inv
+
+Check 19: mod_inv.assertion.2
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift right with overflow"
+	 - Location: E.rs:30:40 in function mod_inv
+
+Check 20: mod_inv.assertion.3
+	 - Status: UNREACHABLE
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: E.rs:30:23 in function mod_inv
+
+Check 21: mod_inv::{closure#3}::{closure#1}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: E.rs:17:41 in function mod_inv::{closure#3}::{closure#1}
+
+Check 22: mod_inv::{closure#3}::{closure#1}.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: E.rs:17:41 in function mod_inv::{closure#3}::{closure#1}
+
+Check 23: mod_inv::{closure#3}::{closure#0}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 24: mod_inv::{closure#3}::{closure#0}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 25: mod_inv::{closure#3}::{closure#0}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 26: mod_inv::{closure#3}::{closure#0}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 27: mod_inv::{closure#3}::{closure#0}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 28: mod_inv::{closure#3}::{closure#0}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:29:46 in function mod_inv::{closure#3}::{closure#0}
+
+Check 29: mod_inv::{closure#3}::{closure#0}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 30: mod_inv::{closure#3}::{closure#0}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 31: mod_inv::{closure#3}::{closure#0}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 32: mod_inv::{closure#3}::{closure#0}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 33: mod_inv::{closure#3}::{closure#0}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 34: mod_inv::{closure#3}::{closure#0}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:30:41 in function mod_inv::{closure#3}::{closure#0}
+
+Check 35: mod_inv::{closure#3}::{closure#0}.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: E.rs:30:23 in function mod_inv::{closure#3}::{closure#0}
+
+Check 36: mod_inv::{closure#3}::{closure#0}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 37: mod_inv::{closure#3}::{closure#0}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 38: mod_inv::{closure#3}::{closure#0}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 39: mod_inv::{closure#3}::{closure#0}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 40: mod_inv::{closure#3}::{closure#0}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 41: mod_inv::{closure#3}::{closure#0}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:48:24 in function mod_inv::{closure#3}::{closure#0}
+
+Check 42: mod_inv::{closure#3}::{closure#0}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 43: mod_inv::{closure#3}::{closure#0}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 44: mod_inv::{closure#3}::{closure#0}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 45: mod_inv::{closure#3}::{closure#0}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 46: mod_inv::{closure#3}::{closure#0}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 47: mod_inv::{closure#3}::{closure#0}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:51:75 in function mod_inv::{closure#3}::{closure#0}
+
+Check 48: mod_inv::{closure#3}::{closure#1}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 49: mod_inv::{closure#3}::{closure#1}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 50: mod_inv::{closure#3}::{closure#1}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 51: mod_inv::{closure#3}::{closure#1}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 52: mod_inv::{closure#3}::{closure#1}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 53: mod_inv::{closure#3}::{closure#1}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:17:54 in function mod_inv::{closure#3}::{closure#1}
+
+Check 54: mod_inv::{closure#3}::{closure#1}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 55: mod_inv::{closure#3}::{closure#1}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 56: mod_inv::{closure#3}::{closure#1}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 57: mod_inv::{closure#3}::{closure#1}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 58: mod_inv::{closure#3}::{closure#1}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 59: mod_inv::{closure#3}::{closure#1}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 60: mod_inv::{closure#3}::{closure#1}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 61: mod_inv::{closure#3}::{closure#1}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 62: mod_inv::{closure#3}::{closure#1}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 63: mod_inv::{closure#3}::{closure#1}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 64: mod_inv::{closure#3}::{closure#1}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 65: mod_inv::{closure#3}::{closure#1}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:17:63 in function mod_inv::{closure#3}::{closure#1}
+
+Check 66: mod_inv::{closure#3}::{closure#1}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 67: mod_inv::{closure#3}::{closure#1}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 68: mod_inv::{closure#3}::{closure#1}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 69: mod_inv::{closure#3}::{closure#1}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 70: mod_inv::{closure#3}::{closure#1}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 71: mod_inv::{closure#3}::{closure#1}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 72: mod_inv::{closure#3}::{closure#1}.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 73: mod_inv::{closure#3}::{closure#1}.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 74: mod_inv::{closure#3}::{closure#1}.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 75: mod_inv::{closure#3}::{closure#1}.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 76: mod_inv::{closure#3}::{closure#1}.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 77: mod_inv::{closure#3}::{closure#1}.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:17:68 in function mod_inv::{closure#3}::{closure#1}
+
+Check 78: mod_inv::{closure#3}::{closure#1}.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: E.rs:17:41 in function mod_inv::{closure#3}::{closure#1}
+
+Check 79: mod_inv::{closure#3}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 80: mod_inv::{closure#3}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 81: mod_inv::{closure#3}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 82: mod_inv::{closure#3}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 83: mod_inv::{closure#3}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 84: mod_inv::{closure#3}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:16:33 in function mod_inv::{closure#3}
+
+Check 85: mod_inv::{closure#3}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 86: mod_inv::{closure#3}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 87: mod_inv::{closure#3}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 88: mod_inv::{closure#3}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 89: mod_inv::{closure#3}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 90: mod_inv::{closure#3}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:15:33 in function mod_inv::{closure#3}
+
+Check 91: mod_inv::{closure#3}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 92: mod_inv::{closure#3}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 93: mod_inv::{closure#3}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 94: mod_inv::{closure#3}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 95: mod_inv::{closure#3}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 96: mod_inv::{closure#3}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:15:37 in function mod_inv::{closure#3}
+
+Check 97: mod_inv::{closure#3}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 98: mod_inv::{closure#3}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 99: mod_inv::{closure#3}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 100: mod_inv::{closure#3}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 101: mod_inv::{closure#3}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 102: mod_inv::{closure#3}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: E.rs:14:33 in function mod_inv::{closure#3}
+
+Check 103: mod_inv.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: E.rs:30:23 in function mod_inv
+
+
+SUMMARY:
+ ** 1 of 101 failed (3 unreachable)
+
+ ** 1 of 2 cover properties satisfied
+
+Failed Checks: x % 2 != 0
+ File: "/replay/results/standalone-kani-checked/E.rs", line 16, in mod_inv::{closure#3}
+
+VERIFICATION:- FAILED
+Verification Time: 0.5359156s
+
+Manual Harness Summary:
+Verification failed for - local_caller
+Complete - 0 successfully verified harnesses, 1 failures, 1 total.
+
+[replay exit=1 timeout=False]

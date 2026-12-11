@@ -1,0 +1,2 @@
+$ cd /replay
+$ /usr/bin/python3 /replay/protocol/analyze.py --output /replay/results/pr622-pinned --input /replay/results/pr622-pinned/actual_replay.csv

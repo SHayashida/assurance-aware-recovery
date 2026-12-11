@@ -1,0 +1,634 @@
+{
+  "assessment_design": "Retrospective adjudication of existing and post-cutoff measurements from the previously frozen serial job.",
+  "cutoff_utc": "2026-12-09T15:41:48.227653+00:00",
+  "native_kani": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+  "rows": [
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": true,
+      "dependency_guard_properties": [
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::mod_inv::{closure#3}",
+          "status": "UNREACHABLE"
+        },
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "FAILURE"
+        }
+      ],
+      "elapsed_s": 68.589,
+      "exit_code": 1,
+      "failed_properties": [
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "FAILURE"
+        }
+      ],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-O-list.000001.log",
+      "inventory_log_sha256": "a150cba1ab6d6e3cae3690e50b40cf198039ca5c9c5f60f1fe62693e6dba4256",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-O-A-sentinel.000001.log",
+      "log_sha256": "e8acdeef8490ee0687bbd64c48d28b37e2af07a1f97efe48106319781a01c904",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "A",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "ASSERTED_REACHABLE",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "REACHABLE_GUARD; (0,1) specialist call established by source arithmetic",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "FAIL",
+      "reason": "Reachable inverse dependency guard produced a counterexample.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-O-A-sentinel.json",
+      "receipt_sha256": "5cb8f0528b8e1d511d5a7f5c1dd17bc8a293affe41f3e76057dbd77a40868518",
+      "relevant_property_checked": true,
+      "relevant_property_failure": true,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "UNREACHABLE"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "UNREACHABLE"
+        }
+      ],
+      "started_at": "2026-12-09T15:06:26.361233+00:00",
+      "targeted_verdict": "FAIL",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "O",
+      "verifier_verdict": "FAIL"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": false,
+      "dependency_guard_properties": [],
+      "elapsed_s": 63.501,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-O-list.000001.log",
+      "inventory_log_sha256": "a150cba1ab6d6e3cae3690e50b40cf198039ca5c9c5f60f1fe62693e6dba4256",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-O-B-sentinel.000001.log",
+      "log_sha256": "a0f3292d62650b65d731be25e4e60d83cffbef09257398f7581b4f5a5a40e1e4",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "B",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "SUPPRESSED",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "GUARD_COVERAGE_UNAVAILABLE",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Slice target postconditions succeeded under dependency suppression.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-O-B-sentinel.json",
+      "receipt_sha256": "fde88ad580290f4134e4b9d74cc221a30039aeb71682019e58b0a19ab7f8a7ef",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:07:34.988194+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "O",
+      "verifier_verdict": "PASS"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": true,
+      "dependency_guard_properties": [
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::mod_inv::{closure#3}",
+          "status": "UNREACHABLE"
+        },
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "FAILURE"
+        }
+      ],
+      "elapsed_s": 61.718,
+      "exit_code": 1,
+      "failed_properties": [
+        {
+          "description": "x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2245:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "FAILURE"
+        }
+      ],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-P-list.000001.log",
+      "inventory_log_sha256": "fbf48d9a2c88b6995406b36da35a08a54c967b145faa1320bbac8644a5d8f5f0",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-P-A-sentinel.000001.log",
+      "log_sha256": "132e08f43f473e3adc69df3cd517911d3bee5bf3869b3b81794a9abd3ded5d3d",
+      "measurement_timing": "POST_CUTOFF_PREEXISTING_SERIAL_JOB",
+      "mode": "A",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "ASSERTED_REACHABLE",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "REACHABLE_GUARD; (0,1) specialist call established by source arithmetic",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "FAIL",
+      "reason": "Reachable inverse dependency guard produced a counterexample.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-P-A-sentinel.json",
+      "receipt_sha256": "1b02ad3c74acecd184d0506305678c5cb60aae0569ad518f73cd52b49da8e3ea",
+      "relevant_property_checked": true,
+      "relevant_property_failure": true,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "UNREACHABLE"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "UNREACHABLE"
+        }
+      ],
+      "started_at": "2026-12-09T15:42:56.400165+00:00",
+      "targeted_verdict": "FAIL",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "P",
+      "verifier_verdict": "FAIL"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": false,
+      "dependency_guard_properties": [],
+      "elapsed_s": 57.036,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-P-list.000001.log",
+      "inventory_log_sha256": "fbf48d9a2c88b6995406b36da35a08a54c967b145faa1320bbac8644a5d8f5f0",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-P-B-sentinel.000001.log",
+      "log_sha256": "53d9551ff3d71c8d2519bf102c6dee4c38598a9f97b7ec97b34722a1e7769479",
+      "measurement_timing": "POST_CUTOFF_PREEXISTING_SERIAL_JOB",
+      "mode": "B",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "SUPPRESSED",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "GUARD_COVERAGE_UNAVAILABLE",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Slice target postconditions succeeded under dependency suppression.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-P-B-sentinel.json",
+      "receipt_sha256": "e53ff75ca9428808544a2c23ed60ad147f53ca5c28b05413cd14d839b7e34741",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:43:58.138339+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "P",
+      "verifier_verdict": "PASS"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": true,
+      "dependency_guard_properties": [
+        {
+          "description": "m == 1 || x % 2 != 0",
+          "id": "ptr::align_offset::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2246:5 in function ptr::align_offset::mod_inv::{closure#3}",
+          "status": "UNREACHABLE"
+        },
+        {
+          "description": "m == 1 || x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2246:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "SUCCESS"
+        }
+      ],
+      "elapsed_s": 67.836,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-G-list.000001.log",
+      "inventory_log_sha256": "9c690e5bdd74c46aed157e317f9a30f29e2924ce5cdceace268e964033f94306",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-G-A-sentinel.000001.log",
+      "log_sha256": "9716c3f9ae29f2560bb7c4e8225ade713eef330c52a3b3d460175eeb8fdd399e",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "A",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "ASSERTED_REACHABLE",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "REACHABLE_GUARD; (0,1) specialist call established by source arithmetic",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Reachable dependency guard succeeded.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-G-A-sentinel.json",
+      "receipt_sha256": "42b6b108d56362180a14e8343acf272f33ebf23e94618c848ec019a7aa7c7a1f",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:30:49.719520+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "G",
+      "verifier_verdict": "PASS"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": false,
+      "dependency_guard_properties": [],
+      "elapsed_s": 57.932,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-G-list.000001.log",
+      "inventory_log_sha256": "9c690e5bdd74c46aed157e317f9a30f29e2924ce5cdceace268e964033f94306",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-G-B-sentinel.000001.log",
+      "log_sha256": "5f1ab29bba3fd0f1136f16fa9ad36a6bcf3cf887b3143baf64b853287085db53",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "B",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "SUPPRESSED",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "GUARD_COVERAGE_UNAVAILABLE",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Slice target postconditions succeeded under dependency suppression.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-G-B-sentinel.json",
+      "receipt_sha256": "705860d4c8d1e75e0ed78e68abd39769c90c91c4963601687e2defc1077e58cb",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:31:57.573807+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "G",
+      "verifier_verdict": "PASS"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": true,
+      "dependency_guard_properties": [
+        {
+          "description": "m == 1 || x % 2 != 0",
+          "id": "ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2246:5 in function ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "m == 1 || x % 2 != 0",
+          "id": "ptr::align_offset::mod_inv::{closure#3}.assertion.2",
+          "location": "library/core/src/ptr/mod.rs:2246:5 in function ptr::align_offset::mod_inv::{closure#3}",
+          "status": "UNREACHABLE"
+        }
+      ],
+      "elapsed_s": 69.291,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-GP-list.000001.log",
+      "inventory_log_sha256": "7cd0e63fbfed659c3ecb8dabf503f4d80b20814f9fcd155f988740658ad6da62",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-GP-A-sentinel.000001.log",
+      "log_sha256": "69b56d80b94c4e0ab7127d535f0748abb5cbd02f3829cfeaf3b930597697a59a",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "A",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "ASSERTED_REACHABLE",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "REACHABLE_GUARD; (0,1) specialist call established by source arithmetic",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Reachable dependency guard succeeded.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-GP-A-sentinel.json",
+      "receipt_sha256": "0fbbefb472b59fb1b53b67106780204ad1f0e26a6a8c48e1a3272701df2a75f6",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:18:39.473438+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "GP",
+      "verifier_verdict": "PASS"
+    },
+    {
+      "base_sha": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "cbmc_version": "6.8.0",
+      "dependency_guard_checked": false,
+      "dependency_guard_properties": [],
+      "elapsed_s": 59.997,
+      "exit_code": 0,
+      "failed_properties": [],
+      "harness_id": "slice::verify::align_to_from_u16::align_to_u8",
+      "harness_identity_confirmed": true,
+      "harness_inventory_coverage": "TIMEOUT",
+      "inventory_log_path": "results/addendum-02/native_factorial_snapshot/622-GP-list.000001.log",
+      "inventory_log_sha256": "7cd0e63fbfed659c3ecb8dabf503f4d80b20814f9fcd155f988740658ad6da62",
+      "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "log_path": "results/addendum-02/native_factorial_snapshot/622-GP-B-sentinel.000001.log",
+      "log_sha256": "921190b4f96f98d732e5c1266608e09dadb9ee92ba4ff664d8ef0c0160c8617c",
+      "measurement_timing": "BEFORE_CUTOFF",
+      "mode": "B",
+      "obligation_coverage": {
+        "explicit_stubs_or_harness_assume": "ABSENT_IN_AUDITED_HARNESS_SOURCE",
+        "independent_full_width_inverse_implementation": "UNKNOWN",
+        "independent_public_alignment_one_implementation": "UNKNOWN",
+        "internal_guard": "SUPPRESSED",
+        "internal_inverse_postcondition": "COMPILED_OUT",
+        "modulus_one_case": "GUARD_COVERAGE_UNAVAILABLE",
+        "slice_proof_target": "ASSUMED_REQUIRES; ASSERTED_ENSURES",
+        "source_binding_confirmed": true,
+        "targeted_scope": "UPSTREAM_SLICE_SENTINEL"
+      },
+      "original_protocol_verdict": "UNKNOWN",
+      "reason": "Slice target postconditions succeeded under dependency suppression.",
+      "receipt": "results/addendum-02/native_factorial_snapshot/622-GP-B-sentinel.json",
+      "receipt_sha256": "55c4779b5a805b7b077ff5120b74b70fed905c8d567e74282a021855e7830c7d",
+      "relevant_property_checked": true,
+      "relevant_property_failure": false,
+      "rust_toolchain": "nightly-2025-11-25",
+      "slice_postcondition_properties": [
+        {
+          "description": "|(prefix, _, suffix): &(&[T], &[U], &[T])|\n((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||\n((prefix.len() * size_of::<T>() < align_of::<U>()) &&\n(suffix.len() * size_of::<T>() < size_of::<U>()))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1",
+          "location": "library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==\nself.as_ptr() &&\n(prefix.len() == self.len() ||\n(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as\n*const u8) &&\n((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const\nu8) &&\n((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))",
+          "id": "slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2",
+          "location": "library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}",
+          "status": "SUCCESS"
+        }
+      ],
+      "started_at": "2026-12-09T15:19:48.786312+00:00",
+      "targeted_verdict": "PASS",
+      "unwind_properties": [
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_check_assignment.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment",
+          "status": "SUCCESS"
+        },
+        {
+          "description": "unwinding assertion loop 0",
+          "id": "__CPROVER_contracts_write_set_record_deallocated.unwind.1",
+          "location": "<builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated",
+          "status": "SUCCESS"
+        }
+      ],
+      "unwind_status": "PASS",
+      "variant_id": "GP",
+      "verifier_verdict": "PASS"
+    }
+  ],
+  "source_predecessor": "6503980d324f6b44bf372da0d1204920bfbf6f97"
+}

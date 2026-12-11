@@ -1,0 +1,103 @@
+diff --git a/library/core/src/ptr/const_ptr.rs b/library/core/src/ptr/const_ptr.rs
+index 084b0c2..d315a5c 100644
+--- a/library/core/src/ptr/const_ptr.rs
++++ b/library/core/src/ptr/const_ptr.rs
+@@ -358,7 +358,7 @@ impl<T: PointeeSized> *const T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_offset(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        (core::mem::size_of::<T>() == 0 || core::ub_checks::same_allocation(self, self.wrapping_offset(count)))
++        (count == 0 || core::mem::size_of::<T>() == 0 || core::ub_checks::same_allocation(self, self.wrapping_offset(count)))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+@@ -884,7 +884,7 @@ impl<T: PointeeSized> *const T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_add(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        ((core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_add(count))))
++        (count == 0 || (core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_add(count))))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+@@ -1022,7 +1022,7 @@ impl<T: PointeeSized> *const T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_sub(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        ((core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_sub(count))))
++        (count == 0 || (core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_sub(count))))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+diff --git a/library/core/src/ptr/mut_ptr.rs b/library/core/src/ptr/mut_ptr.rs
+index 5422a4a..e24312c 100644
+--- a/library/core/src/ptr/mut_ptr.rs
++++ b/library/core/src/ptr/mut_ptr.rs
+@@ -364,7 +364,7 @@ impl<T: PointeeSized> *mut T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_offset(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        ((core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_offset(count))))
++        (count == 0 || (core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_offset(count))))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+@@ -988,7 +988,7 @@ impl<T: PointeeSized> *mut T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_add(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        ((core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_add(count))))
++        (count == 0 || (core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_add(count))))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+@@ -1128,7 +1128,7 @@ impl<T: PointeeSized> *mut T {
+         // Precondition 3: If `T` is a unit type (`size_of::<T>() == 0`), this check is unnecessary as it has no allocated memory.
+         // Otherwise, for non-unit types, `self` and `self.wrapping_sub(count)` should point to the same allocated object,
+         // restricting `count` to prevent crossing allocation boundaries.
+-        ((core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_sub(count))))
++        (count == 0 || (core::mem::size_of::<T>() == 0) || (core::ub_checks::same_allocation(self, self.wrapping_sub(count))))
+     )]
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+diff --git a/library/core/src/ptr/non_null.rs b/library/core/src/ptr/non_null.rs
+index 7750343..8a967b1 100644
+--- a/library/core/src/ptr/non_null.rs
++++ b/library/core/src/ptr/non_null.rs
+@@ -693,7 +693,10 @@ impl<T: PointeeSized> NonNull<T> {
+     #[requires(count.checked_mul(core::mem::size_of::<T>()).is_some()
+         && count * core::mem::size_of::<T>() <= isize::MAX as usize
+         && (self.pointer as isize).checked_add(count as isize * core::mem::size_of::<T>() as isize).is_some() // check wrapping add
+-        && core::ub_checks::same_allocation(self.pointer, self.pointer.wrapping_offset(count as isize)))]
++        // Zero-sized offsets (`count * size_of::<T>() == 0`) are always
++        // permitted, including on dangling pointers, per the documentation.
++        && (count == 0 || core::mem::size_of::<T>() == 0
++            || core::ub_checks::same_allocation(self.pointer, self.pointer.wrapping_offset(count as isize))))]
+     #[ensures(|result: &NonNull<T>| result.as_ptr() == self.as_ptr().offset(count as isize))]
+     pub const unsafe fn add(self, count: usize) -> Self
+     where
+@@ -784,7 +787,10 @@ impl<T: PointeeSized> NonNull<T> {
+     #[requires(
+         count.checked_mul(core::mem::size_of::<T>()).is_some() &&
+         count * core::mem::size_of::<T>() <= isize::MAX as usize &&
+-        core::ub_checks::same_allocation(self.as_ptr(), self.as_ptr().wrapping_sub(count))
++        // Zero-sized offsets (`count * size_of::<T>() == 0`) are always
++        // permitted, including on dangling pointers, per the documentation.
++        (count == 0 || core::mem::size_of::<T>() == 0 ||
++            core::ub_checks::same_allocation(self.as_ptr(), self.as_ptr().wrapping_sub(count)))
+     )]
+     #[ensures(|result: &NonNull<T>| result.as_ptr() == self.as_ptr().offset(-(count as isize)))]
+     pub const unsafe fn sub(self, count: usize) -> Self
+@@ -1032,7 +1038,11 @@ impl<T: PointeeSized> NonNull<T> {
+     #[rustc_const_stable(feature = "const_ptr_sub_ptr", since = "1.87.0")]
+     #[requires(
+         self.as_ptr().addr().checked_sub(subtracted.as_ptr().addr()).is_some() &&
+-        core::ub_checks::same_allocation(self.as_ptr(), subtracted.as_ptr()) &&
++        // Pointers with equal addresses trivially satisfy the
++        // same-allocation requirement (a zero-sized span), including
++        // dangling pointers such as those of empty slices.
++        (self.as_ptr().addr() == subtracted.as_ptr().addr() ||
++            core::ub_checks::same_allocation(self.as_ptr(), subtracted.as_ptr())) &&
+         (self.as_ptr().addr()) >= (subtracted.as_ptr().addr()) &&
+         (self.as_ptr().addr() - subtracted.as_ptr().addr()) % core::mem::size_of::<T>() == 0
+     )]

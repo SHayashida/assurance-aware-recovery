@@ -1,0 +1,20 @@
+{
+  "archives": {
+    "/tmp/assurance-backtrace.tar.gz": "2869025b890a6275e6f82db3c5db4c1ee06c60c894d4fb8a8e79d00e35efc13d",
+    "/tmp/assurance-std-base.tar.gz": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c"
+  },
+  "protocol": {
+    "/replay/patches/622-G.patch": "b61870691e0ccad9abbb3b76c47adb57b07eb2bfe1cc202bd045b6ece06fdb03",
+    "/replay/patches/622-GP.patch": "c228b69384c6be4fa80f1653abcfa4a139add2808f2c7e70029491722144165d",
+    "/replay/patches/622-O.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+    "/replay/patches/622-P.patch": "06d7f4196fd6235cb2c9f40dba60287fa5241dd124ad01d798f97730dde60bd8",
+    "/replay/protocol/pr622-sensitivity.md": "e93b99337299ede411a82bdeb3e368eb074160ca4738f59b4072906b94970e38",
+    "/replay/protocol/pr622.md": "69d6a04f180d9b10506d25d3bd200520563ec6389b8fe32657db826bf6ffbcf7",
+    "/replay/protocol/replay.py": "11077809c014e4c8b4f96e17289f8fee60e06c7512c3c16aa6d4037b75cdf60b",
+    "/replay/protocol/sensitivity622.py": "52ad27ad0be934d1a25de95ab1f3dff72db5542da7d18c0044fa7c9a35d24be2"
+  },
+  "toolchain": {
+    "/work/kani-upstream/target/kani/bin/kani-compiler": "a160571aceaaa37863c34088e6c6a8c32901d13b3a9fd62ffdb4830aaa9d8cbd",
+    "/work/kani-upstream/target/kani/bin/kani-driver": "c2ab8473a8ccb9ab44d94ea82e86a4cc36f59cc1c02346e8b8672602369807a1"
+  }
+}

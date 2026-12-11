@@ -1,0 +1,4500 @@
+{
+  "assessments": {
+    "A": {
+      "internal": {
+        "assurance": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE-old": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DP": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "E": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "G": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GE": {
+              "certain_loss": [
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GP": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "I": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "FOOTPRINT_NOT_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "O": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "P": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "PE": {
+              "certain_loss": [
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            }
+          },
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G",
+              "GP"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [
+              "EVIDENCE_COVERAGE"
+            ],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "EVIDENCE_COVERAGE": "REFUTED",
+              "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+              "POST_DEFINED": "PROVED",
+              "POST_IMPLIES_REFERENCE": "PROVED",
+              "POST_NONEMPTY": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": [
+              "IMPLEMENTATION_REFERENCE"
+            ]
+          },
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [],
+          "verdict_for_gp_label": "SUPPORTED"
+        },
+        "specification": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE-old": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DP": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "E": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "G": {
+              "certain_loss": [
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GE": {
+              "certain_loss": [
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "I": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "FOOTPRINT_NOT_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "O": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "P": {
+              "certain_loss": [
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "PE": {
+              "certain_loss": [
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            }
+          },
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G",
+              "GP"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "POST_DEFINED": "PROVED",
+              "POST_IMPLIES_REFERENCE": "PROVED",
+              "POST_NONEMPTY": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": []
+          },
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [],
+          "verdict_for_gp_label": "SUPPORTED"
+        }
+      },
+      "public": {
+        "assurance": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE-old": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "E": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "G": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "I": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "FOOTPRINT_NOT_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "O": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "P": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "PE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            }
+          },
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "EVIDENCE_COVERAGE": "UNKNOWN",
+              "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": [
+              "EVIDENCE_COVERAGE",
+              "IMPLEMENTATION_REFERENCE"
+            ]
+          },
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [
+            "G",
+            "E",
+            "PE",
+            "D",
+            "DP",
+            "DE-old",
+            "DE"
+          ],
+          "verdict_for_gp_label": "INCONCLUSIVE"
+        },
+        "specification": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            },
+            "DE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            },
+            "DE-old": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            },
+            "DP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            },
+            "E": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            },
+            "G": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [],
+              "status": "CONFIRMED_WEAK_DOMINATOR",
+              "unresolved_loss": []
+            },
+            "GE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "I": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "FOOTPRINT_NOT_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "O": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "P": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "FAIL",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "LOCAL_FAILURE"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "PE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": []
+            }
+          },
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              }
+            ],
+            "possible_upper_ids": [
+              "G"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "confirmed_weak_dominators": [
+            "G"
+          ],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": []
+          },
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [
+            "E",
+            "PE",
+            "D",
+            "DP",
+            "DE-old",
+            "DE"
+          ],
+          "verdict_for_gp_label": "REFUTED"
+        }
+      }
+    },
+    "B": {
+      "internal": {
+        "assurance": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE-old": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DP": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "E": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "G": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GE": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GP": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GPE": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE"
+              ],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "I": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "FOOTPRINT_NOT_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "O": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "P": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "PE": {
+              "certain_loss": [
+                "EVIDENCE_COVERAGE",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "REFUTED",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            }
+          },
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [
+              "EVIDENCE_COVERAGE"
+            ],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "EVIDENCE_COVERAGE": "REFUTED",
+              "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+              "POST_DEFINED": "PROVED",
+              "POST_IMPLIES_REFERENCE": "PROVED",
+              "POST_NONEMPTY": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": [
+              "IMPLEMENTATION_REFERENCE"
+            ]
+          },
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [],
+          "verdict_for_gp_label": "SUPPORTED"
+        },
+        "specification": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE-old": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN",
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DP": {
+              "certain_loss": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "ADMISSIBLE_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "REFUTED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "E": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "G": {
+              "certain_loss": [
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GE": {
+              "certain_loss": [
+                "POST_NONEMPTY"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "I": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "FOOTPRINT_NOT_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "O": {
+              "certain_loss": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "POST_NONEMPTY",
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "REFUTED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "P": {
+              "certain_loss": [
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "PE": {
+              "certain_loss": [
+                "REQUIRED_DOMAIN"
+              ],
+              "certain_loss_outside_gp_upper_bound": [
+                "REQUIRED_DOMAIN"
+              ],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "POST_DEFINED": "PROVED",
+                "POST_IMPLIES_REFERENCE": "PROVED",
+                "POST_NONEMPTY": "PROVED",
+                "REQUIRED_DOMAIN": "REFUTED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "DEFINITE_LOSS_OUTSIDE_GP_UPPER_BOUND"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            }
+          },
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "POST_DEFINED": "PROVED",
+              "POST_IMPLIES_REFERENCE": "PROVED",
+              "POST_NONEMPTY": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": []
+          },
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [],
+          "verdict_for_gp_label": "SUPPORTED"
+        }
+      },
+      "public": {
+        "assurance": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DE-old": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "DP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "E": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "G": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "I": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "FOOTPRINT_NOT_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "O": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [],
+              "status": "UNRESOLVED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "P": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            },
+            "PE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "EVIDENCE_COVERAGE": "UNKNOWN",
+                "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": [
+                "EVIDENCE_COVERAGE",
+                "IMPLEMENTATION_REFERENCE"
+              ]
+            }
+          },
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "O"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "confirmed_weak_dominators": [],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "EVIDENCE_COVERAGE": "UNKNOWN",
+              "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": [
+              "EVIDENCE_COVERAGE",
+              "IMPLEMENTATION_REFERENCE"
+            ]
+          },
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [
+            "O"
+          ],
+          "verdict_for_gp_label": "INCONCLUSIVE"
+        },
+        "specification": {
+          "candidate_certificate": {
+            "D": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E",
+                "PE",
+                "D",
+                "DP",
+                "DE-old"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DE-old": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "D",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "E",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "DP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "D",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "D"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "E": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "G": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "G"
+              ],
+              "footprint": [
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O"
+              ],
+              "edits": [
+                "G",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GP": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "GPE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "G",
+                "GP",
+                "O",
+                "P"
+              ],
+              "edits": [
+                "G",
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition",
+                "precondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "G",
+                "P",
+                "GP",
+                "E",
+                "GE",
+                "PE"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "I": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "I"
+              ],
+              "footprint": [
+                "implementation"
+              ],
+              "footprint_outside_gp": [
+                "implementation"
+              ],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET",
+                "FOOTPRINT_NOT_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "O": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [],
+              "edits": [],
+              "footprint": [],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [],
+              "rule_out_reasons": [],
+              "status": "CONFIRMED_WEAK_DOMINATOR",
+              "unresolved_loss": []
+            },
+            "P": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O"
+              ],
+              "edits": [
+                "P"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "PASS",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            },
+            "PE": {
+              "certain_loss": [],
+              "certain_loss_outside_gp_upper_bound": [],
+              "confirmed_passing_proper_subsets": [
+                "O",
+                "P"
+              ],
+              "edits": [
+                "P",
+                "E"
+              ],
+              "footprint": [
+                "postcondition"
+              ],
+              "footprint_outside_gp": [],
+              "local": "NOT_RUN",
+              "obligations": {
+                "ADMISSIBLE_DOMAIN": "PROVED",
+                "REQUIRED_DOMAIN": "PROVED"
+              },
+              "proper_subsets": [
+                "O",
+                "P",
+                "E"
+              ],
+              "rule_out_reasons": [
+                "PASSING_PROPER_SUBSET"
+              ],
+              "status": "EXCLUDED",
+              "unresolved_loss": []
+            }
+          },
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "O"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [],
+                "loss_upper": []
+              }
+            ],
+            "possible_upper_ids": [
+              "O"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "confirmed_weak_dominators": [
+            "O"
+          ],
+          "gp_target_label": {
+            "certain_loss": [],
+            "edits": [
+              "G",
+              "P"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "local": "PASS",
+            "obligations": {
+              "ADMISSIBLE_DOMAIN": "PROVED",
+              "REQUIRED_DOMAIN": "PROVED"
+            },
+            "unresolved_loss": []
+          },
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "target": "GP",
+          "tested_condition": "There is a locally passing raw-minimal candidate with a label weakly dominating GP.",
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ],
+          "unresolved_weak_dominators": [],
+          "verdict_for_gp_label": "REFUTED"
+        }
+      }
+    }
+  },
+  "final_verdict": "SUPPORTED",
+  "mode_b_scope": "Suppression control; labels do not measure recovery of the dependent guard.",
+  "primary_test_scope": "Exact predecessor, repository-pin upstream slice sentinel, mode A, internal source-specification policy.",
+  "resource_decision": "The certificate adjudicates the GP label without requiring extra candidate runs."
+}

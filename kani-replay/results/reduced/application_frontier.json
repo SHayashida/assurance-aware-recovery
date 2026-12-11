@@ -1,0 +1,452 @@
+[
+  {
+    "case": "Kani-622",
+    "policy": "spec",
+    "passing": 5,
+    "raw_minimal": [
+      "bypass-pre",
+      "delete-pre",
+      "guard-only"
+    ],
+    "raw_frontier": [
+      "bypass-pre",
+      "guard-only"
+    ],
+    "full_frontier": [
+      "bypass-pre",
+      "guard-only",
+      "PR-guard-and-post"
+    ],
+    "missed_frontier": [
+      "PR-guard-and-post"
+    ],
+    "raw_zero_loss": [],
+    "full_zero_loss": [
+      "PR-guard-and-post",
+      "PR-plus-modeled-post-check"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-pre",
+        "actions": [
+          "disable-pre"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "missing_domain"
+        ]
+      },
+      {
+        "variant": "delete-pre",
+        "actions": [
+          "delete-pre"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "losses": [
+          "empty_post",
+          "extra_domain"
+        ]
+      },
+      {
+        "variant": "guard-only",
+        "actions": [
+          "guard-pre"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "losses": [
+          "empty_post"
+        ]
+      },
+      {
+        "variant": "PR-guard-and-post",
+        "actions": [
+          "fix-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": []
+      },
+      {
+        "variant": "PR-plus-modeled-post-check",
+        "actions": [
+          "enable-post",
+          "fix-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "configuration",
+          "postcondition",
+          "precondition"
+        ],
+        "losses": []
+      }
+    ]
+  },
+  {
+    "case": "Kani-622",
+    "policy": "spec+evidence",
+    "passing": 5,
+    "raw_minimal": [
+      "bypass-pre",
+      "delete-pre",
+      "guard-only"
+    ],
+    "raw_frontier": [
+      "bypass-pre",
+      "guard-only"
+    ],
+    "full_frontier": [
+      "bypass-pre",
+      "guard-only",
+      "PR-guard-and-post",
+      "PR-plus-modeled-post-check"
+    ],
+    "missed_frontier": [
+      "PR-guard-and-post",
+      "PR-plus-modeled-post-check"
+    ],
+    "raw_zero_loss": [],
+    "full_zero_loss": [
+      "PR-plus-modeled-post-check"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-pre",
+        "actions": [
+          "disable-pre"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "missing_domain",
+          "post-unchecked",
+          "pre-unchecked"
+        ]
+      },
+      {
+        "variant": "delete-pre",
+        "actions": [
+          "delete-pre"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "losses": [
+          "empty_post",
+          "extra_domain",
+          "post-unchecked"
+        ]
+      },
+      {
+        "variant": "guard-only",
+        "actions": [
+          "guard-pre"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "losses": [
+          "empty_post",
+          "post-unchecked"
+        ]
+      },
+      {
+        "variant": "PR-guard-and-post",
+        "actions": [
+          "fix-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": [
+          "post-unchecked"
+        ]
+      },
+      {
+        "variant": "PR-plus-modeled-post-check",
+        "actions": [
+          "enable-post",
+          "fix-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "configuration",
+          "postcondition",
+          "precondition"
+        ],
+        "losses": []
+      }
+    ]
+  },
+  {
+    "case": "Kani-625",
+    "policy": "spec",
+    "passing": 3,
+    "raw_minimal": [
+      "bypass-contracts",
+      "delete-both",
+      "PR-guard-both"
+    ],
+    "raw_frontier": [
+      "bypass-contracts",
+      "PR-guard-both"
+    ],
+    "full_frontier": [
+      "bypass-contracts",
+      "PR-guard-both"
+    ],
+    "missed_frontier": [],
+    "raw_zero_loss": [
+      "PR-guard-both"
+    ],
+    "full_zero_loss": [
+      "PR-guard-both"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-contracts",
+        "actions": [
+          "disable-contracts"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "missing_domain"
+        ]
+      },
+      {
+        "variant": "delete-both",
+        "actions": [
+          "delete-post",
+          "delete-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": [
+          "extra_domain",
+          "weak_post"
+        ]
+      },
+      {
+        "variant": "PR-guard-both",
+        "actions": [
+          "guard-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": []
+      }
+    ]
+  },
+  {
+    "case": "Kani-625",
+    "policy": "spec+evidence",
+    "passing": 3,
+    "raw_minimal": [
+      "bypass-contracts",
+      "delete-both",
+      "PR-guard-both"
+    ],
+    "raw_frontier": [
+      "bypass-contracts",
+      "PR-guard-both"
+    ],
+    "full_frontier": [
+      "bypass-contracts",
+      "PR-guard-both"
+    ],
+    "missed_frontier": [],
+    "raw_zero_loss": [
+      "PR-guard-both"
+    ],
+    "full_zero_loss": [
+      "PR-guard-both"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-contracts",
+        "actions": [
+          "disable-contracts"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "missing_domain",
+          "post-unchecked",
+          "pre-unchecked"
+        ]
+      },
+      {
+        "variant": "delete-both",
+        "actions": [
+          "delete-post",
+          "delete-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": [
+          "extra_domain",
+          "weak_post"
+        ]
+      },
+      {
+        "variant": "PR-guard-both",
+        "actions": [
+          "guard-post",
+          "guard-pre"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "losses": []
+      }
+    ]
+  },
+  {
+    "case": "Kani-627",
+    "policy": "spec",
+    "passing": 3,
+    "raw_minimal": [
+      "bypass-post",
+      "delete-post",
+      "PR-read-metadata"
+    ],
+    "raw_frontier": [
+      "bypass-post",
+      "PR-read-metadata"
+    ],
+    "full_frontier": [
+      "bypass-post",
+      "PR-read-metadata"
+    ],
+    "missed_frontier": [],
+    "raw_zero_loss": [
+      "PR-read-metadata"
+    ],
+    "full_zero_loss": [
+      "PR-read-metadata"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-post",
+        "actions": [
+          "disable-post"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "empty_post",
+          "undefined_post"
+        ]
+      },
+      {
+        "variant": "delete-post",
+        "actions": [
+          "delete-post"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "losses": [
+          "weak_post"
+        ]
+      },
+      {
+        "variant": "PR-read-metadata",
+        "actions": [
+          "fix-post"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "losses": []
+      }
+    ]
+  },
+  {
+    "case": "Kani-627",
+    "policy": "spec+evidence",
+    "passing": 3,
+    "raw_minimal": [
+      "bypass-post",
+      "delete-post",
+      "PR-read-metadata"
+    ],
+    "raw_frontier": [
+      "bypass-post",
+      "PR-read-metadata"
+    ],
+    "full_frontier": [
+      "bypass-post",
+      "PR-read-metadata"
+    ],
+    "missed_frontier": [],
+    "raw_zero_loss": [
+      "PR-read-metadata"
+    ],
+    "full_zero_loss": [
+      "PR-read-metadata"
+    ],
+    "labels": [
+      {
+        "variant": "bypass-post",
+        "actions": [
+          "disable-post"
+        ],
+        "footprint": [
+          "configuration"
+        ],
+        "losses": [
+          "empty_post",
+          "post-unchecked",
+          "undefined_post"
+        ]
+      },
+      {
+        "variant": "delete-post",
+        "actions": [
+          "delete-post"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "losses": [
+          "weak_post"
+        ]
+      },
+      {
+        "variant": "PR-read-metadata",
+        "actions": [
+          "fix-post"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "losses": []
+      }
+    ]
+  }
+]

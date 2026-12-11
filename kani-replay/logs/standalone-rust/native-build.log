@@ -1,0 +1,4 @@
+$ cd /replay/results/standalone-rust
+$ rustc --edition=2024 /replay/results/standalone-rust/GP.rs -o /replay/logs/standalone-rust/arithmetic-sample
+
+[replay exit=0 timeout=False]

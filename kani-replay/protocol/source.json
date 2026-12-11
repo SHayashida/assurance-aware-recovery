@@ -1,0 +1,95 @@
+{
+  "base": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+  "heads": {
+    "622": "987d76cf28b9bfceb680cb21ba3074f20ae10504",
+    "625": "b739b186aaf736c7857b5e96351791972149aba8",
+    "627": "f4c677ce3794f4d8c7fa63f7c73a9236eeb8d6a5"
+  },
+  "candidates": {
+    "O": {
+      "edits": [],
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+    },
+    "G": {
+      "edits": [
+        "G"
+      ],
+      "patch_sha256": "b61870691e0ccad9abbb3b76c47adb57b07eb2bfe1cc202bd045b6ece06fdb03"
+    },
+    "P": {
+      "edits": [
+        "P"
+      ],
+      "patch_sha256": "06d7f4196fd6235cb2c9f40dba60287fa5241dd124ad01d798f97730dde60bd8"
+    },
+    "GP": {
+      "edits": [
+        "G",
+        "P"
+      ],
+      "patch_sha256": "c228b69384c6be4fa80f1653abcfa4a139add2808f2c7e70029491722144165d"
+    },
+    "E": {
+      "edits": [
+        "E"
+      ],
+      "patch_sha256": "1cb2348848570cb606388f72e1190fef82cbb1702a011db189001308d860daf6"
+    },
+    "GE": {
+      "edits": [
+        "G",
+        "E"
+      ],
+      "patch_sha256": "ff0ae98bafc70a93ee37b328ff942ab4788ed73afec96118639521fc9e3c9880"
+    },
+    "PE": {
+      "edits": [
+        "P",
+        "E"
+      ],
+      "patch_sha256": "d1bf69f9b0ec3f0fc3cf7e39e447367aeb60690d8f98c692a439a1b3000e0209"
+    },
+    "GPE": {
+      "edits": [
+        "G",
+        "P",
+        "E"
+      ],
+      "patch_sha256": "451c11d5541d235a274e8164b16839eca5346b97fdfc2c20b40740a030b11204"
+    },
+    "D": {
+      "edits": [
+        "D"
+      ],
+      "patch_sha256": "ad2ea27eb110bc0531b59f86cdacc7c2e8106353d2bb6f17669294c13685fa10"
+    },
+    "DP": {
+      "edits": [
+        "D",
+        "P"
+      ],
+      "patch_sha256": "5c1a8860ecf98cafd11be61db68f2e87ff8b4df8aa4a9b077110f20e0f8d4c39"
+    },
+    "DE-old": {
+      "edits": [
+        "D",
+        "E"
+      ],
+      "patch_sha256": "62e96569611e79ba11923379f609bd9e04bba13825b93bfabd3d8c9b585ee798"
+    },
+    "DE": {
+      "edits": [
+        "D",
+        "P",
+        "E"
+      ],
+      "patch_sha256": "38e381c60bd3cfa260752796d31aa4fe8915ceb8719c65c1f8151888561595ac"
+    },
+    "I": {
+      "edits": [
+        "I"
+      ],
+      "patch_sha256": "fd1fb5a5458d71d5c533416a98678298c8026c02103bf338c2e289b3b028762f"
+    }
+  }
+}

@@ -1,0 +1,10 @@
+{
+  "os": "Linux x86_64",
+  "python": "Python 3.12.3",
+  "git": "git version 2.43.0",
+  "rustc": "rustc 1.95.0-nightly (db3e99bba 2026-02-04)\nbinary: rustc\ncommit-hash: db3e99bbab28c6ca778b13222becdea54533d908\ncommit-date: 2026-02-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0-nightly\nLLVM version: 22.1.0",
+  "cargo": "cargo 1.95.0-nightly (fe2f314ae 2026-01-30)",
+  "cbmc": "6.10.0 (cbmc-6.10.0)",
+  "goto-instrument": "6.10.0 (cbmc-6.10.0)",
+  "kissat": "4.0.1"
+}

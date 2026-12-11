@@ -1,0 +1,44 @@
+[
+  {
+    "id": 622,
+    "title": "Fix mod_inv precondition: any x is invertible modulo 1",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/622",
+    "merged_at": "2026-08-28T22:17:51Z",
+    "head_sha": "987d76cf28b9bfceb680cb21ba3074f20ae10504"
+  },
+  {
+    "id": 623,
+    "title": "Respect new_unchecked precondition in IndexRange proof harnesses",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/623",
+    "merged_at": "2026-08-28T22:17:51Z",
+    "head_sha": "aa4b14529885d840cc4ee78d73d1c8d4b61b3d75"
+  },
+  {
+    "id": 624,
+    "title": "Replace byte-inspection NonZero contracts with niche test and raw_eq",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/624",
+    "merged_at": "2026-08-28T22:31:40Z",
+    "head_sha": "7092c8dbd747100d08fe33fc018e6205b9c07ea4"
+  },
+  {
+    "id": 625,
+    "title": "Allow zero-sized offsets on dangling pointers in ptr contracts",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/625",
+    "merged_at": "2026-08-28T22:21:41Z",
+    "head_sha": "b739b186aaf736c7857b5e96351791972149aba8"
+  },
+  {
+    "id": 626,
+    "title": "Use addr_eq in NonNull contracts to support wide pointers",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/626",
+    "merged_at": "2026-09-20T03:09:28Z",
+    "head_sha": "58d9e388f2d5eedf1689352c80558deeb62fec13"
+  },
+  {
+    "id": 627,
+    "title": "Do not dereference in slice_from_raw_parts postcondition",
+    "url": "https://github.com/model-checking/verify-rust-std/pull/627",
+    "merged_at": "2026-08-28T21:40:10Z",
+    "head_sha": "f4c677ce3794f4d8c7fa63f7c73a9236eeb8d6a5"
+  }
+]

@@ -1,0 +1,17 @@
+# Novelty audit
+
+The candidate contribution is the empirical and formal connection between a reduction on successful edit identities and preservation under a stated assurance-labelled report. The finite arguments use existing order reasoning. No priority claim attaches to set inclusion, antichain extremization, necessary/possible nondominance, implication checking or nonvacuity.
+
+| Prior area | Overlap and defensible distinction |
+| --- | --- |
+| Minimal correction subsets and diagnosis | Inclusion-minimal removals and structured diagnoses are established. The report here evaluates a declared family of mixed recovery edits on independent obligations. A footprint groups what changed and is not an executable action. |
+| Hierarchical diagnosis and abstraction completeness | Projection, re-minimization and preservation under abstraction are close precedents. Equality of upward closures in the reuse criterion is elementary. The domain-specific label and evaluated audit trail supply the differentiator. |
+| Pareto optimization and uncertain nondominance | Multiobjective dominance and necessary/possible efficiency are established. Our loss evidence comes from specific contracted obligations and known verifier eligibility. The correlations theorem allows within-candidate loss families, under product assumptions across candidates. |
+| Contract/specification strengthening and weakening | Reactive contract repair, assume-guarantee refinement and SpeciFix already search for contract changes. This study examines what a prior local filter can hide under a separate policy. |
+| Modular proof, vacuity and specification quality | Kani covers and modular contracts, Dafny proof dependencies, IronSpec, MutDafny and DafnyCert are credible assessment baselines. The modulus-one loss is detectable by ordinary nonemptiness checking if the candidate is available. The study contributes no new vacuity detector. |
+| Program repair, ranking and early stopping | A single-transformation grammar, minimizing change count, inclusion-minimality and stopping after success have different guarantees. Tool source inspection demonstrates concrete cutoff points without observing a real lost acceptable patch. |
+| Constrained search and oracle feedback | Direct solving can include acceptance conditions. ICEBAR can validate under its oracle before returning and continue after rejection. DivRem gives a case in which ordinary checks and direct search suffice. |
+
+The current audit reuses the primary references already tracked in the [earlier bibliography audit](../kani-replay/manuscript/bibliography-audit.md) and the concrete [Phase 0B source audit](../docs/decision-relevant-assurance-phase-0b/search_audit.md). Closest empirical comparisons include the actual generation caps from the publicly recovered EVE revision, the failed-seed strengthening logic in ContractChecking, and success-dependent expansion in DafnyFix. SpeciFix’s per-fault evaluation archives were unavailable, limiting retrospective claims about its output stream.
+
+The research contribution is bounded. The internal #622 certificate, its policy dependence, positive activation control, and DivRem control form a coherent case study of when a workflow inference does and does not hold. The evidence does not establish broad improvement over current repair or verification tools. The partial-evidence mathematics is technically relevant to the reporting problem, but no additional operational benefit or actual maintenance decision was measured from deploying it.

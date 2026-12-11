@@ -1,0 +1,76 @@
+{
+  "backtrace_revision": "b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c",
+  "cbmc": "6.8.0 (cbmc-6.8.0)",
+  "historical_run_inputs": {
+    "archives": {
+      "/tmp/assurance-backtrace.tar.gz": "2869025b890a6275e6f82db3c5db4c1ee06c60c894d4fb8a8e79d00e35efc13d",
+      "/tmp/assurance-std-base.tar.gz": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c"
+    },
+    "protocol": {
+      "/replay/patches/622-G.patch": "b61870691e0ccad9abbb3b76c47adb57b07eb2bfe1cc202bd045b6ece06fdb03",
+      "/replay/patches/622-GP.patch": "c228b69384c6be4fa80f1653abcfa4a139add2808f2c7e70029491722144165d",
+      "/replay/patches/622-O.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "/replay/patches/622-P.patch": "06d7f4196fd6235cb2c9f40dba60287fa5241dd124ad01d798f97730dde60bd8",
+      "/replay/protocol/pr622-sensitivity.md": "e93b99337299ede411a82bdeb3e368eb074160ca4738f59b4072906b94970e38",
+      "/replay/protocol/pr622.md": "69d6a04f180d9b10506d25d3bd200520563ec6389b8fe32657db826bf6ffbcf7",
+      "/replay/protocol/replay.py": "11077809c014e4c8b4f96e17289f8fee60e06c7512c3c16aa6d4037b75cdf60b",
+      "/replay/protocol/sensitivity622.py": "52ad27ad0be934d1a25de95ab1f3dff72db5542da7d18c0044fa7c9a35d24be2"
+    },
+    "toolchain": {
+      "/work/kani-upstream/target/kani/bin/kani-compiler": "a160571aceaaa37863c34088e6c6a8c32901d13b3a9fd62ffdb4830aaa9d8cbd",
+      "/work/kani-upstream/target/kani/bin/kani-driver": "c2ab8473a8ccb9ab44d94ea82e86a4cc36f59cc1c02346e8b8672602369807a1"
+    }
+  },
+  "kani_sha": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+  "rust_toolchain": "nightly-2025-11-25",
+  "rustc": "rustc 1.93.0-nightly (c871d09d1 2025-11-24)\nbinary: rustc\ncommit-hash: c871d09d1cc32a649f4c5177bb819646260ed120\ncommit-date: 2025-11-24\nhost: x86_64-unknown-linux-gnu\nrelease: 1.93.0-nightly\nLLVM version: 21.1.5\n",
+  "source_predecessor": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+  "variants": {
+    "G": {
+      "checkout": "/work/replay/pr622-upstream-pin/622-G",
+      "checkout_manifest_sha256": "e3fb395a1c5302cec5a159dea4e95f078abe0d62d9e52440c05a779e9e08c8ec",
+      "guard_source_line": 2246,
+      "harness_source_sha256": "94b1eadcc9c8a5aef7b43f14671c937e8262054fe8619414ba6650cfc718ce67",
+      "patch_sha256": "b61870691e0ccad9abbb3b76c47adb57b07eb2bfe1cc202bd045b6ece06fdb03",
+      "post_compiled_out_under_kani": true,
+      "ptr_sha256": "c0b265a4ef10188e621a94e20a6a6021428b09cac4a23f3cc3cc164c1747e9dd",
+      "tracked_source_files_verified": 2414
+    },
+    "GP": {
+      "checkout": "/work/replay/pr622-upstream-pin/622-GP",
+      "checkout_manifest_sha256": "19f665893003bf1dda514f3a2dde9098e3d32846ccf53cd51c1bbfb69d93e35b",
+      "guard_source_line": 2246,
+      "harness_source_sha256": "94b1eadcc9c8a5aef7b43f14671c937e8262054fe8619414ba6650cfc718ce67",
+      "patch_sha256": "c228b69384c6be4fa80f1653abcfa4a139add2808f2c7e70029491722144165d",
+      "post_compiled_out_under_kani": true,
+      "ptr_sha256": "513a88e26529a3c243abb2fc7dc32ba00938a166b5bf4dc45af3d8ba9197c194",
+      "tracked_source_files_verified": 2414
+    },
+    "O": {
+      "checkout": "/work/replay/pr622-upstream-pin/622-O",
+      "checkout_manifest_sha256": "3c9401f96bf87ed4a51fcc8fee516527fc5124c652afb67d099901cc08649b8d",
+      "guard_source_line": 2245,
+      "harness_source_sha256": "94b1eadcc9c8a5aef7b43f14671c937e8262054fe8619414ba6650cfc718ce67",
+      "patch_sha256": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+      "post_compiled_out_under_kani": true,
+      "ptr_sha256": "3ae1bf59f9697c83ebc909a6b20292eafe21ce07fe3d66f85fc4427010629fe1",
+      "tracked_source_files_verified": 2414
+    },
+    "P": {
+      "checkout": "/work/replay/pr622-upstream-pin/622-P",
+      "checkout_manifest_sha256": "02db2b9a669e79fec12eda6d61891f3b3b6657ef46bee8d6e4693f4950b0452e",
+      "guard_source_line": 2245,
+      "harness_source_sha256": "94b1eadcc9c8a5aef7b43f14671c937e8262054fe8619414ba6650cfc718ce67",
+      "patch_sha256": "06d7f4196fd6235cb2c9f40dba60287fa5241dd124ad01d798f97730dde60bd8",
+      "post_compiled_out_under_kani": true,
+      "ptr_sha256": "01bba471025391c99ef879a783ec184b5129ed3ba910776bb47f6bd7123db853",
+      "tracked_source_files_verified": 2414
+    }
+  },
+  "verified_at_utc": "2026-12-09T15:44:25.494386+00:00",
+  "verifier_binary_hashes": {
+    "/work/cbmc-6.8/usr/bin/cbmc": "0af55fddb4920f574baeeffa600d362163e8992c4c24ccecad2ca557fe348a47",
+    "/work/cbmc-6.8/usr/bin/goto-instrument": "7752c2152b9a94898f5c1ad272aa992833d9d9c60fc4a8a1b50b25b8fa59d107",
+    "/work/rustup-upstream/toolchains/nightly-2025-11-25-x86_64-unknown-linux-gnu/bin/rustc": "d70b1bedf2f7194a6666b1aba8a9bf1a08151b3659ddd4fc84e25f2069325290"
+  }
+}

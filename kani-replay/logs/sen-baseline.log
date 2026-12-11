@@ -1,0 +1,49 @@
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.cnf
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.manifest.json
+[asymm] expected=6912 observed=6912
+[un] expected=1728 observed=1728
+[minlib_or0] expected=1 observed=1
+[minlib_or1] expected=1 observed=1
+[minlib_impl0] expected=6912 observed=6912
+[minlib_impl1] expected=6912 observed=6912
+[no_cycle3] expected=13824 observed=13824
+[no_cycle4] expected=13824 observed=13824
+
+OK: CNF matches spec and manifest.
+[summary] manifest nvars=6936 nclauses=50114 counts={asymm=6912, un=1728, minlib=13826, no_cycle3=13824, no_cycle4=13824}; expected counts={asymm=6912, un=1728, minlib=13826, no_cycle3=13824, no_cycle4=13824}
+[asymm] expected=6912 observed=6912
+[un] expected=1728 observed=1728
+[minlib_or0] expected=1 observed=1
+[minlib_or1] expected=1 observed=1
+[minlib_impl0] expected=6912 observed=6912
+[minlib_impl1] expected=6912 observed=6912
+[no_cycle3] expected=13824 observed=13824
+[no_cycle4] expected=13824 observed=13824
+
+OK: CNF matches spec and manifest.
+[summary] manifest nvars=6936 nclauses=50114 counts={asymm=6912, un=1728, minlib=13826, no_cycle3=13824, no_cycle4=13824}; expected counts={asymm=6912, un=1728, minlib=13826, no_cycle3=13824, no_cycle4=13824}
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.wrapper.cnf
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.wrapper.manifest.json
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.no_minlib.cnf
+Wrote /var/folders/76/k9w2fv2s5vb7hzx732b82kw00000gn/T/tmp.pdrNXzdJiK/sen24.no_minlib.manifest.json
+[asymm] expected=6912 observed=6912
+[un] expected=1728 observed=1728
+[minlib_or0] expected=0 observed=0
+[minlib_or1] expected=0 observed=0
+[minlib_impl0] expected=0 observed=0
+[minlib_impl1] expected=0 observed=0
+[no_cycle3] expected=13824 observed=13824
+[no_cycle4] expected=13824 observed=13824
+
+OK: CNF matches spec and manifest.
+[summary] manifest nvars=6912 nclauses=36288 counts={asymm=6912, un=1728, minlib=0, no_cycle3=13824, no_cycle4=13824}; expected counts={asymm=6912, un=1728, minlib=0, no_cycle3=13824, no_cycle4=13824}
+{
+  "asymmetric_relations_checked": 729,
+  "counterexample_count": 0,
+  "counterexamples": [],
+  "domain_size": 4,
+  "property": "For asymmetric relations on four alternatives, Acyclic iff forbidding directed 3-cycles and 4-cycles.",
+  "relations_total": 65536,
+  "status": "ok"
+}
+Build completed successfully.

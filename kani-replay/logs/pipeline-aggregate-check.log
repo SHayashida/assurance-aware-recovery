@@ -1,0 +1,44 @@
+SUCCEEDED /replay/state/pr622-pinned/aggregate/000003/record.json
+REUSED /replay/state/pr622-pinned/aggregate/000003/record.json
+{
+  "provision": {
+    "status": "NOT_RUN",
+    "record": null,
+    "artifacts_valid": null,
+    "started_at": null,
+    "ended_at": null,
+    "exit_code": null
+  },
+  "environment": {
+    "status": "SUCCEEDED",
+    "record": "/replay/state/pr622-pinned/environment/000002/record.json",
+    "artifacts_valid": true,
+    "started_at": "2026-12-09T14:46:24.174786+00:00",
+    "ended_at": "2026-12-09T14:46:24.179347+00:00",
+    "exit_code": 0
+  },
+  "build": {
+    "status": "SUCCEEDED",
+    "record": "/replay/state/pr622-pinned/build/000002/record.json",
+    "artifacts_valid": true,
+    "started_at": "2026-12-09T14:46:24.183508+00:00",
+    "ended_at": "2026-12-09T14:46:25.807560+00:00",
+    "exit_code": 0
+  },
+  "verify": {
+    "status": "BLOCKED",
+    "record": "/replay/state/pr622-pinned/verify/000002/record.json",
+    "artifacts_valid": true,
+    "started_at": "2026-12-09T14:46:32.725608+00:00",
+    "ended_at": "2026-12-09T14:46:35.809707+00:00",
+    "exit_code": 2
+  },
+  "aggregate": {
+    "status": "SUCCEEDED",
+    "record": "/replay/state/pr622-pinned/aggregate/000003/record.json",
+    "artifacts_valid": true,
+    "started_at": "2026-12-09T14:52:47.765751+00:00",
+    "ended_at": "2026-12-09T14:52:48.419587+00:00",
+    "exit_code": 0
+  }
+}

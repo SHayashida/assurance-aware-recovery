@@ -1,0 +1,240 @@
+{
+  "source": {
+    "f25c24e": {
+      "revision": "f25c24e60a346721493a0a8c0e8ace8bb4e7d871",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "4140e3b67d77eb5f23ca4497ca1d3b8d3e6ff601a858cb815713506ba3ec6d9b",
+        "rust-toolchain.toml": "e6f5016f00abe33a398182726de27e3210f13882cb46e376757d37358c44bb16",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "bd8825e6bf1dc8ac6975d633b6175a70ffdd0484bb6a0e74719e35690c902f99",
+        "library/core/src/num/int_macros.rs": "9954f3440ced3301eeeba3a02ef463b7006b842e816f71512cab252e9e9a70df",
+        "library/core/src/num/uint_macros.rs": "f1188cbf4a1ee982266477cecbcb7bcf95384de66c17505fc9505ea1a4e33fe0",
+        "library/core/src/num/nonzero.rs": "a589362525d363bbffa817aeb9446fb1ee967198880251b39021562e8958b0b8"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"415ca503aea80fd4c4c4819ad4770b744f1bc3a1\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-10-09\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "6503980": {
+      "revision": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "1011530877b0e3d3c3fb0b4ccccbdda62e6ed1b89912763e09c198b6e77b9d1e",
+        "rust-toolchain.toml": "2dad1e11ac917ff62e40e816047e90cdfaf6ae035b261780452b29ce6ccb8644",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "81e971d13a742b43285719c02bbaa0cf202dd86db5984adbe13615e9c448ae03",
+        "library/core/src/num/int_macros.rs": "d327af44bb3146933505367df4d6c89e1ea442744873adab4eb09cdd4162d74b",
+        "library/core/src/num/uint_macros.rs": "e12f52cc5153a30ea33f60949b524d1791b8c2ee112a3f2d8ae9e47b4f7d5e84",
+        "library/core/src/num/nonzero.rs": "067a954c71c2bcd9fa0310ac73b5a3bdbe9622bfb23536c86e3c5307e33e53d0"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"d4df833c8f8f18e632e7b0a7945bb2161f708990\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-11-25\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "a698020": {
+      "revision": "a6980208bc9a569b2b98559154ae3911f2286a21",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "4140e3b67d77eb5f23ca4497ca1d3b8d3e6ff601a858cb815713506ba3ec6d9b",
+        "rust-toolchain.toml": "e6f5016f00abe33a398182726de27e3210f13882cb46e376757d37358c44bb16",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "bd8825e6bf1dc8ac6975d633b6175a70ffdd0484bb6a0e74719e35690c902f99",
+        "library/core/src/num/int_macros.rs": "38d45750f46b23b08f65fee20f5d7c4eb9b563cb5a7090445481819244817107",
+        "library/core/src/num/uint_macros.rs": "47cd71ab3bbad348bc5b6eab80fd16db45f31bcc2ba551226c98c56493f1ea0d",
+        "library/core/src/num/nonzero.rs": "ef938b95915c1d0a61771bb7a796ae03b064ca82cfc9ede271360f60ef5740df"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "4c974f939bc5779c459fecd483c1c471aa5486dab1c3199658091a1c4e68e7cf",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": []
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "4c974f939bc5779c459fecd483c1c471aa5486dab1c3199658091a1c4e68e7cf",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": []
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"415ca503aea80fd4c4c4819ad4770b744f1bc3a1\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-10-09\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "b16b2db": {
+      "revision": "b16b2db7989d3ab607e195dab04f12cf3eec368d",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "4140e3b67d77eb5f23ca4497ca1d3b8d3e6ff601a858cb815713506ba3ec6d9b",
+        "rust-toolchain.toml": "e6f5016f00abe33a398182726de27e3210f13882cb46e376757d37358c44bb16",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "bd8825e6bf1dc8ac6975d633b6175a70ffdd0484bb6a0e74719e35690c902f99",
+        "library/core/src/num/int_macros.rs": "38d45750f46b23b08f65fee20f5d7c4eb9b563cb5a7090445481819244817107",
+        "library/core/src/num/uint_macros.rs": "47cd71ab3bbad348bc5b6eab80fd16db45f31bcc2ba551226c98c56493f1ea0d",
+        "library/core/src/num/nonzero.rs": "ae378ca49fd3f47f3911ccf647b92c8029ea7c8085e3b3d96fd831f4994df0dd"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "4c974f939bc5779c459fecd483c1c471aa5486dab1c3199658091a1c4e68e7cf",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": []
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "4c974f939bc5779c459fecd483c1c471aa5486dab1c3199658091a1c4e68e7cf",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": []
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"415ca503aea80fd4c4c4819ad4770b744f1bc3a1\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-10-09\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "a432b6e": {
+      "revision": "a432b6eef81edda7626f21bff79459030ae24d83",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "4140e3b67d77eb5f23ca4497ca1d3b8d3e6ff601a858cb815713506ba3ec6d9b",
+        "rust-toolchain.toml": "e6f5016f00abe33a398182726de27e3210f13882cb46e376757d37358c44bb16",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "bd8825e6bf1dc8ac6975d633b6175a70ffdd0484bb6a0e74719e35690c902f99",
+        "library/core/src/num/int_macros.rs": "9954f3440ced3301eeeba3a02ef463b7006b842e816f71512cab252e9e9a70df",
+        "library/core/src/num/uint_macros.rs": "f1188cbf4a1ee982266477cecbcb7bcf95384de66c17505fc9505ea1a4e33fe0",
+        "library/core/src/num/nonzero.rs": "ed025913d8e393eefae53063502e4c5bc7c2637f02e30728007ec90be5eefabf"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"415ca503aea80fd4c4c4819ad4770b744f1bc3a1\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-10-09\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "049188b": {
+      "revision": "049188b2cfa74a0f4c753e496b964a3b24fb4a0f",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "4140e3b67d77eb5f23ca4497ca1d3b8d3e6ff601a858cb815713506ba3ec6d9b",
+        "rust-toolchain.toml": "e6f5016f00abe33a398182726de27e3210f13882cb46e376757d37358c44bb16",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "bd8825e6bf1dc8ac6975d633b6175a70ffdd0484bb6a0e74719e35690c902f99",
+        "library/core/src/num/int_macros.rs": "9954f3440ced3301eeeba3a02ef463b7006b842e816f71512cab252e9e9a70df",
+        "library/core/src/num/uint_macros.rs": "f1188cbf4a1ee982266477cecbcb7bcf95384de66c17505fc9505ea1a4e33fe0",
+        "library/core/src/num/nonzero.rs": "d66fadb9b31332b8044e794792e48026d1c1cb8d414456d4d04ae3be4932c922"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "3a368a121b05c5a8a2c73dbea98ad914ee6576827a794fd890029d165db0f187",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(true)]"
+          ]
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"415ca503aea80fd4c4c4819ad4770b744f1bc3a1\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-10-09\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    },
+    "e28529c": {
+      "revision": "e28529c7d30d35c5c2bf93b1ad81fbdc424c5feb",
+      "blobs": {
+        "doc/src/challenges/0012-nonzero.md": "c488e52cd5363e2b56012ae6f3b5f0f6724a3faf3ed13c815287f39bc673a5f6",
+        "doc/src/general-rules.md": "c4439ba7c46565d4147031c2001268bc5c9d73fe512fcd4eedb8c3443871d941",
+        "tool_config/kani-version.toml": "1011530877b0e3d3c3fb0b4ccccbdda62e6ed1b89912763e09c198b6e77b9d1e",
+        "rust-toolchain.toml": "2dad1e11ac917ff62e40e816047e90cdfaf6ae035b261780452b29ce6ccb8644",
+        "scripts/run-kani.sh": "e2e212da3f20350d50de9ff9d5ace2308b3c709ed0303015e8701be3e30daa97",
+        ".github/workflows/kani.yml": "da527efb051f5561b94076d95ec3286b07056963aa9cfedc697c980523db385f",
+        ".github/workflows/kani-metrics.yml": "81e971d13a742b43285719c02bbaa0cf202dd86db5984adbe13615e9c448ae03",
+        "library/core/src/num/int_macros.rs": "7223cda180bf1852d29ed90e21ea8ac358efc0da8ad4dc5b963607dcf4f469ff",
+        "library/core/src/num/uint_macros.rs": "86c9367dc7c9cae6ba24043aed5d69664aedae433697aef051488de8d05c6c50",
+        "library/core/src/num/nonzero.rs": "ccd2a143ae32bda2dd8d3d329ec458a075496100becc6f61fd949ff639fa62f7"
+      },
+      "checked_pow": {
+        "library/core/src/num/int_macros.rs": {
+          "exact_sha256": "2ac5c4283e9be45d8e7616b37e5e8fe9de80a9be0b48dea7c310a5b20475577f",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(self == 0 || (acc != 0 && base != 0))]"
+          ]
+        },
+        "library/core/src/num/uint_macros.rs": {
+          "exact_sha256": "166311b31255955b0836f541e8d3a3a086066861353d495801c6827526990829",
+          "executable_sha256": "3c71281891d4b10e657b08d545fd2e470860446ebb63f45b9ab40edcece75d75",
+          "invariant": [
+            "#[safety::loop_invariant(self == 0 || (acc > 0 && base > 0))]"
+          ]
+        }
+      },
+      "tool_config/kani-version.toml": "# This version should be updated whenever there is a change that makes this version of kani\n# incompatible with the verify-std repo.\n\n[kani]\ncommit = \"d4df833c8f8f18e632e7b0a7945bb2161f708990\"",
+      "rust-toolchain.toml": "# This version should be updated whenever we update the version of the Rust\n# standard library we currently track.\n\n[toolchain]\nchannel = \"nightly-2025-11-25\"\ncomponents = [\"llvm-tools-preview\", \"rustc-dev\", \"rust-src\", \"rustfmt\"]"
+    }
+  },
+  "arithmetic_audit": {
+    "old_cell": [
+      2147482647,
+      2147483647
+    ],
+    "least_product": 4611681719166126609,
+    "i32_max": 2147483647,
+    "corrected_cell_witness": [
+      2147483647,
+      1
+    ],
+    "interpretation": "Integer reasoning on source ranges; no Kani result."
+  }
+}

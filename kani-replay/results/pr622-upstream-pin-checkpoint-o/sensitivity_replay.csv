@@ -1,0 +1,3 @@
+variant_id,mode,harness_id,verdict,reason,elapsed_s,exit_code,pre_checked,post_checked,target_fail,failed_property_ids,unwind_status,log_path,log_sha256
+O,A,slice::verify::align_to_from_u16::align_to_u8,FAIL,reported property counterexample,68.589,1,CHECKED,COMPILED_OUT,True,ptr::align_offset::{closure#3}::{closure#0}::mod_inv::{closure#3}.assertion.2,PASS,results/pr622-upstream-pin-checkpoint-o/logs/622-O-A-sentinel.000001.log,e8acdeef8490ee0687bbd64c48d28b37e2af07a1f97efe48106319781a01c904
+O,B,slice::verify::align_to_from_u16::align_to_u8,UNKNOWN,missing exact harness listing,63.501,0,SUPPRESSED_DEPENDENCY,COMPILED_OUT,False,,PASS,results/pr622-upstream-pin-checkpoint-o/logs/622-O-B-sentinel.000001.log,a0f3292d62650b65d731be25e4e60d83cffbef09257398f7581b4f5a5a40e1e4

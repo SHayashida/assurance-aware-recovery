@@ -1,0 +1,10 @@
+$ cd /replay/results/standalone-kani
+$ /work/kani/scripts/kani /replay/results/standalone-kani/D.rs -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness local_caller --exact --cbmc-args --object-bits 12
+error: The `--cbmc-args` option is unstable and requires `-Z unstable-options` to be used.
+
+Usage: kani [OPTIONS] <INPUT>
+       kani <COMMAND>
+
+For more information, try '--help'.
+
+[replay exit=2 timeout=False]

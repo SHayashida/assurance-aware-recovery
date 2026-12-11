@@ -1,0 +1,14 @@
+diff --git a/library/core/src/ptr/mod.rs b/library/core/src/ptr/mod.rs
+index 52556a7..3a3dcd4 100644
+--- a/library/core/src/ptr/mod.rs
++++ b/library/core/src/ptr/mod.rs
+@@ -2383,6 +2383,9 @@ pub(crate) unsafe fn align_offset<T: Sized>(p: *const T, a: usize) -> usize {
+         // SAFETY: `gcdpow` has an upper-bound not greater than the number of trailing 0-bits in
+         // `a`.
+         let a2 = unsafe { unchecked_shr(a, gcdpow) };
++        if a2 == 1 {
++            return 0;
++        }
+         // SAFETY: `a2` is non-zero. Shifting `a` by `gcdpow` cannot shift out any of the set bits
+         // in `a` (of which it has exactly one).
+         let a2minus1 = unsafe { unchecked_sub(a2, 1) };

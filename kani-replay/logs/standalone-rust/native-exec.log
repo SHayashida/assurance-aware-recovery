@@ -1,0 +1,5 @@
+$ cd /replay/results/standalone-rust
+$ /replay/logs/standalone-rust/arithmetic-sample
+All 65536 exhaustive and 282 boundary inputs passed
+
+[replay exit=0 timeout=False]

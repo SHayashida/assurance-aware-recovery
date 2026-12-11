@@ -1,0 +1,155 @@
+Python: 3.9.6 (default, Oct  4 2024, 08:01:31) 
+[Clang 16.0.0 (clang-1600.0.26.4)]
+evaluate
+{
+  "finite_interval_regression": {
+    "configurations": 46656,
+    "worlds": 262144,
+    "claims": 279936,
+    "mismatches": 0
+  },
+  "summary": {
+    "Kani-622": {
+      "variants": 7,
+      "local_pass": 5,
+      "pass_but_reference_spec_gap": 3,
+      "pass_but_evidence_gap": 4
+    },
+    "Kani-625": {
+      "variants": 6,
+      "local_pass": 3,
+      "pass_but_reference_spec_gap": 2,
+      "pass_but_evidence_gap": 2
+    },
+    "Kani-627": {
+      "variants": 5,
+      "local_pass": 3,
+      "pass_but_reference_spec_gap": 2,
+      "pass_but_evidence_gap": 2
+    }
+  },
+  "dafny_control": [
+    {
+      "edits": "000",
+      "local_pass": false,
+      "closed_pass": false,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "001",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "010",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "011",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "100",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "101",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "110",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "111",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    }
+  ]
+}
+guard_check
+{'case': '622', 'grammar': 'constant', 'cells': 1, 'guards_tested': 2, 'admissible': 0, 'least_guard_size': None, 'least_new_admissions': None, 'conflict_examples': [(0, 2), (0, 4)]}
+{'case': '622', 'grammar': 'parity', 'cells': 2, 'guards_tested': 4, 'admissible': 0, 'least_guard_size': None, 'least_new_admissions': None, 'conflict_examples': [(0, 2), (0, 4)]}
+{'case': '622', 'grammar': 'modulus-one', 'cells': 2, 'guards_tested': 4, 'admissible': 1, 'least_guard_size': 1, 'least_new_admissions': 1, 'conflict_examples': []}
+{'case': '622', 'grammar': 'parity+modulus-one', 'cells': 3, 'guards_tested': 8, 'admissible': 2, 'least_guard_size': 1, 'least_new_admissions': 1, 'conflict_examples': []}
+{'case': '625', 'grammar': 'constant', 'cells': 1, 'guards_tested': 2, 'admissible': 0, 'least_guard_size': None, 'least_new_admissions': None, 'conflict_examples': [(False, False, False)]}
+{'case': '625', 'grammar': 'allocation-or-ZST', 'cells': 2, 'guards_tested': 4, 'admissible': 0, 'least_guard_size': None, 'least_new_admissions': None, 'conflict_examples': [(False, False, False)]}
+{'case': '625', 'grammar': 'zero-offset', 'cells': 2, 'guards_tested': 4, 'admissible': 1, 'least_guard_size': 4, 'least_new_admissions': 1, 'conflict_examples': []}
+{'case': '625', 'grammar': 'zero-offset+allocation-or-ZST', 'cells': 4, 'guards_tested': 16, 'admissible': 4, 'least_guard_size': 1, 'least_new_admissions': 1, 'conflict_examples': []}
+smt_check
+Z3 4.16.0.0 20 queries: 10 sat, 10 unsat; 0 unexpected
+check_correlations
+{
+  "configurations": 216000,
+  "worlds": 2097152,
+  "claims": 1296000,
+  "mismatches": 0,
+  "fiber_compositions": 3375,
+  "interval_loses_certainty_configurations": 16849,
+  "interval_adds_possibility_configurations": 4944,
+  "counterexample": {
+    "footprints": [
+      1,
+      1
+    ],
+    "loss_families": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "exact_certain": [
+      0
+    ],
+    "exact_possible": [
+      0
+    ],
+    "interval_possible": [
+      0,
+      1
+    ]
+  }
+}
+apply_frontier
+Kani-622 spec missed: ['PR-guard-and-post'] zero-loss raw/full: 0 2
+Kani-622 spec+evidence missed: ['PR-guard-and-post', 'PR-plus-modeled-post-check'] zero-loss raw/full: 0 1
+Kani-625 spec missed: [] zero-loss raw/full: 1 1
+Kani-625 spec+evidence missed: [] zero-loss raw/full: 1 1
+Kani-627 spec missed: [] zero-loss raw/full: 1 1
+Kani-627 spec+evidence missed: [] zero-loss raw/full: 1 1
+application_frontier.json: matches baseline
+correlation_results.json: matches baseline
+guard_results.json: matches baseline
+results.json: matches baseline
+smt_results.json: query/expected/verdict match; versions 4.13.3.0 → Z3 4.16.0.0

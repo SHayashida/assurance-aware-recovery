@@ -1,0 +1,26 @@
+$ uname -sm
+Linux x86_64
+$ /usr/bin/python3 --version
+Python 3.12.3
+$ git --version
+git version 2.43.0
+$ rustc -vV
+rustc 1.95.0-nightly (db3e99bba 2026-02-04)
+binary: rustc
+commit-hash: db3e99bbab28c6ca778b13222becdea54533d908
+commit-date: 2026-02-04
+host: x86_64-unknown-linux-gnu
+release: 1.95.0-nightly
+LLVM version: 22.1.0
+$ cargo -V
+cargo 1.95.0-nightly (fe2f314ae 2026-01-30)
+$ cbmc --version
+6.10.0 (cbmc-6.10.0)
+$ goto-instrument --version
+6.10.0 (cbmc-6.10.0)
+$ kissat --version
+4.0.1
+SUCCEEDED /replay/state/pr622-pinned/environment/000001/record.json
+SUCCEEDED /replay/state/pr622-pinned/build/000001/record.json
+BLOCKED /replay/state/pr622-pinned/verify/000001/record.json
+SUCCEEDED /replay/state/pr622-pinned/aggregate/000001/record.json

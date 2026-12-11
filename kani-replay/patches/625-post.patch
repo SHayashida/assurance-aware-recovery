@@ -1,0 +1,62 @@
+diff --git a/library/core/src/ptr/const_ptr.rs b/library/core/src/ptr/const_ptr.rs
+index 084b0c2..984f804 100644
+--- a/library/core/src/ptr/const_ptr.rs
++++ b/library/core/src/ptr/const_ptr.rs
+@@ -363,7 +363,7 @@ impl<T: PointeeSized> *const T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
+     pub const unsafe fn offset(self, count: isize) -> *const T
+     where
+         T: Sized,
+@@ -889,7 +889,7 @@ impl<T: PointeeSized> *const T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
+     pub const unsafe fn add(self, count: usize) -> Self
+     where
+         T: Sized,
+@@ -1027,7 +1027,7 @@ impl<T: PointeeSized> *const T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self, *result as *const T))]
+     pub const unsafe fn sub(self, count: usize) -> Self
+     where
+         T: Sized,
+diff --git a/library/core/src/ptr/mut_ptr.rs b/library/core/src/ptr/mut_ptr.rs
+index 5422a4a..59b45a5 100644
+--- a/library/core/src/ptr/mut_ptr.rs
++++ b/library/core/src/ptr/mut_ptr.rs
+@@ -369,7 +369,7 @@ impl<T: PointeeSized> *mut T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
+     pub const unsafe fn offset(self, count: isize) -> *mut T
+     where
+         T: Sized,
+@@ -993,7 +993,7 @@ impl<T: PointeeSized> *mut T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
+     pub const unsafe fn add(self, count: usize) -> Self
+     where
+         T: Sized,
+@@ -1133,7 +1133,7 @@ impl<T: PointeeSized> *mut T {
+     // Postcondition: If `T` is a unit type (`size_of::<T>() == 0`), no allocation check is needed.
+     // Otherwise, for non-unit types, ensure that `self` and `result` point to the same allocated object,
+     // verifying that the result remains within the same allocation as `self`.
+-    #[ensures(|result| (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
++    #[ensures(|result| count == 0 || (core::mem::size_of::<T>() == 0) || core::ub_checks::same_allocation(self as *const T, *result as *const T))]
+     pub const unsafe fn sub(self, count: usize) -> Self
+     where
+         T: Sized,

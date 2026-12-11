@@ -1,0 +1,33 @@
++ git init /work/kani-upstream
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /work/kani-upstream/.git/
++ git -C /work/kani-upstream fetch --depth=1 https://github.com/model-checking/kani.git d4df833c8f8f18e632e7b0a7945bb2161f708990
+From https://github.com/model-checking/kani
+ * branch            d4df833c8f8f18e632e7b0a7945bb2161f708990 -> FETCH_HEAD
++ git -C /work/kani-upstream checkout --detach FETCH_HEAD
+HEAD is now at d4df833 Automatic toolchain upgrade to nightly-2025-11-25 (#4518)
++ git -C /work/kani-upstream rev-parse HEAD
+d4df833c8f8f18e632e7b0a7945bb2161f708990
++ cat /work/kani-upstream/rust-toolchain.toml /work/kani-upstream/kani-dependencies
+# Copyright Kani Contributors
+# SPDX-License-Identifier: Apache-2.0 OR MIT
+
+[toolchain]
+channel = "nightly-2025-11-25"
+components = ["llvm-tools", "rustc-dev", "rust-src", "rustfmt"]
+CBMC_MAJOR="6"
+CBMC_MINOR="8"
+CBMC_VERSION="6.8.0"
+
+KISSAT_VERSION="4.0.1"
++ git -C /work/kani-upstream ls-tree HEAD charon
+160000 commit 30cab88265206f4fa849736e704983e39a404d96	charon

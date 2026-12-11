@@ -1,0 +1,5 @@
+{
+  "base_ptr_sha256": "3ae1bf59f9697c83ebc909a6b20292eafe21ce07fe3d66f85fc4427010629fe1",
+  "base_archive_sha256": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c",
+  "scope": "extracted modular-inverse helper, synthetic Rust harnesses"
+}

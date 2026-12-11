@@ -1,0 +1,452 @@
+$ cd /replay/results/standalone-kani-checked
+$ /work/kani/scripts/kani /replay/results/standalone-kani-checked/GP.rs -Z unstable-options -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness reference_small --exact --no-assert-contracts --cbmc-args --object-bits 12
+Kani Rust Verifier 0.67.0 (standalone)
+warning: crate `GP` should have a snake case name
+  |
+  = help: convert the identifier to snake case: `gp`
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: 1 warning emitted
+
+Checking harness reference_small...
+CBMC 6.10.0 (cbmc-6.10.0)
+CBMC version 6.10.0 (cbmc-6.10.0) 64-bit x86_64 linux
+Reading GOTO program from file /replay/results/standalone-kani-checked/GP__RNvCshEAR7e8lBsp_2GP15reference_small.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 12 object bits, 52 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 1 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 2 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 3 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Runtime Symex: 0.0509386s
+size of program expression: 883 steps
+slicing removed 526 assignments
+Generated 83 VCC(s), 25 remaining after simplification
+Runtime Postprocess Equation: 0.000453875s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.151435s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000618833s
+Solving with CaDiCaL 3.0.0
+99879 variables, 532200 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0293509s
+Runtime decision procedure: 0.184067s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+99880 variables, 532201 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0271868s
+Runtime decision procedure: 0.0286961s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+99881 variables, 532202 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.199052s
+Runtime decision procedure: 0.199652s
+
+RESULTS:
+Check 1: mod_inv::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: GP.rs:15:18 in function mod_inv::{closure#0}
+
+Check 2: reference_small.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to shift left with overflow"
+	 - Location: GP.rs:94:13 in function reference_small
+
+Check 3: reference_small.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:96:27 in function reference_small
+
+Check 4: reference_small.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:96:27 in function reference_small
+
+Check 5: reference_small.cover.1
+	 - Status: SATISFIED
+	 - Description: "modulus 256 reached"
+	 - Location: GP.rs:97:5 in function reference_small
+
+Check 6: reference_small.cover.2
+	 - Status: SATISFIED
+	 - Description: "nonunit returned"
+	 - Location: GP.rs:99:5 in function reference_small
+
+Check 7: mod_inv::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: GP.rs:15:18 in function mod_inv::{closure#2}
+
+Check 8: mod_inv::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: GP.rs:15:18 in function mod_inv::{closure#1}
+
+Check 9: check_integer_inverse.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: GP.rs:76:16 in function check_integer_inverse
+
+Check 10: check_integer_inverse.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:76:16 in function check_integer_inverse
+
+Check 11: check_integer_inverse.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:76:16 in function check_integer_inverse
+
+Check 12: check_integer_inverse.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:76:58 in function check_integer_inverse
+
+Check 13: check_integer_inverse.arithmetic_overflow.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: GP.rs:76:58 in function check_integer_inverse
+
+Check 14: check_integer_inverse.assertion.4
+	 - Status: SUCCESS
+	 - Description: ""independent reverse product""
+	 - Location: GP.rs:76:5 in function check_integer_inverse
+
+Check 15: mod_inv::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: GP.rs:15:18 in function mod_inv::{closure#3}
+
+Check 16: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::contains::<u32>.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: GP.rs:0:0 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::contains::<u32>
+
+Check 17: mod_inv.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: GP.rs:30:32 in function mod_inv
+
+Check 18: mod_inv.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: GP.rs:31:45 in function mod_inv
+
+Check 19: mod_inv.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: GP.rs:31:40 in function mod_inv
+
+Check 20: mod_inv.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: GP.rs:31:23 in function mod_inv
+
+Check 21: check_integer_inverse.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: GP.rs:76:16 in function check_integer_inverse
+
+Check 22: check_integer_inverse.division-by-zero.2
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: GP.rs:76:58 in function check_integer_inverse
+
+Check 23: mod_inv.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: GP.rs:31:23 in function mod_inv
+
+Check 24: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 25: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 26: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 27: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 28: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 29: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 30: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 31: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 32: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 33: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 34: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 35: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1910:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::le
+
+Check 36: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 37: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 38: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 39: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 40: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 41: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:50 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 42: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 43: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 44: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 45: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 46: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 47: std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:1908:59 in function std::cmp::impls::<impl std::cmp::PartialOrd for u32>::lt
+
+Check 48: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 49: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 50: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 51: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 52: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 53: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 54: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 55: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 56: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 57: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 58: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 59: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2138:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::le
+
+Check 60: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 61: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 62: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 63: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 64: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 65: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:28 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 66: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 67: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 68: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 69: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 70: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 71: std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/cmp.rs:2134:35 in function std::cmp::impls::<impl std::cmp::PartialOrd for &u32>::lt
+
+Check 72: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+Check 73: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+Check 74: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+Check 75: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+Check 76: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+Check 77: <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: ../../../work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core/src/ops/range.rs:1129:12 in function <std::ops::RangeInclusive<u32> as std::ops::RangeBounds<u32>>::end_bound
+
+
+SUMMARY:
+ ** 0 of 75 failed
+
+ ** 2 of 2 cover properties satisfied
+
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.829439s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+[replay exit=0 timeout=False]

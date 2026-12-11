@@ -1,0 +1,482 @@
+\documentclass[11pt,a4paper]{article}
+\usepackage[margin=26mm]{geometry}
+\usepackage{amsmath,amssymb,amsthm,booktabs,tabularx,array,microtype,enumitem}
+\usepackage{xurl}
+\usepackage[hidelinks]{hyperref}
+\usepackage{listings}\lstset{basicstyle=\ttfamily\small,breaklines=true,columns=fullflexible,frame=single,captionpos=b,aboveskip=0.8em,belowskip=0.8em}
+\newtheorem{theorem}{Theorem}[section]
+\newtheorem{proposition}[theorem]{Proposition}
+\newtheorem{example}[theorem]{Example}
+\theoremstyle{definition}\newtheorem{definition}[theorem]{Definition}
+\newcommand{\Pset}{\mathcal P}
+\newcommand{\Min}{\operatorname{Min}}
+\newcommand{\Up}{\operatorname{Up}}
+\newcommand{\Down}{\operatorname{Down}}
+\newcommand{\loss}{L}
+\newcommand{\code}[1]{\texttt{#1}}
+\title{When Verification Passes after Relaxation:\\Assurance-Aware Recovery of Contract-Based Programs}
+\author{Anonymous author}
+\date{}
+\begin{document}
+\maketitle
+\begin{abstract}
+Contract edits can restore verification while changing what the resulting proof supports. We study when locally inclusion-minimal repairs preserve an assurance-aware frontier of changes and losses. Preservation holds exactly when each locally successful label is weakly dominated by a label realized by a local minimum. One upstream Rust standard library harness, replayed with its repository-pinned Kani toolchain, exhibits a failure of this criterion. With dependency assertions enabled, the original and postcondition-only variants fail, while the guard-only and paired variants pass. The guard-only repair makes the paired repair nonminimal but leaves the helper's advertised result relation empty at modulus one. Under an internal source-specification policy, none of thirteen declared candidates can be a raw-minimal weak dominator of the paired label. Under a public source-specification policy, the guard-only repair covers that label. In the published DivRem benchmark, raw-minimum filtering, assurance-first filtering and direct constrained search all retain the same acceptable repair. Review records show that assurance influences maintenance, while the effect of raw-minimum filtering on adoption and its practical advantage over conventional checks remain unestablished.
+\end{abstract}
+
+\section{Introduction}
+Turning on dependency contract assertions for Rust's standard library exposed a call to a modular-inverse helper at modulus one. The helper's oddness requirement excluded that call. Relaxing the guard narrowly can make the existing caller proof pass, while leaving the advertised postcondition unsatisfiable on that input. The upstream patch corrects both clauses \cite{pr622}.
+
+A conventional nonvacuity check can detect the empty result relation. A separate question is whether the paired repair remains available for assessment after a candidate filter discards it. An inclusion-minimum filter retains a locally successful edit set only when none of its proper subsets succeeds. It can therefore discard an edit that is unnecessary for the local verdict yet changes the advertised guarantee or the available evidence. The consequences depend on the obligations and report units a reviewer chooses.
+
+We ask when local inclusion-minimal repair preserves the information required for assurance-aware recovery. The assessment consumes a declared pool, scoped verifier evidence, and an independently justified reference. The old contract may itself be defective. We separate source-contract entailment, verifier behavior and downstream guarantees.
+
+\noindent\textbf{RQ1 (Preservation).} When do local minima preserve the frontier, and what can incomplete evidence establish?\par
+\noindent\textbf{RQ2 (Occurrence).} Can the criterion fail in an actual verification workflow?\par
+\noindent\textbf{RQ3 (Policy).} How does the finding change with the reference and scope?\par
+\noindent\textbf{RQ4 (Practical relevance).} Does the loss demonstrably affect clients or maintenance beyond conventional checks and constrained search?
+
+We contribute a reference-relative model, an exact reuse criterion with conditional evidence bounds, an audited counterexample from a pinned upstream Kani harness, and contrasting evidence from a published Dafny benchmark and actual reviews. The mathematics uses established finite-order arguments. The contribution is their application to scoped verification evidence and the empirical distinction between cases where filtering loses information and cases where ordinary baselines suffice.
+
+\section{Motivating example and recovery vocabulary}\label{sec:episode}
+We start from six purposively selected PRs (\#622--\#627) in the same dependency-contract verification episode. The changes cover inverse arithmetic, harness-domain restrictions, cheaper predicate encodings, guarded allocation clauses, wide-pointer comparison and length metadata \cite{pr622,pr623,pr624,pr625,pr626,pr627}. They illustrate why a syntactic deletion taxonomy cannot describe all contract changes.
+
+The inverse helper takes a power-of-two modulus $m$ and $0\leq x<m$. Its old oddness clause excludes $(0,1)$, although modulo one there is only one residue. Deleting the clause entirely admits inputs such as $(0,2)$, which has no inverse. The narrow guard in Listing~\ref{lst:modinv} preserves that distinction. The existing configuration compiles out the postcondition under Kani, so P alone cannot repair the caller's guard proof.
+
+\begin{lstlisting}[float=htbp,caption={Changed helper clauses in PR \#622. Unchanged attributes are omitted.},label={lst:modinv}]
+- #[safety::requires(x % 2 != 0)]
++ #[safety::requires(m == 1 || x % 2 != 0)]
+  #[cfg_attr(not(kani),
+-   safety::ensures(|result| wrapping_mul(*result, x) % m == 1))]
++   safety::ensures(|result| wrapping_mul(*result, x) % m == 1 % m))]
+\end{lstlisting}
+
+Weakening a requirement can make a caller proof easier while enlarging the domain the implementation must support. Strengthening a public precondition can remove legitimate callers. Removing a check changes evidence without necessarily changing behavior. Edit inclusion alone consequently places no order on reference losses.
+
+\section{Reference-relative semantics}\label{sec:model}
+\subsection{Separate the specification, behavior, and proof scope}
+Consider a finite input universe $X$, and a nonempty output universe $Y_x$ for each $x\in X$. A reference contract contains a required client domain $K$, an admissible domain $D$ ($K\subseteq D\subseteq X$), and required output relations $Q_j(x)\subseteq Y_x$ on declared scopes $D_j\subseteq K$ (or other explicitly required inputs). The distinction between $K$ and $D$ allows optional inputs. It avoids equating every possible safe input with a mandatory API promise. The modeled reference sets $K=D$ except where noted. Background constraints, termination, frame properties, and implementation behavior are not inferred from these sets. They must be supplied as additional obligations when relevant.
+
+For a candidate $r$, let $A_r$ be its advertised admissible input set, $P_r(x,y)$ its postcondition evaluation in $\{\mathsf{true},\mathsf{false},\mathsf{undefined}\}$, and $V(r)$ its scoped verification status. An undefined contract expression is not equivalent to a false or omitted clause. The candidate has a specified check configuration $\eta_r$, and we write $T_r(x)$ for its actual possible behavior, which may be unknown. We assume total outputs only within the abstract output model below. A real proof may instead require explicit termination and definedness obligations.
+
+Domain adequacy requires $K\subseteq A_r\subseteq D$. The first inclusion concerns preservation of demanded client inputs. The second concerns not advertising inputs outside the independently allowed domain. For a required guarantee $j$ and each $x\in D_j$, contract adequacy requires that the relevant postcondition be defined, that it admit at least one allowed output, and that all its admitted outputs satisfy $Q_j(x)$. These are contract-level tests, not claims about the actual behavior $T_r$. In particular, an implementation can in fact satisfy $Q_j$ even when its weakened postcondition does not imply it. Conversely, a satisfiable postcondition alone does not prove that the implementation realizes it.
+
+A recovery may consequently be classified relative to the reference as: (a) adequate and evidenced, (b) a specification-level change requiring authorization or correction, (c) an evidence gap (including a disabled check or missing proof), or (d) a known behavior violation when an actual counterexample exists. These categories may coexist for different obligations. The word relaxation denotes an edit to a condition, not a verdict about its effect on assurance. A callee precondition correction can improve both the specification and what can be verified. A syntactic postcondition replacement can preserve its intended guarantee while changing definedness. An omitted check alone cannot establish the omitted property.
+
+\subsection{What does an accepted proof actually entail?}
+Fix a candidate and a reference property $Q(x)$. Suppose sound verified evidence restricts the possible output at $x$ to a nonempty set $E(x)\subseteq Y_x$. For example, a proved postcondition supplies its admitted output set on the proved input scope. A check suppressed outside that scope supplies no such restriction by itself. Absent other evidence, take $E(x)=Y_x$. Multiple justified restrictions can be intersected, but an empty intersection must be treated as inconsistent evidence rather than vacuous assurance. We consider a finite model with independent choices of a nonempty output at each input. This is an information abstraction, not a claim that all such functions are expressible by a given language or fixed implementation.
+
+\begin{proposition}[Exact per-input evidence]\label{prop:output}
+In the independent-output model, $Q(x)$ is warranted for every compatible implementation at $x$ if and only if $E(x)\subseteq Q(x)$. It is violated in every compatible implementation if and only if $E(x)\cap Q(x)=\varnothing$. Otherwise both satisfying and violating outputs are compatible. For a universal property on a nonempty domain, warranted validity requires the first test at every input. Warranted falsity requires the second at some input. If every input admits a good output, a satisfying deterministic behavior can be constructed by choosing one at each input.
+\end{proposition}
+\begin{proof}
+The inclusion and disjointness tests are immediate from the nonempty output set. If inclusion fails, choose an output in the set difference. If intersection is nonempty, choose an output there. Extend any local choice by selecting an arbitrary allowed output at each other input. This yields compatible total functions, proving necessity in the stated model. The universal case follows by the same independent choices.
+\end{proof}
+The proposition is a direct logical consequence of the semantics, not a new theorem of Hoare logic. Its function is to prevent an important category error: a countermodel to contract implication is evidence that a claim is not justified by the contract, not necessarily a counterexample to the real program. A concrete execution violating the reference property is stronger evidence. Similarly, a suppressed check is not by itself a counterexample to the property. The candidate may still be correct. An independent proof can establish that fact.
+
+\section{Limits of raw-minimum reuse}\label{sec:frontier}
+\subsection{From scalar recovery to a product order}
+Let $L$ be a finite set of edit actions. Candidate action sets $R\subseteq L$ represent explicitly defined variants, with conflicts excluded as necessary. Let $F\subseteq\Pset(L)$ be the family of variants with a successful local recovery under the declared verification configuration. We treat timeouts and unverified candidates separately. Neither is automatically a failed semantic property. Let $I$ be the report vocabulary, and $q:\Pset(L)\to\Pset(I)$ a monotone change-footprint map, such as touch-any grouping of action blocks. A footprint names affected units. It is not an assertion that applying all edits in those units would verify.
+
+Let $J$ be a finite set of independently declared assurance obligations. An exact loss set $\loss(R)\subseteq J$ records which obligations fail a chosen reference criterion. One may use separate obligations for advertised domain, semantic guarantee adequacy, and evidence coverage, or use a semantic loss set and track missing evidence as uncertainty. These policies must be declared rather than conflated. In the former interpretation, an unestablished evidence-coverage obligation is itself a failure of that evidence requirement, not a semantic counterexample. We do not sum heterogeneous obligations into a single unmotivated numerical score.
+
+The report label of a successful candidate is $(q(R),\loss(R))$. Define weak dominance by componentwise inclusion and strict dominance by weak dominance with at least one strict inclusion. The assurance-aware frontier is the minimal set of \emph{labels} under this order. Candidates with identical labels are tied and must retain their identities if alternatives matter. The choice of objectives is a policy: a reviewer can declare hard obligations that must not be lost, and reject violating candidates before computing the frontier. This filtering is not equivalent to trusting the new verifier verdict.
+
+\begin{theorem}[Exact criterion for reusing raw minima]\label{thm:reuse}
+Let $M=\Min F$ be the inclusion-minimal successful action sets and let $H(S)=\{(q(R),\loss(R)):R\in S\}$. Then
+\[
+\Min H(M)=\Min H(F)
+\quad\Longleftrightarrow\quad
+\forall R\in F\ \exists R_0\in M:\ (q(R_0),\loss(R_0))\preceq(q(R),\loss(R)).
+\]
+A sufficient condition is $\loss(R_0)\subseteq\loss(R)$ whenever $R_0\subseteq R$ and both are successful. Neither source monotonicity nor report-level monotonicity is required for the equivalence.
+\end{theorem}
+\begin{proof}
+In any finite partially ordered set, a family and its minimal elements have the same upward closure. If the condition holds, the upward closure of $H(M)$ contains $H(F)$. The reverse inclusion follows from $M\subseteq F$. Equality of upward closures is equivalent to equality of minimal elements. Conversely, if the minimal label families agree, descend from the label of any $R\in F$ to a minimal label of $H(F)$. That label is realized by a member of $M$. For the sufficient condition, descend inside $F$ to a raw minimum contained in $R$ and use monotonicity of $q$ and the loss hypothesis.
+\end{proof}
+This criterion is elementary order theory, but its consequence for recovery is significant. A raw minimum can discard a change that is unnecessary to make verification pass yet essential to recover assurance. The sufficient condition gives one way to certify reuse. Monotonicity of recovery alone supplies no ordering on losses.
+
+\begin{example}[Monotone recovery, non-monotone assurance]\label{ex:extra}
+Let $L=\{a,b\}$, where $a$ suppresses a failed check, and $b$ adds a separately validated certificate after a code correction. Consider a stipulated successful family $F=\{\{a\},\{a,b\}\}$, with $q$ the identity. Let $\loss(\{a\})=\{j\}$ for the unestablished obligation and $\loss(\{a,b\})=\varnothing$ because the independent certificate establishes it. The two labels are incomparable. $M=\{\{a\}\}$ loses the zero-loss option. This is a finite countermodel, not a claim that the suppression itself repairs a program. If both edits are grouped into the same report unit, the second label strictly dominates the first, so the projected frontier computed from raw minima is wrong even though the recovery family is upward closed.
+\end{example}
+
+\subsection{Partial evidence and exact frontier membership}
+The previous result assumes exact loss sets. In practice a candidate can be checked for some obligations but not others. For each known successful candidate $r$, let $L^-_r$ be the set of definitively lost obligations, and $L^+_r$ the union of definitively lost and unresolved obligations. A compatible exact semantic loss lies in the interval $L^-_r\subseteq \loss_r\subseteq L^+_r$. All obligations in $J\setminus L^+_r$ are established relative to the stated evidence model. An unknown does not become a failure merely because it is in $L^+_r$. We make the strong, explicit interval-product assumption that all combinations of sets in these intervals are compatible. In applications where source constraints imply dependencies between obligations or between candidates, this assumption gives an overapproximation: the sufficient conclusions remain conservative, but the converse and sharpness need not hold. Verification success and the candidate collection are fixed here. This is not a completeness guarantee about unseen repairs.
+
+Let $f_r=q(R_r)$ denote the footprint. Write $(f,l)\prec(g,m)$ for strict dominance. We ask which \emph{candidate identities} belong to the frontier in every compatible world, and which belong in at least one. Identical labels tie rather than eliminate either candidate.
+
+\begin{theorem}[Exact certain and possible frontier]\label{thm:interval}
+Under the interval-product assumption, a candidate $r$ is on the frontier in every compatible completion if and only if
+\[
+\nexists s\ne r:\ (f_s,L^-_s)\prec(f_r,L^+_r).
+\tag{1}
+\]
+It is on the frontier in at least one compatible completion if and only if
+\[
+\nexists s\ne r:\ (f_s,L^+_s)\prec(f_r,L^-_r).
+\tag{2}
+\]
+In particular, these tests require only extremal evidence labels rather than enumeration of all completions.
+\end{theorem}
+\begin{proof}
+For (1), if an extremal dominator exists, choose its lower loss and the target's upper loss. The product assumption provides a world in which the target is dominated. Conversely, a dominator in any world remains a dominator if its loss is decreased to its lower bound and the target's loss is increased to its upper bound. Strictness is preserved: a strict footprint inclusion stays strict. Otherwise strict loss inclusion stays strict under these changes.
+For (2), a dominator at the displayed extremes dominates in every world by the same monotonic argument. If none exists, simultaneously assign the target its lower loss and all other candidates their upper losses. The product assumption permits this world, and the target has no dominator there. This proves both directions including equality/tie cases.
+\end{proof}
+The test is $O(n^2)$ pair comparisons for $n$ candidates, each using finite set inclusion. No assertion of polynomial-time generation or verification of the candidates is made. The interval representation is exact only for the stated evidence abstraction. If two candidates' losses must always be equal, a separate extremal assignment may be impossible. We next handle correlations within a candidate. Arbitrary cross-candidate correlations remain outside the exactness claim.
+
+\subsection{Correlated obligations: loss-family antichains}
+Per-obligation intervals can destroy important information. For a single candidate, several guarantees may constrain the same output, so their truth values need not be independently variable. Let $\mathcal A_r\subseteq\Pset(J)$ be the nonempty family of exactly compatible loss sets. We allow arbitrary correlations inside $\mathcal A_r$, but still assume that candidate-level completion families combine independently. Define $m_r=\Min\mathcal A_r$ and $M_r=\operatorname{Max}\mathcal A_r$ under inclusion.
+
+\begin{theorem}[Compositional evidence and antichain frontier tests]\label{thm:joint}
+Assume each candidate has a finite nonempty output evidence fiber $E_r(x)$ for every input, with independent choices across inputs. Let $d_r$ be its fixed set of other semantic losses, and let
+\[
+ C_{rx}=\big\{\{j:x\in D_j,\ y\notin Q_j(x)\}: y\in E_r(x)\big\}.
+\]
+For universal reference guarantees, the exact compatible loss family is
+\[
+ \mathcal A_r=\left\{d_r\cup\bigcup_{x\in X} c_x:c_x\in C_{rx}\right\}.
+\]
+Both $m_r$ and $M_r$ can be computed by successive pairwise set unions, keeping only the corresponding inclusion-extreme antichain after each step. If candidates combine independently, $r$ is certainly nondominated iff
+\[
+ \nexists s\ne r,\ a\in m_s,\ b\in M_r:\ (f_s,a)\prec(f_r,b).
+\]
+It is possibly nondominated iff
+\[
+ \exists b\in m_r\quad\forall s\ne r\quad\exists a\in M_s:\ (f_s,a)\not\prec(f_r,b).
+\]
+These tests reduce to Theorem~\ref{thm:interval} when the exact loss family is an interval.
+\end{theorem}
+\begin{proof}
+A universal guarantee fails exactly when it fails at at least one input. Each behavior compatible with the evidence therefore has the displayed union of losses, and any displayed union is realized by choosing one witness output for each fiber. For any finite set families $U,V$, a member of $U$ containing a smaller member cannot contribute a new inclusion-minimum of $\{u\cup v:u\in U,v\in V\}$, because union is monotone. The dual holds for maxima. Finite descent/ascent and induction prove the antichain computation. For certainty, any dominating completion can be made more favorable to the dominator by descending its loss to $m_s$ and ascending the target loss to $M_r$. Strictness is preserved. Every such extreme is attainable. For possibility, if an undominated world exists, descend the target loss to some $b\in m_r$ and ascend every other loss to its maximal family, which cannot introduce a strict dominator. Conversely choose the displayed target loss and one non-dominating maximal loss for each competitor. Candidate independence makes these choices simultaneously attainable. The interval case has one least and one greatest member.
+\end{proof}
+The antichain method avoids enumerating the Cartesian product of all output fibers, but antichains may themselves be exponential. It handles universal obligations with shared output dependence, not arbitrary temporal or relational requirements across executions. For such requirements, a joint solver relation or richer evidence model would be needed. The finite construction gives one concrete semantics from which the uncertain objective sets arise, rather than treating them as unexplained numerical intervals.
+
+\begin{example}[Individually unresolved, jointly impossible]
+Two reference requirements expect output bits $(1,1)$. Candidate $r$ has evidence allowing only $(0,1)$ or $(1,0)$. Another candidate $s$ with the same footprint has evidence forcing $(1,1)$. The exact losses of $r$ are $\{\{p\},\{q\}\}$. Each obligation is individually unresolved, but both cannot be satisfied simultaneously. The interval from the empty set to $\{p,q\}$ allows an artificial empty loss, incorrectly retaining $r$ as possibly nondominated. The antichain test eliminates $r$ in every compatible world. This is a controlled information-theoretic example, not an observed developer patch.
+\end{example}
+
+\paragraph{Actionable certificate.} For a currently uncertain candidate, (1) identifies potential dominating competitors and the obligations whose verification may eliminate those competitors. Equation (2) detects candidates that cannot survive any allowed completion. The result does not select a universally optimal next query and does not replace proof of candidate-collection completeness. A report can expose a candidate identifier, check configuration, reference version, footprint, established/violated/unknown obligations, and the exact frontier claim. A footprint is not an executable group action: for nonempty partition blocks $\beta(i)$, let $B(G)=\bigcup_{i\in G}\beta(i)$ and $q(R)=\{i:R\cap\beta(i)\ne\varnothing\}$. Then $R\subseteq B(q(R))$, but feasibility of $R$ need not imply feasibility of $B(q(R))$ unless feasibility is upward closed or a separate bridge is established.
+
+\section{Empirical methodology}\label{sec:method}
+We distinguish measured local verdicts, source-contract assessments, reduced-model checks, upstream authors' reports and external maintenance records. The primary experiment reuses archived measurements for one actual upstream harness. Synthetic callers and the reduced models address mechanism rather than prevalence. The DivRem experiment checks a contrasting selection objective, and the review audit assesses practical relevance.
+
+\paragraph{Native replay.}
+The predecessor is \path{6503980d324f6b44bf372da0d1204920bfbf6f97}. Its toolchain is Kani \path{d4df833c8f8f18e632e7b0a7945bb2161f708990}, Rust \path{nightly-2025-11-25}, CBMC 6.8.0. The PR authors reported Kani \path{152c6a8c875d9886a67e229247b4826d6105ccfd} and CBMC 6.10.0. This pin uses Rust \path{nightly-2026-02-05}. Native runs use a 600\,s wall cap and the exact sentinel \path{slice::verify::align_to_from_u16::align_to_u8}. Mode A checks dependency assertions. Mode B uses \path{--no-assert-contracts}. Both retain the slice proof target, with its own precondition assumed and its postconditions checked. The audited harness adds no explicit stub or assumption. Existing verifier models and upstream assumptions remain in force.
+
+The frozen original protocol requires successful inventory for a local PASS. The targeted addendum separately requires exact harness selection, source and command binding, the reached property and unwind results. O, G and GP already had logs at its retrospective cutoff. P followed within the existing serial job. Build errors, timeouts and unmeasured variants are separate from verification failures.
+
+\paragraph{Edits and reference.}
+The thirteen declared candidates are O, P, G, GP, E, PE, GE, GPE, D, DP, DE-old, DE and I. O is unchanged. G guards the old oddness requirement. P corrects the postcondition. E enables the resulting helper postcondition, D deletes the oddness guard, and I bypasses the helper at reduced alignment one. DE-old and DE enable the old and corrected postconditions after deletion, respectively. Report units are the precondition, postcondition and implementation. Internal source loss covers required admission, no overadmission, postcondition definedness, nonemptiness and reference entailment. Implementation and property coverage are tracked separately. Public scope concerns the advertised contract and least offset for \code{u16} raw pointers at target alignment one.
+
+The internal source oracle is the congruence $xy\bmod m = 1\bmod m$. The native label assesses that relation over word outputs without a separate canonical-representative requirement. The extracted caller also checks the output range. For a power of two $m>1$, B\'ezout's identity gives existence exactly for odd $x$. At $m=1$ there is one residue. Both sides of the corrected equation are zero. Since $m$ divides $2^{64}$, wrapping multiplication preserves the residue modulo $m$. Definedness, nonemptiness and entailment are evaluated separately. The source reference and report units have no independent human requirements validation.
+
+\paragraph{Contrast and maintenance.}
+On the pinned ContractChecking example we materialize W, the published change from $n>0$ to $n\ne0$ in the callee, and S, the published strengthening $d<n$ in the caller \cite{contractchecking}. O is original and WS is their constructed union. The bodies stay fixed. Local success requires full-file Dafny verification. Acceptance additionally preserves the original caller domain $d\ge0\wedge n\ne0$. Exact domain implication is checked separately. The direct baseline solves for the two edit choices under call compatibility and this domain condition, then verifies the selected program in Dafny. Dafny 4.11.0 and Z3 4.12.1 run serially with a 30\,s process cap. This reuses published formulas without rerunning the ContractChecking generator.
+
+The review study reads the public Challenge 12 submissions and decisions retrospectively. The tool audit traces candidate generation, filtering, ranking and return paths. CI records give execution context, and an implemented generation cutoff establishes that a candidate can be omitted under some conditions. Neither alone demonstrates a missing acceptable repair.
+
+\section{Empirical results}\label{sec:eval}
+\subsection{Pinned upstream replay and the missing label}\label{sec:native-attempt}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Variant & Targeted A / B & Original gate A / B & Reached guard in A \\ \midrule
+O  & Fail / Pass & Fail / Unknown & Old oddness requirement fails \\
+P  & Fail / Pass & Fail / Unknown & Old oddness requirement fails \\
+G  & Pass / Pass & Unknown / Unknown & Guarded requirement succeeds \\
+GP & Pass / Pass & Unknown / Unknown & Guarded requirement succeeds \\
+\bottomrule
+\end{tabularx}
+\caption{Exact upstream sentinel under the repository pin. All four inventory attempts timed out. The targeted and direct verifier verdicts agree for all eight invocations. The helper postcondition is compiled out in both modes.}
+\label{tab:targeted-factorial}
+\end{table}
+
+Mode A observes a reachable guard with property suffix \path{mod_inv::{closure#3}.assertion.2}, plus a separate unreachable generated copy. On that path the source stride is two and destination alignment one, specializing the helper arguments to $(0,1)$. Reported unwind assertions are successful or unreachable. Mode B succeeds on the slice target with the helper guard absent. Table~\ref{tab:targeted-factorial} distinguishes the exact executions from the inventory gate. The PR authors' successful historical verification claims are separate \cite{pr622}.
+
+With the author pin at the exact predecessor, four direct invocations yield \textsc{Build Error} before verifier properties, because the compiler rejects internal \code{core} attributes. An alternative historical revision uses that pin but already contains GP and differs in its wrapper and surrounding source. It was assessed at the source level.
+
+\paragraph{Testing Theorem~\ref{thm:reuse}.}
+G is raw-minimal because O fails. GP is locally successful and nonminimal because G is a proper subset. Its internal source-specification label is
+\[
+(\{\text{precondition},\text{postcondition}\},\varnothing).
+\] G admits modulus one but the old relation requires a residue of one, where every residue is zero. Vacuous entailment leaves its nonemptiness loss intact. One sufficient exclusion per possible raw-minimal weak dominator of GP is:
+
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}lX@{}}\toprule
+Candidates & Sufficient exclusion \\ \midrule
+O, P & Measured local failure \\
+G, E, PE & Definite source loss: empty old result relation for G, and excluded required input for E and PE \\
+D, DP, DE-old, DE & Definite source loss: admit the noninvertible input $(0,2)$ \\
+GE, GP, GPE & Contain the measured passing proper subset G \\
+I & Implementation footprint outside GP's footprint \\
+\bottomrule
+\end{tabularx}
+\end{center}
+
+Nine of the thirteen candidates have no targeted measurement. They remain eligible in principle, and the exclusions for those candidates use independent facts rather than assumed failure. Theorem~\ref{thm:reuse} therefore yields frontier inequality in every completion consistent with the stated facts. This is \textbf{supported for the exact upstream sentinel, repository-native toolchain, mode A, declared candidate pool, and internal specification policy}. The certificate resolves the GP-label test. Other parts of the full frontier remain undetermined.
+
+\subsection{Extracted helper and activation controls}
+The extracted experiment uses the helper arithmetic and a researcher-written two-input caller, $(0,1)$ and $(3,8)$, at the author pin. Of twelve variants, six pass and six fail in mode A, while all twelve pass in mode B. Enabling the old clause in GE and the corrected clause in GPE supplies the separate activation comparison in Table~\ref{tab:extract}.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lllX@{}}\toprule
+Variant & Local A / B & Unit entry / return in A & Evidence in A \\ \midrule
+GE & Fail / Pass & Satisfied / Unsatisfiable & Old postcondition fails at \path{mod_inv::{closure#3}.assertion.5} \\
+GPE & Pass / Pass & Satisfied / Satisfied & Corrected postcondition succeeds at the same suffix \\
+DE & Pass / Pass & Satisfied / Satisfied & Corrected check passes on both inputs. Source admits other forbidden inputs \\
+\bottomrule
+\end{tabularx}
+\caption{Extracted-body activation and reachability controls. The unit covers describe the synthetic caller, not the upstream harness.}
+\label{tab:extract}
+\end{table}
+
+GE reaches the intended case and fails the old assertion, with no reached return after that check. GPE checks the corrected assertion and reaches both covers. Independent arithmetic probes of GP pass at modulus one and for nonunit powers of two through 256. The full-width nonunit probe times out at 600\,s. These measurements examine the extracted body. Separate concrete arithmetic tests cover 65,536 enumerated inputs and 282 additional boundary cases. In extracted mode A, the raw minima are G and D. GP and GPE share a zero-source-loss label missing from those minima.
+
+\subsection{Internal versus public assurance scope}
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Policy & GP-label result in mode A & Reason or evidence gap \\ \midrule
+Internal source & No raw-minimal weak dominator & G loses postcondition nonemptiness \\
+Public source & Covered by raw minimum G & Both have zero public source loss. G touches fewer units \\
+Public implementation & Inconclusive & Independent upstream least-offset proof is unmeasured \\
+\bottomrule
+\end{tabularx}
+\caption{Three policies applied to the same targeted replay. Public source coverage settles this label comparison alone.}
+\label{tab:scopes}
+\end{table}
+
+Table~\ref{tab:scopes} shows the effect of assessing the advertised public contract, which neither G nor GP changes in this scope. G covers GP's label, so that label is no longer an internal-style counterexample. Full public frontier equality remains unestablished. The implementation-only candidate I returns zero at reduced alignment one, consistent with the least-offset requirement there, but its independent upstream proof is unmeasured. The internal full-width implementation verdict is also unresolved. The archived source argument for the inverse update and its mask has different provenance from a verifier proof.
+
+On the confirmed native passes, the internal source-policy frontier contains G and GP without unresolved source loss. Under the expanded assurance policies, the conservative native internal lower and upper identity bounds both contain G and GP. The public assurance lower bound contains G and the upper bound contains G and GP. These bounds are conditional on confirmed local passes. Shared code and proofs can correlate losses. Theorems~\ref{thm:interval} and~\ref{thm:joint} yield exact membership only under their completion assumptions. Unknown local eligibility can change the complete frontier without changing the internal GP-label certificate.
+
+\subsection{DivRem contrastive selection}
+Dafny verifies W, S and WS in Table~\ref{tab:divrem}. The original fails the call precondition. The previously admissible pair $(d,n)=(1,-1)$ violates the strengthened caller requirement in S and WS. A counterexample query for W's domain preservation is unsatisfiable. W and S are the local minima. Only W meets the acceptance requirement. Direct search selects W, and adding a blocking clause yields an unsatisfiable search formula. The selected program also passes Dafny.
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lXlll@{}}\toprule
+Variant & Edit & Dafny & Caller domain & Raw minimum \\ \midrule
+O & Published input program & Fail & Preserved & Ineligible \\
+W & Callee permits a nonzero divisor & Pass & Preserved & Yes \\
+S & Caller additionally requires $d<n$ & Pass & Excludes input & Yes \\
+WS & W and S, constructed & Pass & Excludes input & No \\
+\bottomrule
+\end{tabularx}
+\caption{All four variants in the frozen DivRem pool. W and S materialize published formulas and WS is a study control.}
+\label{tab:divrem}
+\end{table}
+
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}Xll@{}}\toprule
+Selection schedule & Checks accounted for & Retained & Lost acceptable \\ \midrule
+Raw minima before domain check & Four local and two domain checks & W & 0 \\
+Domain check before minimization & Four local and four domain checks & W & 0 \\
+Direct constrained search & Two SMT queries in one process and one Dafny confirmation & W & 0 \\
+\bottomrule
+\end{tabularx}
+\caption{DivRem selection under the same hard acceptance requirement. No checks timed out or returned unknown.}
+\label{tab:selectors}
+\end{table}
+
+The single-shot work sums for Table~\ref{tab:selectors} are 4.316\,s, 4.329\,s and 1.086\,s. The first two sums reuse the same measured Dafny results. These sums include process startup and are not tool throughput measures. Unlike \#622, this comparison measures preservation of an acceptable candidate under a hard domain requirement, not preservation of an entire Pareto frontier.
+
+\subsection{External maintenance evidence and study gates}
+\begin{table}[htbp]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+Evidence & Review or decision & Supported inference \\ \midrule
+PR \#544 change request & Restore shared loop annotations or justify removal and assess coverage impact & Scope mattered. Resultant regression was unmeasured \\
+PR \#637 acceptance and \#544 closure & Credit for fixing vacuous multiplication proofs and adding covers & Nonvacuity mattered in ranking the submissions \\
+\bottomrule
+\end{tabularx}
+\caption{External Challenge 12 records for two distinct stages of maintenance review \cite{challenge,review544,closure544,pr637}.}
+\label{tab:maintenance}
+\end{table}
+
+The later closure evaluates whole submissions, including independent multiplication proofs. The revised \#544 also restores the annotations. Ordinary covers directly address the main reason given for accepting \#637. Evidence that restricting a search to raw minima would obstruct its selection is absent. This retrospective phase concluded \textsc{Redesign}, since no screened case justified a common local objective and a discriminating selection policy beyond ordinary baselines. The repair-search phase concluded \textsc{Stop} after its source audit and the DivRem contrast. The advertised SpeciFix per-fault experiment archives were unavailable. Source-level omission mechanisms were confirmed, but no documented acceptable candidate was shown to have been lost by actual repair search.
+
+\section{Discussion}
+\paragraph{RQ1 and RQ2.}
+Reuse is safe when the retained labels weakly cover all successful labels. If losses cannot increase when taking successful subsets and the footprint is monotone, the criterion holds. The Kani result shows why the loss condition matters. Correcting the postcondition improves the latent contract, although the guard alone is enough for the enabled local proof. Filtering before assurance assessment can eliminate a distinct report label even when the assessor has a reliable ordinary nonvacuity check.
+
+\paragraph{RQ3.}
+The internal source policy distinguishes G from GP. The public source policy has no corresponding loss for G and covers that same target label. An independent implementation claim needs evidence from the relevant obligations and actual scope. Unknown implementation or coverage evidence cannot be converted into a definite semantic loss.
+
+\paragraph{RQ4.}
+Review evidence establishes that assurance matters in maintenance. The effects of raw-minimum filtering on real selection, caller proofs or adoption remain unestablished. Existing nonvacuity or strength checks can suffice where the acceptable alternative survives, and search can incorporate acceptance constraints directly when a suitable encoding is available. DivRem illustrates both points. Operational benefit from exact partial-evidence frontiers remains unmeasured.
+
+\section{Related work and novelty boundary}\label{sec:related}
+Minimal correction subsets formalize inclusion-minimal removal that restores satisfiability \cite{mcs}. Diagnosis permits hierarchies and projection with re-minimization \cite{grastien}. Our footprint groups report units without making them executable edits. Abstract interpretation and monotone function identification provide established approaches to preservation and minimal-set generation \cite{grs,bioch}. Certified multiobjective MaxSAT and uncertain Pareto analysis provide established dominance and necessary/possible efficiency concepts \cite{jabs,engau}. The order-theoretic results here are applications of established principles. Their use with reference-relative contract and verifier evidence, together with the scoped comparison and its negative controls, is the contribution under evaluation.
+
+Reactive contract repair and assume-guarantee refinement synthesize or modify specifications under domain-specific constraints \cite{reactive,contractrepair}. IronSpec, MutDafny and DafnyCert provide specification tests, mutation or determinacy certificates \cite{iron,mutdafny,dafnycert}. Proof-dependency diagnostics can detect some contradictory assumptions \cite{proofdep}. Modular verification uses asserted or assumed clauses depending on the verification context. Kani's contract and cover support can provide obligation and reachability evidence for our assessment \cite{kanidocs}. These techniques can assess candidates directly, given that search retains them for evaluation.
+
+SpeciFix combines Eiffel contract edits with trace-based ranking \cite{specifix}. Its released EVE implementation also caps proposal generation before scoring. ContractChecking from the SpecRep project skips strengthening branches of pure weakenings that pass its trace validation \cite{contractchecking}. DafnyFix principally uses single transformations of implementations and applies success-dependent expansion \cite{dafnyfix}. These design choices differ from minimum edit counts or inclusion-minimal filtering. Ranking and output limits are separate again. ICEBAR applies a property oracle before returning an Alloy repair and can continue search with counterexample feedback \cite{icebar}. It exemplifies an existing assurance-guided search order. Source inspection establishes possible omission in the audited implementations, while the benchmark and review records establish no actual lost acceptable candidate beyond the declared internal label experiment.
+
+\section{Threats to validity}
+\paragraph{Internal.}
+The exact sentinel was classified retrospectively and the inventory timed out. The native factorial and the extracted controls use different toolchains and callers. Source receipts, property IDs and covers establish the stated scopes. Neither an enabled-clause PASS nor a cover proves behavior over a broader input family. The independent full-width inverse check timed out.
+
+\paragraph{Construct.}
+Edit atoms, required guarantees and report units are explicit study choices. The mathematical reference is separately derived from modular inverse semantics, without a separate human requirements review. Label retention, preservation of candidate identities and practical repair acceptance are different constructs. The 262,656 interval and loss-family configurations are mathematical regression checks. The 1,214 public CI records are aggregated status records and may include reruns, rather than independent harness results. DivRem uses a hard caller-domain policy and published formulas, with a constructed combined variant.
+
+\paragraph{External.}
+The primary result uses one sentinel, one Rust verification episode and a fixed pool. The negative selection result concerns one published example. Challenge 12 concerns maintenance decisions comparing whole submissions. The study establishes possibility and a scoped occurrence rather than frequency or an adoption effect. Exact public implementation assurance and a complete native frontier remain open.
+
+\section{Conclusion}
+Local inclusion-minimality preserves the assurance-aware label frontier exactly when the retained labels weakly cover the full successful family. One actual upstream Kani workflow violates this condition under its internal source-specification policy. The same target label is covered under the public source policy. In DivRem, ordinary assurance checks and direct constrained search both retain the only acceptable repair. The study establishes a limit on inferring assurance from a locally minimal repair family. It leaves open whether applying the characterization improves public proofs, real maintenance outcomes or repair selection beyond existing techniques.
+
+\paragraph{Disclosure.}
+OpenAI Codex was used to consolidate the manuscript and prepare evidence summaries and offline checks from the archived research artifacts.
+
+\appendix
+
+\section{Conditional relaxation under a fixed vocabulary}\label{sec:guard}
+When a precondition is too restrictive, full deletion is not the only choice. Let the old admission set be $A\subseteq D$ and the required calls $K\subseteq D$. A conditional relaxation admits $A\cup G$. A guard language is represented here by a finite partition $\Pi$ of $X$: a guard is any union of its cells, such as all Boolean combinations of a fixed set of observable predicates. This is a restricted expressiveness model, not a general program synthesis algorithm. Let $W=K\setminus A$ and $G_*=\bigcup\{C\in\Pi:C\cap W\ne\varnothing\}$.
+\begin{proposition}[Guard feasibility and least relaxation]\label{prop:guard}
+There exists a guard $G$ in this language satisfying $K\subseteq A\cup G\subseteq D$ if and only if $G_*\subseteq D$. When feasible, $G_*$ is the unique least guard under inclusion, and $A\cup G_*$ is the least admissible expanded domain. If infeasible, any cell meeting both $W$ and $X\setminus D$ is a witness that no such guard exists. Refining the partition cannot invalidate an existing admissible guard.
+\end{proposition}
+\begin{proof}
+A guard admitting each missing required input must contain its entire cell, hence contains $G_*$. If $G_*$ intersects the forbidden domain, every such guard does. Otherwise $G_*$ itself satisfies both inclusions, and all others contain it. Every old cell is a union of refined cells, so refinement preserves expressibility of an existing guard.
+\end{proof}
+This is the usual closure construction for definable sets, included as a baseline. It does not certify the implementation on the expanded domain, establish postcondition definedness, or validate the reference domain. A real repair must still discharge those obligations. The key engineering output of infeasibility is a pair of states that cannot be distinguished by the selected vocabulary, not an invitation to delete the entire precondition. Even with an expressible guard, the resulting candidate may need additional postcondition or implementation edits.
+
+\subsection{Guard synthesis and abstraction failure}
+We used two observed missing-call witnesses: $(0,1)$ for \#622 and the zero-offset, non-ZST, allocation-less observation for \#625. Eight fixed predicate vocabularies were examined, enumerating 44 cell-union guards in total. Constant and parity-only vocabularies cannot separate the \#622 missing input from $(0,2)$, which is forbidden. Adding a modulus-one feature permits the exact missing admission. Likewise, a vocabulary containing only the previous allocation/ZST condition cannot distinguish the \#625 missing safe zero-offset case from an unsafe nonzero-offset case. The zero-offset feature makes a guard feasible. Refining it with the existing allocation/ZST predicate yields a smaller guard expression in set semantics, but the same least newly admitted input, because previously admitted inputs do not change the expanded domain. The enumerated least guard matched Proposition~\ref{prop:guard} in all eight grammars. The features were selected after reading the PRs, so this tests the construction, not automated discovery of the necessary feature.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llrrX@{}}\toprule
+Case & Vocabulary & Guards & Admissible & Missing admissions in least expansion \\ \midrule
+622 & Constant & 2 & 0 & Inexpressible \\
+ & Parity & 4 & 0 & Inexpressible \\
+ & Modulus-one & 4 & 1 & 1 \\
+ & Both & 8 & 2 & 1 \\
+625 & Constant & 2 & 0 & Inexpressible \\
+ & Allocation/ZST & 4 & 0 & Inexpressible \\
+ & Zero-offset & 4 & 1 & 1 \\
+ & Both & 16 & 4 & 1 \\
+\bottomrule\end{tabularx}
+\caption{Conditional-relaxation search. Guard count includes distinct cell unions, even when two unions yield the same expanded domain.}\label{tab:guards}
+\end{table}
+
+\section{Reduced-model controls}\label{sec:reduced}
+\subsection{Protocol and provenance}
+We separate five evidence classes: (E1) inspected upstream PR descriptions/diffs and their author-reported results, (E2) new executable reduced semantic models, (E3) new SMT checks of explicitly encoded reduced obligations, (E4) exhaustive finite regression of a mathematical characterization, and (E5) native replays and separately scoped executable probes. The models were constructed after inspection of the patches. They are mechanistic re-analyses, not independent discovery, blinded validation, or out-of-sample prediction. The reference semantics are derived from the PR's documented mathematical/API intent, not from an independent requirements stakeholder. We use a finite observable input model and independent reference predicates where possible, then compare original, upstream-shaped, deletion, suppression, and intermediate variants. We freeze the domain before evaluating the variants within each case.
+
+The local proxy checks selected caller admission conditions and evaluates enabled modeled postconditions on a designated output for every admitted input. The reference checker separately checks required-domain inclusion, no overadmission, totality and satisfiability of the postcondition on required admitted inputs, and inclusion of its allowed outputs in the independently specified output relation. The reference-evidence criterion additionally requires that the local model checks pass, both modeled pre/post checks be enabled, and the designated outputs satisfy the reference relation. This intentionally strict criterion is specific to this experiment. An independent proof could replace an enabled check in a real workflow. It does not establish that a full upstream implementation satisfies a reference contract. A failing local proxy means only failure of a modeled check.
+
+\subsection{PR \#622: guard and companion postcondition}
+The upstream edit changes the oddness precondition to allow $m=1$, and changes the inverse postcondition from $(xy)\bmod m=1$ to $(xy)\bmod m=1\bmod m$. The postcondition is disabled for Kani in that source configuration. The PR reports four previously failing harnesses passing with dependency contracts asserted and eight alignment harnesses passing in both configurations \cite{pr622}.
+
+Our input universe comprises $(x,m)$ with $m\in\{1,2,4,\ldots,256\}$ and $0\le x<m$ (511 inputs). We define the admissible domain by existence of a modular inverse $y\in[0,m)$ satisfying the mathematical congruence, not by the proposed guard. There are 256 admissible inputs. Exhaustively searching the finite output set agrees with the guard on every input and with $\gcd(x,m)=1$. Mathematically, for $m=1$ the only residue is zero. For $m=2^k$, $k>0$, even $x$ cannot have an inverse because $xy-k'm$ is even, whereas odd $x$ is coprime to $m$ and has an inverse by B\'ezout's identity. This proves the predicate for the ideal integer arithmetic model, not Rust's wrapping arithmetic implementation or its complete safety contract.
+
+The old contract rejects $(0,1)$. Blanket precondition deletion admits 255 inputs outside the reference domain. A guard-only amendment permits the missing input but the old postcondition has no satisfying output there. The paired upstream-shaped change satisfies the modeled reference specification, but the disabled postcondition leaves a reference-evidence gap. The additional hypothetical variant with the postcondition checked passes our model. It is not a report of upstream Kani success under a changed flag.
+
+\subsection{PR \#625: short-circuit allocation checks}
+The upstream patch allows zero offsets on dangling pointers by guarding allocation conditions in preconditions and postconditions, and uses an equal-address escape for the offset-from variant. The PR reports two previously failing iterator harnesses passing and 265 related harnesses passing in both modes \cite{pr625}. Our model isolates one clause family, not all patched functions. A state has Boolean observations $z$ (zero offset), $t$ (zero-sized type), and $a$ (allocation condition available and satisfied). The documented reference abstraction is $D=z\lor t\lor a$. The output observation $y$ records satisfaction of the result-allocation clause. We model evaluation of the allocation predicate as undefined when allocation is absent and it has not been short-circuited. This is a deliberately coarse abstraction of the verifier limitation. Real Rust allocation identity, aliasing, alignment and pointer provenance are not encoded. The reference output condition is $z\lor t\lor y$.
+
+Among eight input observations, seven are admitted by the reference. The old admission condition rejects the zero-offset, non-ZST, allocation-less case. Changing only the admission condition exposes an undefined evaluation of the old postcondition. Blanket deletion removes the restriction on the nonzero, non-ZST, allocation-less input and permits a forbidden result observation. The paired guarded change passes the reduced checks and meets the modeled reference. The equality-of-address escape and other unchanged conditions are outside this particular model.
+
+\subsection{PR \#627: preservation without dereference}
+The upstream safe slice-pointer constructor had a postcondition evaluating length by creating a reference to the pointer. The new condition reads wide-pointer metadata without dereferencing. The PR reports four harnesses passing after the change, one of which had failed with assertions enabled \cite{pr627}. The changed conjunct is shown in Listing~\ref{lst:metadata}.
+\begin{lstlisting}[float=htbp,caption={Changed postcondition conjunct in PR \#627 (diff excerpt with other conjuncts omitted).},label={lst:metadata}]
+- && unsafe { result.as_ref() }.len() == len)]
++ && result.len() == len)]
+\end{lstlisting}
+We model length $n\in\{0,1,2,3\}$ and a dereference-validity Boolean, independently of input admissibility. The required property is returned metadata length equals $n$. The designated constructor output in the model is $n$, but the old contract evaluation is undefined on four valid input observations. Dropping the postcondition passes the local model while permitting an incorrect output for every one of the eight inputs. Bypassing evaluation also passes but supplies no evidence of length equality. The metadata-based replacement retains the required relation without demanding dereference validity. This is not a model of Rust's full undefined-behavior semantics or all clauses of the constructor.
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}lrrrrX@{}}\toprule
+Case & Variants & Local pass & Spec gap$^a$ & Evidence gap$^a$ & Reference example \\ \midrule
+622 & 7 & 5 & 3 & 4 & Modulus-one guard and companion post \\
+625 & 6 & 3 & 2 & 2 & Zero-offset guard in both clauses \\
+627 & 5 & 3 & 2 & 2 & Metadata equality without dereference \\
+Total & 18 & 11 & 7 & 8 & Constructed variants only \\
+\bottomrule\end{tabularx}
+\caption{New reduced-model results. $^a$ Counts among local passes. Evidence gaps include failed reference-specification conditions. The columns are not disjoint. No population rate is estimated.}\label{tab:summary}
+\end{table}
+
+\begin{table}[ht]
+\centering\small
+\begin{tabularx}{\linewidth}{@{}llcccX@{}}\toprule
+Case & Variant & Local & Spec & Evidence & Principal modeled defect \\ \midrule
+622 & Bypass & Y & N & N & Missing input, disabled checks \\
+ & Delete pre & Y & N & N & 255 overadmissions, empty old post \\
+ & Guard only & Y & N & N & Empty old post at $m=1$ \\
+ & PR-shaped & Y & Y & N & Kani-disabled post \\
+ & PR + post check & Y & Y & Y & Hypothetical model check \\
+625 & Bypass & Y & N & N & Missing input, disabled checks \\
+ & Delete both & Y & N & N & Overadmission, weak post \\
+ & PR-shaped & Y & Y & Y & No gap in modeled clauses \\
+627 & Bypass post & Y & N & N & Undefined clause, no check \\
+ & Delete post & Y & N & N & Weak length relation \\
+ & PR-shaped & Y & Y & Y & No gap in modeled clause \\
+\bottomrule\end{tabularx}
+\caption{All eleven passing variants, classified by the local and reference model criteria. Y/N are model verdicts, not upstream verifier verdicts.}\label{tab:detail}
+\end{table}
+
+\subsection{Applying the assurance-aware frontier to the variant pools}
+We compare the labels of the passing reduced variants with those of their raw minima. We assigned atomic edit identifiers to each modeled replacement (distinct alternatives at the same site are distinct actions), and grouped footprints by precondition, postcondition, and verification configuration. The loss vocabulary contains the five modeled specification failure categories in Table~\ref{tab:detail}, expanded with unchecked pre/post obligations for a stricter evidence policy. The mapping and policy are analyst-defined and recorded in the supplemental code. We compare raw inclusion-minimal local passes within each declared candidate pool against the nondominated labels of all local passes. We make no claim about missing variants outside the pool.
+
+For \#622, the raw-minimum pool contains bypass, precondition deletion and guard-only variants. The paired guard-and-postcondition variant is nonminimal for local recovery because its guard-only proper subset passes with the postcondition disabled. Under the specification policy, raw-minimum reuse misses the paired variant's zero-loss label. The hypothetical additional postcondition check ties that loss but adds a configuration footprint and is therefore dominated under this policy. Under the stricter policy, the paired variant and the hypothetical extra-check variant both have nondominated labels: the latter has no modeled loss but changes more units. Neither occurs in the raw-minimum pool. For \#625 and \#627, the upstream-shaped alternatives are already raw minima within their pools and the full and raw label frontiers agree under both policies. Thus raw-minimum insufficiency is not assumed for all recoveries: it occurs in one of the three deliberately constructed case pools, with a specific reason in the historical proof configuration. The zero-loss full-pool counts are 2, 1, 1 under the specification policy, and 1, 1, 1 under the evidence policy, whereas the corresponding raw-minimum counts are 0, 1, 1 for both policies. These are synthetic candidate-space results, not measured tool recall on upstream projects.
+
+\subsection{SMT and controlled caller/callee verification}
+Using the Z3 4.13.3 C API, we independently executed 20 SMT-LIB queries over the reduced obligations, including unbounded integer formulas for the modulus-one postcondition and caller-domain checks, and a Boolean allocation abstraction. Ten are satisfiable counterexample queries and ten are unsatisfiable. All match the predicted outcomes. The scripts record the exact formulas and models. These are solver outcomes, not kernel-checked proofs. Some queries are direct propositional identities or arithmetic boundary checks. The value is to make the modeled distinctions replayable, not to claim novel solver performance.
+
+Consider a controlled caller/callee example in the style of Dafny: \code{Percent} requires a positive divisor, while \code{Trend} originally accepts any nonzero span and calls \code{Percent}. Three actions strengthen the caller precondition, weaken the callee precondition, or guard the implementation so negative spans avoid the restricted call. We evaluate a domain-only abstraction, rather than an executable Dafny program. The model enumerates eight combinations on spans $-3$ through $3$. The seven nonempty combinations pass the local admission check, of which four exclude all three negative spans. Three preserve the required public domain. SMT checks over all integer spans confirm the singleton domain implications. This models call-domain compatibility only, not the full arithmetic result or all program obligations. It illustrates non-monotonicity of the combined recovery-and-reference criterion: adding the caller restriction to an otherwise adequate callee relaxation destroys client compatibility.
+
+\subsection{Finite regression of partial-frontier characterization}
+To test Theorem~\ref{thm:interval}, we used three candidate identities, two footprint atoms and two assurance obligations. Each footprint is one of four subsets. Each loss interval is one of nine ordered subset pairs. For all $4^3\cdot9^3=46{,}656$ configurations, we enumerated the compatible loss assignments, computed the exact nondominated identities in each assignment, and compared their intersection and union with (1) and (2). This produced 262,144 compatible-world evaluations (counted with configuration multiplicity) and 279,936 certain/possible membership comparisons, with zero mismatches. A different code path computes the explicit frontier in each world and the extremal tests. Both share the dominance definition. The exhaustive finite regression is a sanity check, not a replacement for the general proof, nor an industrial performance benchmark. Candidate and obligation correlations are not covered by this test.
+
+\subsection{Correlation-aware finite regression}
+We generalized the preceding regression to arbitrary nonempty families of losses over two obligations (15 choices per candidate). Across $4^3\cdot15^3=216{,}000$ configurations, 2,097,152 compatible-world evaluations and 1,296,000 membership comparisons, the antichain tests agreed with direct enumeration in every case. We separately checked 3,375 three-fiber compositions against direct union enumeration. All minima and maxima agreed. When the exact loss families were replaced by their interval hulls, the interval calculation lost some certain memberships in 16,849 configurations and introduced extra possible memberships in 4,944 configurations (categories can overlap). This is a controlled measure of information loss, not a rate for real programs. The experiment validates the mathematical implementation. Extracting exact loss families from production verification evidence remains unimplemented.
+
+\section{Reproducibility and evidence record}
+The repository companion, \path{kani-replay/baseline/}, contains five Python scripts: \path{evaluate.py} (finite models and interval regression), \path{guard_check.py} (guard enumeration), \path{smt_check.py} (native Z3 checks), \path{check_correlations.py} (loss-family regression), and \path{apply_frontier.py} (case-pool frontier comparison), plus machine-readable outputs and a README. The finite scripts require only Python 3. The SMT script requires a system Z3 shared library. Run the five scripts in the order listed (the frontier script consumes the finite-model results). The five reduced-model scripts run independently of the upstream repository. The separate \path{reproduce.sh} pipeline checkpoints the pinned upstream build and each verifier command, and retains incomplete outcomes and raw logs. Each script records the scope of its model and the exact verdicts. The targeted replay records include \path{targeted_replay.csv}, \path{target_property_audit.json}, \path{theorem_4_1_witness.json}, and \path{frontier_actual.json} under \path{results/addendum-02/}. The original and targeted verdicts are retained separately. The final package provides \path{REPRODUCIBILITY.md}, a claim-evidence ledger and an offline checker. Archived DivRem commands, outputs and input hashes are in the separate Phase 0B evidence directory. The public case identifiers and inspected head commits are:
+\begin{center}\small
+\begin{tabularx}{\linewidth}{@{}l>{\raggedright\arraybackslash}X>{\raggedright\arraybackslash}X@{}}\toprule
+PR & Head revision & Merge date (UTC) \\ \midrule
+622 & \code{987d76cf28b9} & 2026-08-28 22:17:51 \\
+623 & \code{aa4b14529885} & 2026-08-28 22:17:51 \\
+624 & \code{7092c8dbd747} & 2026-08-28 22:31:40 \\
+625 & \code{b739b186aaf7} & 2026-08-28 22:21:41 \\
+626 & \code{58d9e388f2d5} & 2026-09-20 03:09:28 \\
+627 & \code{f4c677ce3794} & 2026-08-28 21:40:10 \\
+\bottomrule\end{tabularx}
+\end{center}
+For source replay, use the full identifiers in \code{provenance.md}, not a moving main branch. The scripts are research prototypes and do not implement the complete front-end extraction or independently certified bridge for production verification languages.
+
+\begin{thebibliography}{99}\footnotesize\setlength{\itemsep}{1pt}
+\bibitem{pr622} model-checking/verify-rust-std, PR 622. Fix mod\_inv precondition: any x is invertible modulo 1. \url{https://github.com/model-checking/verify-rust-std/pull/622}.
+\bibitem{pr623} model-checking/verify-rust-std, PR 623. Respect new\_unchecked precondition in IndexRange proof harnesses. \url{https://github.com/model-checking/verify-rust-std/pull/623}.
+\bibitem{pr624} model-checking/verify-rust-std, PR 624. Replace byte-inspection NonZero contracts with niche test and raw\_eq. \url{https://github.com/model-checking/verify-rust-std/pull/624}.
+\bibitem{pr625} model-checking/verify-rust-std, PR 625. Allow zero-sized offsets on dangling pointers in ptr contracts. \url{https://github.com/model-checking/verify-rust-std/pull/625}.
+\bibitem{pr626} model-checking/verify-rust-std, PR 626. Use addr\_eq in NonNull contracts to support wide pointers. \url{https://github.com/model-checking/verify-rust-std/pull/626}.
+\bibitem{pr627} model-checking/verify-rust-std, PR 627. Do not dereference in slice\_from\_raw\_parts postcondition. \url{https://github.com/model-checking/verify-rust-std/pull/627}.
+\bibitem{specifix} Y. Pei, C. A. Furia, M. Nordio, and B. Meyer. Automatic program repair by fixing contracts. FASE, LNCS 8411, pp. 246--260, 2014. \url{https://doi.org/10.1007/978-3-642-54804-8_17}.
+\bibitem{reactive} S. M. Hussein, S. Rayadurgam, S. McCamant, V. B. Sharma, and M. Heimdahl. Counterexample-guided inductive repair of reactive contracts. FormaliSE, pp. 46--57, 2022. \url{https://doi.org/10.1145/3524482.3527650}.
+\bibitem{contractrepair} P. Mallozzi, I. Incer, P. Nuzzo, and A. L. Sangiovanni-Vincentelli. Contract-based specification refinement and repair for mission planning. FormaliSE, pp. 29--38, 2023. \url{https://doi.org/10.1109/FormaliSE58978.2023.00011}.
+\bibitem{iron} E. Goldweber, W. Yu, S. A. Vakil Ghahani, and M. Kapritsos. IronSpec: Increasing the reliability of formal specifications. OSDI, pp. 875--891, 2024. \url{https://www.usenix.org/conference/osdi24/presentation/goldweber}.
+\bibitem{mutdafny} I. Amaral, A. Mendes, and J. Campos. MutDafny: A mutation-based approach to assess Dafny specifications. Accepted at ICSE 2026. \url{https://arxiv.org/abs/2511.15403v2}.
+\bibitem{dafnycert} A. Silva, I. Amaral, R. Martins, and A. Mendes. DafnyCert: Certifying specification strength in Dafny. arXiv preprint, November 2026. \url{https://arxiv.org/abs/2611.15548v1}.
+\bibitem{proofdep} A. Tomb. Identifying specification problems in Dafny programs. 2023. \url{https://dafny.org/blog/2023/10/27/proof-dependencies/}.
+\bibitem{grastien} A. Grastien, P. Haslum, and S. Thi\'ebaux. A more general theory of diagnosis from first principles. 2023. \url{https://arxiv.org/abs/2309.16180}.
+\bibitem{mcs} J. Marques-Silva, F. Heras, M. Janota, A. Previti, and A. Belov. On computing minimal correction subsets. IJCAI, pp. 615--621, 2013. \url{https://www.ijcai.org/Proceedings/13/Papers/098.pdf}.
+\bibitem{grs} R. Giacobazzi, F. Ranzato, and F. Scozzari. Making abstract interpretations complete. JACM 47(2):361--416, 2000. \url{https://doi.org/10.1145/333979.333989}.
+\bibitem{bioch} J. C. Bioch and T. Ibaraki. Complexity of identification and dualization of positive Boolean functions. Information and Computation 123(1):50--63, 1995. \url{https://doi.org/10.1006/inco.1995.1157}.
+\bibitem{jabs} C. Jabs, J. Berg, B. Bogaerts, and M. J\"arvisalo. Certifying Pareto optimality in multi-objective maximum satisfiability. TACAS, 2025. \url{https://doi.org/10.1007/978-3-031-90653-4_6}.
+\bibitem{engau} A. Engau and D. Sigler. Pareto solutions in multicriteria optimization under uncertainty. European Journal of Operational Research, 281(2):357--368, 2020. \url{https://doi.org/10.1016/j.ejor.2019.08.040}.
+\bibitem{challenge} model-checking/verify-rust-std. Challenge 12, issue 71. \url{https://github.com/model-checking/verify-rust-std/issues/71}.
+\bibitem{review544} model-checking/verify-rust-std. PR 544, change request. \url{https://github.com/model-checking/verify-rust-std/pull/544#pullrequestreview-4947343751}.
+\bibitem{closure544} model-checking/verify-rust-std. PR 544, closure rationale. \url{https://github.com/model-checking/verify-rust-std/pull/544#issuecomment-5414580840}.
+\bibitem{pr637} model-checking/verify-rust-std. PR 637, Challenge 12 implementation. \url{https://github.com/model-checking/verify-rust-std/pull/637}.
+\bibitem{contractchecking} A. Abreu, N. Macedo, and A. Mendes. Exploring automatic specification repair in Dafny programs. ASE Workshops, pp. 105--112, 2023. \url{https://doi.org/10.1109/ASEW60602.2023.00019}.
+\bibitem{dafnyfix} I. Amaral, \'A. F. Silva, J. F. Ferreira, and A. Mendes. DafnyFix: Single-transformation automated repair in Dafny. APR, 2026. \url{https://github.com/VeriFixer/DafnyFix}.
+\bibitem{icebar} S. Guti\'errez Brida et al. ICEBAR: Feedback-driven iterative repair of Alloy specifications. ASE, 2022. \url{https://cse.unl.edu/~hbagheri/publications/2022ASE.pdf}.
+\bibitem{kanidocs} Kani project. Function contracts and verification results. \url{https://model-checking.github.io/kani/crates/doc/kani/contracts/index.html} and \url{https://model-checking.github.io/kani/verification-results.html}.
+\end{thebibliography}
+\end{document}

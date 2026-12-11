@@ -1,0 +1,9 @@
+$ cd /replay
+$ /usr/bin/python3 /replay/protocol/replay.py --kani-dir /work/kani --archive /tmp/assurance-std-base.tar.gz --backtrace /tmp/assurance-backtrace.tar.gz --run-id pr622-pinned --work-dir /work/replay/pr622-pinned --case 622 --suite all --toolchain-record /replay/state/pr622-pinned/build/000001/record.json
+protocol/pr622.md: OK
+622-O-list
+622-O-A-slice-verify-align_to_from_u16-align_to_u8
+622-O-B-slice-verify-align_to_from_u16-align_to_u8
+622-GP-list
+622-GP-A-slice-verify-align_to_from_u16-align_to_u8
+622-GP-B-slice-verify-align_to_from_u16-align_to_u8

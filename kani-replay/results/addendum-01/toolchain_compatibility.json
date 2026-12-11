@@ -1,0 +1,97 @@
+{
+  "author_pin": {
+    "cbmc": "6.10.0",
+    "core_compilation": "BUILD_ERROR",
+    "harness_listing": "BUILD_ERROR",
+    "kani": "152c6a8c875d9886a67e229247b4826d6105ccfd",
+    "recorded_sentinel_outcomes": {
+      "BUILD_ERROR": 4
+    },
+    "rust_nightly": "nightly-2026-02-05",
+    "sample_cause": "rustc_do_not_implement_via_object rejected by this compiler"
+  },
+  "contract_modes": {
+    "A": "Dependency assert closure checks both preconditions and postconditions when compiled.",
+    "B": "The ordinary dependency original body executes with --no-assert-contracts.",
+    "precedence": "Explicit proof and stub modes take precedence in both pins.",
+    "proof_for_contract": "Target preconditions are assumed and target postconditions are asserted.",
+    "stub_verified": "Preconditions are asserted and postconditions are assumed."
+  },
+  "historical_pin_match": {
+    "candidate": "d106d2f1dce51b510482a1dd95a45a9a3b152904",
+    "classification": "ALTERNATIVE_REVISION; ALREADY_HAS_PAIRED_REPAIR",
+    "outcome": "SOURCE_PIN_MATCH; NATIVE_BUILD_UNTESTED",
+    "source_audit": "../../reference/source_compatibility_audit.md"
+  },
+  "pin_config_evidence": {
+    "path": "source_fingerprints.json",
+    "sha256": "5453b80da5dd10764554670bb5ac84949a370445f5fe8efb793c5bd744894887"
+  },
+  "repository_pin": {
+    "cbmc": "6.8.0",
+    "core_compiled_in_exact_invocations": [
+      "622-O-A-sentinel",
+      "622-O-B-sentinel",
+      "622-GP-A-sentinel",
+      "622-GP-B-sentinel",
+      "622-G-A-sentinel",
+      "622-G-B-sentinel"
+    ],
+    "kani": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+    "listing_commands": [
+      {
+        "command_id": "622-G-list",
+        "ended_at": "2026-12-09T15:30:49.711939+00:00",
+        "journal_status": "TIMEOUT",
+        "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-G-list.000001.log",
+        "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-G-list-000001.json",
+        "receipt_sha256": "24ae6efc5d8e56f11d0deac362235d6b7af69e01067130d6996864785fb74766",
+        "started_at": "2026-12-09T15:20:49.691849+00:00",
+        "status": "TIMEOUT"
+      },
+      {
+        "command_id": "622-GP-list",
+        "ended_at": "2026-12-09T15:18:39.465210+00:00",
+        "journal_status": "TIMEOUT",
+        "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-GP-list.000001.log",
+        "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-GP-list-000001.json",
+        "receipt_sha256": "4b7015b23866bf80c6b32d783c9ffd7134deef7a575f6f269cb52a96532fadeb",
+        "started_at": "2026-12-09T15:08:39.430449+00:00",
+        "status": "TIMEOUT"
+      },
+      {
+        "command_id": "622-O-list",
+        "ended_at": "2026-12-09T15:06:26.348579+00:00",
+        "journal_status": "TIMEOUT",
+        "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-O-list.000001.log",
+        "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-O-list-000001.json",
+        "receipt_sha256": "6fba73f130850a71dbf287f87a2d964a5a97680efa14fd2b2671a060ff31b404",
+        "started_at": "2026-12-09T14:56:26.284359+00:00",
+        "status": "TIMEOUT"
+      },
+      {
+        "command_id": "622-P-list",
+        "ended_at": null,
+        "journal_status": "RUNNING",
+        "log_path": "logs/pr622-upstream-pin/622-P-list.000001.log",
+        "receipt_path": "results/pr622-upstream-pin/commands/622-P-list/000001/record.json",
+        "receipt_sha256": null,
+        "started_at": "2026-12-09T15:32:56.362138+00:00",
+        "status": "RUNNING"
+      }
+    ],
+    "observed_verifier_outcomes": {
+      "FAIL": 1,
+      "PASS": 5
+    },
+    "protocol_verdicts": {
+      "FAIL": 1,
+      "UNKNOWN": 5
+    },
+    "rust_nightly": "nightly-2025-11-25",
+    "sentinel_measurement_slots": 8,
+    "sentinel_slots_observed": 6,
+    "snapshot_at_utc": "2026-12-09T15:33:58.798506+00:00"
+  },
+  "source_predecessor": "6503980d324f6b44bf372da0d1204920bfbf6f97"
+}

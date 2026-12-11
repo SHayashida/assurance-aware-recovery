@@ -1,0 +1,14 @@
+diff --git a/library/core/src/ptr/non_null.rs b/library/core/src/ptr/non_null.rs
+index 7750343..66ac658 100644
+--- a/library/core/src/ptr/non_null.rs
++++ b/library/core/src/ptr/non_null.rs
+@@ -1591,8 +1591,7 @@ impl<T> NonNull<[T]> {
+     #[must_use]
+     #[inline]
+     #[ensures(|result| !result.pointer.is_null()
+-        && result.pointer as *const T == data.pointer
+-        && unsafe { result.as_ref() }.len() == len)]
++        && result.pointer as *const T == data.pointer)]
+     pub const fn slice_from_raw_parts(data: NonNull<T>, len: usize) -> Self {
+         // SAFETY: `data` is a `NonNull` pointer which is necessarily non-null
+         unsafe { Self::new_unchecked(super::slice_from_raw_parts_mut(data.as_ptr(), len)) }

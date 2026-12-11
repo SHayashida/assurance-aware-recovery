@@ -1,0 +1,1208 @@
+{
+  "bounds": "Certain IDs form a sufficient lower bound; possible IDs form a conservative upper bound.",
+  "conditional_only": "Bounds apply to targeted-confirmed passes; undecided local eligibility can change the full frontier.",
+  "groups": {
+    "A": {
+      "internal": {
+        "assurance": {
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G",
+              "GP"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        },
+        "specification": {
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G",
+              "GP"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        }
+      },
+      "public": {
+        "assurance": {
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        },
+        "specification": {
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              }
+            ],
+            "possible_upper_ids": [
+              "G"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP"
+          ],
+          "raw_minima_certified_full_pool": [
+            "G"
+          ],
+          "raw_minima_known_pass_pool": [
+            "G"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        }
+      }
+    },
+    "B": {
+      "internal": {
+        "assurance": {
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "EVIDENCE_COVERAGE",
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE",
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        },
+        "specification": {
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY",
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [
+                  "REQUIRED_DOMAIN"
+                ],
+                "loss_upper": [
+                  "REQUIRED_DOMAIN"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": []
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [
+                  "POST_NONEMPTY"
+                ],
+                "loss_upper": [
+                  "POST_NONEMPTY"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        }
+      },
+      "public": {
+        "assurance": {
+          "conditional_frontier": {
+            "bounded": true,
+            "certain_ids": [
+              "O"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "P"
+                ],
+                "footprint": [
+                  "postcondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "GP"
+                ],
+                "footprint": [
+                  "postcondition",
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              },
+              {
+                "candidate_ids": [
+                  "G"
+                ],
+                "footprint": [
+                  "precondition"
+                ],
+                "loss_lower": [],
+                "loss_upper": [
+                  "EVIDENCE_COVERAGE",
+                  "IMPLEMENTATION_REFERENCE"
+                ]
+              }
+            ],
+            "possible_upper_ids": [
+              "G",
+              "GP",
+              "O",
+              "P"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        },
+        "specification": {
+          "conditional_frontier": {
+            "bounded": false,
+            "certain_ids": [
+              "O"
+            ],
+            "labels_by_bounds": [
+              {
+                "candidate_ids": [
+                  "O"
+                ],
+                "footprint": [],
+                "loss_lower": [],
+                "loss_upper": []
+              }
+            ],
+            "possible_upper_ids": [
+              "O"
+            ]
+          },
+          "confirmed_local_pass": [
+            "G",
+            "GP",
+            "O",
+            "P"
+          ],
+          "raw_minima_certified_full_pool": [
+            "O"
+          ],
+          "raw_minima_known_pass_pool": [
+            "O"
+          ],
+          "unknown_local_eligibility": [
+            "D",
+            "DE",
+            "DE-old",
+            "DP",
+            "E",
+            "GE",
+            "GPE",
+            "I",
+            "PE"
+          ]
+        }
+      }
+    }
+  },
+  "independence": "Unestablished. Theorems 4.3 and 4.4 provide conditions for exactness that are not assumed here.",
+  "obligation_bounds_per_candidate": {
+    "internal": {
+      "D": {
+        "certain_loss": [
+          "ADMISSIBLE_DOMAIN",
+          "EVIDENCE_COVERAGE",
+          "POST_NONEMPTY"
+        ],
+        "edits": [
+          "D"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "REFUTED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DE": {
+        "certain_loss": [
+          "ADMISSIBLE_DOMAIN"
+        ],
+        "edits": [
+          "D",
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "REFUTED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DE-old": {
+        "certain_loss": [
+          "ADMISSIBLE_DOMAIN",
+          "POST_NONEMPTY"
+        ],
+        "edits": [
+          "D",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "REFUTED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DP": {
+        "certain_loss": [
+          "ADMISSIBLE_DOMAIN",
+          "EVIDENCE_COVERAGE"
+        ],
+        "edits": [
+          "D",
+          "P"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "REFUTED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "E": {
+        "certain_loss": [
+          "POST_NONEMPTY",
+          "REQUIRED_DOMAIN"
+        ],
+        "edits": [
+          "E"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "REFUTED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "G": {
+        "certain_loss": [
+          "EVIDENCE_COVERAGE",
+          "POST_NONEMPTY"
+        ],
+        "edits": [
+          "G"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "local": "PASS",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GE": {
+        "certain_loss": [
+          "POST_NONEMPTY"
+        ],
+        "edits": [
+          "G",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GP": {
+        "certain_loss": [
+          "EVIDENCE_COVERAGE"
+        ],
+        "edits": [
+          "G",
+          "P"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "PASS",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GPE": {
+        "certain_loss": [],
+        "edits": [
+          "G",
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "I": {
+        "certain_loss": [
+          "EVIDENCE_COVERAGE",
+          "POST_NONEMPTY",
+          "REQUIRED_DOMAIN"
+        ],
+        "edits": [
+          "I"
+        ],
+        "footprint": [
+          "implementation"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "REFUTED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "O": {
+        "certain_loss": [
+          "EVIDENCE_COVERAGE",
+          "POST_NONEMPTY",
+          "REQUIRED_DOMAIN"
+        ],
+        "edits": [],
+        "footprint": [],
+        "local": "FAIL",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "REFUTED",
+          "REQUIRED_DOMAIN": "REFUTED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "P": {
+        "certain_loss": [
+          "EVIDENCE_COVERAGE",
+          "REQUIRED_DOMAIN"
+        ],
+        "edits": [
+          "P"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "FAIL",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "REFUTED",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "REFUTED"
+        },
+        "unresolved_loss": [
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "PE": {
+        "certain_loss": [
+          "REQUIRED_DOMAIN"
+        ],
+        "edits": [
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "POST_DEFINED": "PROVED",
+          "POST_IMPLIES_REFERENCE": "PROVED",
+          "POST_NONEMPTY": "PROVED",
+          "REQUIRED_DOMAIN": "REFUTED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      }
+    },
+    "public": {
+      "D": {
+        "certain_loss": [],
+        "edits": [
+          "D"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DE": {
+        "certain_loss": [],
+        "edits": [
+          "D",
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DE-old": {
+        "certain_loss": [],
+        "edits": [
+          "D",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "DP": {
+        "certain_loss": [],
+        "edits": [
+          "D",
+          "P"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "E": {
+        "certain_loss": [],
+        "edits": [
+          "E"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "G": {
+        "certain_loss": [],
+        "edits": [
+          "G"
+        ],
+        "footprint": [
+          "precondition"
+        ],
+        "local": "PASS",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GE": {
+        "certain_loss": [],
+        "edits": [
+          "G",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GP": {
+        "certain_loss": [],
+        "edits": [
+          "G",
+          "P"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "PASS",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "GPE": {
+        "certain_loss": [],
+        "edits": [
+          "G",
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition",
+          "precondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "I": {
+        "certain_loss": [],
+        "edits": [
+          "I"
+        ],
+        "footprint": [
+          "implementation"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "O": {
+        "certain_loss": [],
+        "edits": [],
+        "footprint": [],
+        "local": "FAIL",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "P": {
+        "certain_loss": [],
+        "edits": [
+          "P"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "FAIL",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      },
+      "PE": {
+        "certain_loss": [],
+        "edits": [
+          "P",
+          "E"
+        ],
+        "footprint": [
+          "postcondition"
+        ],
+        "local": "NOT_RUN",
+        "obligations": {
+          "ADMISSIBLE_DOMAIN": "PROVED",
+          "EVIDENCE_COVERAGE": "UNKNOWN",
+          "IMPLEMENTATION_REFERENCE": "UNKNOWN",
+          "REQUIRED_DOMAIN": "PROVED"
+        },
+        "unresolved_loss": [
+          "EVIDENCE_COVERAGE",
+          "IMPLEMENTATION_REFERENCE"
+        ]
+      }
+    }
+  }
+}

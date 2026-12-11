@@ -1,0 +1,144 @@
++ export PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin RUSTUP_HOME=/work/rustup-bulk RUSTUP_TOOLCHAIN=nightly-2026-02-05 PYTHONDONTWRITEBYTECODE=1
++ PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ RUSTUP_HOME=/work/rustup-bulk
++ RUSTUP_TOOLCHAIN=nightly-2026-02-05
++ PYTHONDONTWRITEBYTECODE=1
++ python3 /replay/protocol/standalone622.py --archive /tmp/assurance-std-base.tar.gz --run-id standalone-rust
++ git clone --depth 1 --branch rel-4.0.1 https://github.com/arminbiere/kissat /work/kissat-4.0.1
+Cloning into '/work/kissat-4.0.1'...
+Note: switching to '43f02cf3e992cb44653b35e5cb26f93281552ae0'.
+
+You are in 'detached HEAD' state. You can look around, make experimental
+changes and commit them, and you can discard any commits you make in this
+state without impacting any branches by switching back to a branch.
+
+If you want to create a new branch to retain commits you create, you may
+do so (now or later) by using -c with the switch command. Example:
+
+  git switch -c <new-branch-name>
+
+Or undo this operation with:
+
+  git switch -
+
+Turn off this advice by setting config variable advice.detachedHead to false
+
++ cd /work/kissat-4.0.1
++ git rev-parse HEAD
+43f02cf3e992cb44653b35e5cb26f93281552ae0
++ ./configure --safe
+configure: new build directory 'build'
+configure: assuming GCC version 13.3.0 uses C99 by default
+configure: compiler 'gcc  -W -Wall -O3 -DNDEBUG -DSAFE'
+configure: linker 'gcc' (no additional options)
+configure: using default 'ar' (no cross compilation)
+configure: no 'tissat' binary generated (without '--test')
+configure: no 'libkissat.so' shared library generated (without '-shared')
+configure: no 'kitten' binary generated (without '--kitten')
+configure: linking src/makefile
++ make -j 4 kissat
+make -C "/work/kissat-4.0.1/build" kissat
+make[1]: Entering directory '/work/kissat-4.0.1/build'
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/main.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/application.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/handle.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/parse.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/witness.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/allocate.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/analyze.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/ands.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/arena.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/assign.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/averages.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/backbone.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/backtrack.c
+../scripts/generate-build-header.sh > build.h
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/bump.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/check.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/classify.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/clause.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/collect.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/colors.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/compact.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/config.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/congruence.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/decide.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/deduce.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/definition.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/dense.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/dump.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/eliminate.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/equivalences.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/error.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/extend.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/factor.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/fastel.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/file.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/flags.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/format.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/forward.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/gates.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/heap.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/ifthenelse.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/import.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/internal.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/kimits.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/kitten.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/krite.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/learn.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/logging.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/lucky.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/minimize.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/mode.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/options.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/phases.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/preprocess.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/print.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/probe.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/profile.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/promote.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/proof.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/propbeyond.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/propdense.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/propinitially.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/proprobe.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/propsearch.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/queue.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/reduce.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/reluctant.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/reorder.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/rephase.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/report.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/resize.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/resolve.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/resources.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/restart.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/search.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/shrink.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/smooth.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/sort.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/stack.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/statistics.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/strengthen.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/substitute.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/sweep.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/terminate.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/tiers.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/trail.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/transitive.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/utilities.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/vector.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/vivify.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/walk.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/warmup.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/watch.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -c ../src/weaken.c
+gcc -W -Wall -O3 -DNDEBUG -DSAFE -I../build -c ../src/build.c
+ar rc libkissat.a allocate.o analyze.o ands.o arena.o assign.o averages.o backbone.o backtrack.o build.o bump.o check.o classify.o clause.o collect.o colors.o compact.o config.o congruence.o decide.o deduce.o definition.o dense.o dump.o eliminate.o equivalences.o error.o extend.o factor.o fastel.o file.o flags.o format.o forward.o gates.o heap.o ifthenelse.o import.o internal.o kimits.o kitten.o krite.o learn.o logging.o lucky.o minimize.o mode.o options.o phases.o preprocess.o print.o probe.o profile.o promote.o proof.o propbeyond.o propdense.o propinitially.o proprobe.o propsearch.o queue.o reduce.o reluctant.o reorder.o rephase.o report.o resize.o resolve.o resources.o restart.o search.o shrink.o smooth.o sort.o stack.o statistics.o strengthen.o substitute.o sweep.o terminate.o tiers.o trail.o transitive.o utilities.o vector.o vivify.o walk.o warmup.o watch.o weaken.o
+gcc -o kissat main.o application.o handle.o parse.o witness.o libkissat.a -lm
+make[1]: Leaving directory '/work/kissat-4.0.1/build'
++ install build/kissat /usr/local/bin/kissat
++ kissat --version
+4.0.1
++ sha256sum /usr/local/bin/kissat
+341509d6f2fc1c9075ebffc94d68f9b82cf051680045869ceb60c5f83211aa6d  /usr/local/bin/kissat

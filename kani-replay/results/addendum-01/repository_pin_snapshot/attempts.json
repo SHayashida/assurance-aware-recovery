@@ -1,0 +1,105 @@
+{
+  "attempts": [
+    {
+      "command_id": "622-G-A-sentinel",
+      "ended_at": "2026-12-09T15:31:57.561093+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-G-A-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-G-A-sentinel-000001.json",
+      "receipt_sha256": "42b6b108d56362180a14e8343acf272f33ebf23e94618c848ec019a7aa7c7a1f",
+      "started_at": "2026-12-09T15:30:49.719520+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-G-B-sentinel",
+      "ended_at": "2026-12-09T15:32:55.508847+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-G-B-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-G-B-sentinel-000001.json",
+      "receipt_sha256": "705860d4c8d1e75e0ed78e68abd39769c90c91c4963601687e2defc1077e58cb",
+      "started_at": "2026-12-09T15:31:57.573807+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-G-list",
+      "ended_at": "2026-12-09T15:30:49.711939+00:00",
+      "journal_status": "TIMEOUT",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-G-list.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-G-list-000001.json",
+      "receipt_sha256": "24ae6efc5d8e56f11d0deac362235d6b7af69e01067130d6996864785fb74766",
+      "started_at": "2026-12-09T15:20:49.691849+00:00",
+      "status": "TIMEOUT"
+    },
+    {
+      "command_id": "622-GP-A-sentinel",
+      "ended_at": "2026-12-09T15:19:48.769720+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-GP-A-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-GP-A-sentinel-000001.json",
+      "receipt_sha256": "0fbbefb472b59fb1b53b67106780204ad1f0e26a6a8c48e1a3272701df2a75f6",
+      "started_at": "2026-12-09T15:18:39.473438+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-GP-B-sentinel",
+      "ended_at": "2026-12-09T15:20:48.789607+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-GP-B-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-GP-B-sentinel-000001.json",
+      "receipt_sha256": "55c4779b5a805b7b077ff5120b74b70fed905c8d567e74282a021855e7830c7d",
+      "started_at": "2026-12-09T15:19:48.786312+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-GP-list",
+      "ended_at": "2026-12-09T15:18:39.465210+00:00",
+      "journal_status": "TIMEOUT",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-GP-list.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-GP-list-000001.json",
+      "receipt_sha256": "4b7015b23866bf80c6b32d783c9ffd7134deef7a575f6f269cb52a96532fadeb",
+      "started_at": "2026-12-09T15:08:39.430449+00:00",
+      "status": "TIMEOUT"
+    },
+    {
+      "command_id": "622-O-A-sentinel",
+      "ended_at": "2026-12-09T15:07:34.956667+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-O-A-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-O-A-sentinel-000001.json",
+      "receipt_sha256": "5cb8f0528b8e1d511d5a7f5c1dd17bc8a293affe41f3e76057dbd77a40868518",
+      "started_at": "2026-12-09T15:06:26.361233+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-O-B-sentinel",
+      "ended_at": "2026-12-09T15:08:38.492306+00:00",
+      "journal_status": "EXITED",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-O-B-sentinel.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-O-B-sentinel-000001.json",
+      "receipt_sha256": "fde88ad580290f4134e4b9d74cc221a30039aeb71682019e58b0a19ab7f8a7ef",
+      "started_at": "2026-12-09T15:07:34.988194+00:00",
+      "status": "COMPLETED"
+    },
+    {
+      "command_id": "622-O-list",
+      "ended_at": "2026-12-09T15:06:26.348579+00:00",
+      "journal_status": "TIMEOUT",
+      "log_path": "results/addendum-01/repository_pin_snapshot/logs/622-O-list.000001.log",
+      "receipt_path": "results/addendum-01/repository_pin_snapshot/receipts/622-O-list-000001.json",
+      "receipt_sha256": "6fba73f130850a71dbf287f87a2d964a5a97680efa14fd2b2671a060ff31b404",
+      "started_at": "2026-12-09T14:56:26.284359+00:00",
+      "status": "TIMEOUT"
+    },
+    {
+      "command_id": "622-P-list",
+      "ended_at": null,
+      "journal_status": "RUNNING",
+      "log_path": "logs/pr622-upstream-pin/622-P-list.000001.log",
+      "receipt_path": "results/pr622-upstream-pin/commands/622-P-list/000001/record.json",
+      "receipt_sha256": null,
+      "started_at": "2026-12-09T15:32:56.362138+00:00",
+      "status": "RUNNING"
+    }
+  ],
+  "captured_at_utc": "2026-12-09T15:33:58.798506+00:00"
+}

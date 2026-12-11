@@ -1,0 +1,837 @@
++ git submodule update --init --depth 1 charon
+Submodule 'charon' (https://github.com/AeneasVerif/charon) registered for path 'charon'
+Cloning into '/work/kani/charon'...
+From https://github.com/AeneasVerif/charon
+ * branch            30cab88265206f4fa849736e704983e39a404d96 -> FETCH_HEAD
+Submodule path 'charon': checked out '30cab88265206f4fa849736e704983e39a404d96'
+++ git -C charon rev-parse HEAD
++ test 30cab88265206f4fa849736e704983e39a404d96 = 30cab88265206f4fa849736e704983e39a404d96
++ timeout 3600 bash /replay/protocol/stage-linux.sh
++ export PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export RUSTUP_HOME=/work/rustup-bulk
++ RUSTUP_HOME=/work/rustup-bulk
++ export RUSTUP_TOOLCHAIN=nightly-2026-02-05
++ RUSTUP_TOOLCHAIN=nightly-2026-02-05
++ export RUSTUP_AUTO_INSTALL=0
++ RUSTUP_AUTO_INSTALL=0
++ export CARGO_NET_GIT_FETCH_WITH_CLI=true
++ CARGO_NET_GIT_FETCH_WITH_CLI=true
++ export CARGO_BUILD_JOBS=5
++ CARGO_BUILD_JOBS=5
+++ uname -sm
++ test 'Linux x86_64' = 'Linux x86_64'
++ cd /work/rust-dist-replay
++ sha256sum channel.toml
+be10e511e6ee820b1bbe6a3ad0f1e8eb5b1a50519ab13422392e3e851830bec6  channel.toml
++ prefix=/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu
++ mkdir -p /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu
++ read -r hash url
++ archive=rustc-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '8b433e5fdfd8bc5ab10a311657203e8e187cc6fb79a848305981307e5c8358b0  rustc-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustc-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustc-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ etc != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/etc /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ libexec != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/libexec /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ archive=cargo-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo 'b403b2302f855b0a8e3423581f2d3f28341af89b57bf62b481282ee197e53451  cargo-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+cargo-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=cargo-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ etc != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/etc /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo 'eb758c9a0273033679a2dd9e645e95cb9c012cfb77702856a0fa52c32fd5a2a6  rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rust-std-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rust-std-nightly-x86_64-unknown-linux-gnu/rust-std-x86_64-unknown-linux-gnu/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rust-src-nightly.tar.xz
++ echo 'c4bb5dac234d3221d3b8b43432cec214bd65c268f20c74f422bb9064ba1921cd  rust-src-nightly.tar.xz'
++ sha256sum -c -
+rust-src-nightly.tar.xz: OK
++ dir=rust-src-nightly
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rust-src-nightly/rust-src/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '9dce08c3f8460ef794445d1915841236474dd33297329d4a206985ec56e1ea5b  rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustc-dev-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rustc-dev-nightly-x86_64-unknown-linux-gnu/rustc-dev/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '8d354ef709e53e46463794c37d0e5060a5461ef8807ae2502de2b6cbe90f7d4c  llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=llvm-tools-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a llvm-tools-nightly-x86_64-unknown-linux-gnu/llvm-tools-preview/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '09e7e62752bef0156c8644f4ce430b2c5fe196a62e6ebe9416fa531002f7f902  rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustfmt-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a rustfmt-nightly-x86_64-unknown-linux-gnu/rustfmt-preview/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a rustfmt-nightly-x86_64-unknown-linux-gnu/rustfmt-preview/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ rustup which rustc
+/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/rustc
++ rustc -vV
+rustc 1.95.0-nightly (db3e99bba 2026-02-04)
+binary: rustc
+commit-hash: db3e99bbab28c6ca778b13222becdea54533d908
+commit-date: 2026-02-04
+host: x86_64-unknown-linux-gnu
+release: 1.95.0-nightly
+LLVM version: 22.1.0
++ cargo -V
+cargo 1.95.0-nightly (fe2f314ae 2026-01-30)
++ cbmc --version
+6.10.0 (cbmc-6.10.0)
++ cd /work/kani
+++ git rev-parse HEAD
++ test 152c6a8c875d9886a67e229247b4826d6105ccfd = 152c6a8c875d9886a67e229247b4826d6105ccfd
++ cargo build-dev -- --locked
+    Updating crates.io index
+    Updating git repository `https://github.com/Nadrieril/tracing-tree`
+From https://github.com/Nadrieril/tracing-tree
+ * [new ref]         841286bfffd3c2200810244506cd127013dbeff9 -> refs/commit/841286bfffd3c2200810244506cd127013dbeff9
+ Downloading crates ...
+  Downloaded anstyle v1.0.14
+  Downloaded serde v1.0.228
+  Downloaded colorchoice v1.0.5
+  Downloaded anstyle-query v1.1.5
+  Downloaded unicode-ident v1.0.24
+  Downloaded cargo-platform v0.3.3
+  Downloaded itoa v1.0.18
+  Downloaded anstream v1.0.0
+  Downloaded thiserror-impl v2.0.18
+  Downloaded heck v0.5.0
+  Downloaded clap_lex v1.1.0
+  Downloaded utf8parse v0.2.2
+  Downloaded strsim v0.11.1
+  Downloaded is_terminal_polyfill v1.70.2
+  Downloaded thiserror v2.0.18
+  Downloaded zmij v1.0.22
+  Downloaded which v8.0.4
+  Downloaded anstyle-parse v1.0.0
+  Downloaded quote v1.0.46
+  Downloaded clap_derive v4.6.1
+  Downloaded cargo_metadata v0.23.1
+  Downloaded camino v1.2.4
+  Downloaded semver v1.0.28
+  Downloaded anyhow v1.0.103
+  Downloaded serde_derive v1.0.228
+  Downloaded proc-macro2 v1.0.106
+  Downloaded clap v4.6.1
+  Downloaded serde_core v1.0.228
+  Downloaded memchr v2.8.3
+  Downloaded serde_json v1.0.150
+  Downloaded clap_builder v4.6.0
+  Downloaded syn v2.0.118
+  Downloaded libc v0.2.186
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling serde_core v1.0.228
+   Compiling zmij v1.0.22
+   Compiling utf8parse v0.2.2
+   Compiling libc v0.2.186
+   Compiling serde v1.0.228
+   Compiling anstyle-parse v1.0.0
+   Compiling colorchoice v1.0.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling serde_json v1.0.150
+   Compiling camino v1.2.4
+   Compiling anstyle v1.0.14
+   Compiling thiserror v2.0.18
+   Compiling syn v2.0.118
+   Compiling anstyle-query v1.1.5
+   Compiling strsim v0.11.1
+   Compiling anstream v1.0.0
+   Compiling heck v0.5.0
+   Compiling itoa v1.0.18
+   Compiling anyhow v1.0.103
+   Compiling memchr v2.8.3
+   Compiling clap_lex v1.1.0
+   Compiling clap_builder v4.6.0
+   Compiling thiserror-impl v2.0.18
+   Compiling serde_derive v1.0.228
+   Compiling clap_derive v4.6.1
+   Compiling cargo-platform v0.3.3
+   Compiling semver v1.0.28
+   Compiling build-kani v0.67.0 (/work/kani/tools/build-kani)
+   Compiling clap v4.6.1
+   Compiling which v8.0.4
+   Compiling cargo_metadata v0.23.1
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 43.37s
+     Running `target/tools/debug/build-kani build-dev -- --locked`
+ Downloading crates ...
+  Downloaded equivalent v1.0.2
+  Downloaded version_check v0.9.5
+  Downloaded cpufeatures v0.2.17
+  Downloaded crypto-common v0.1.7
+  Downloaded cfg-if v1.0.4
+  Downloaded winnow v1.0.3
+  Downloaded matchers v0.2.0
+  Downloaded lazy_static v1.5.0
+  Downloaded generic-array v0.14.7
+  Downloaded home v0.5.12
+  Downloaded errno v0.3.14
+  Downloaded digest v0.10.7
+  Downloaded autocfg v1.5.1
+  Downloaded to_markdown_table v0.1.5
+  Downloaded block-buffer v0.10.4
+  Downloaded num-conv v0.2.2
+  Downloaded document-features v0.2.12
+  Downloaded sha1 v0.10.7
+  Downloaded pathdiff v0.2.3
+  Downloaded time-core v0.1.9
+  Downloaded serde_spanned v1.1.1
+  Downloaded cfg_aliases v0.2.1
+  Downloaded strum v0.28.0
+  Downloaded scopeguard v1.2.0
+  Downloaded rustc-hash v2.1.3
+  Downloaded thread_local v1.1.10
+  Downloaded tracing-serde v0.2.0
+  Downloaded deranged v0.5.8
+  Downloaded num v0.4.3
+  Downloaded foldhash v0.2.0
+  Downloaded num-iter v0.1.46
+  Downloaded thiserror-impl v1.0.69
+  Downloaded either v1.16.0
+  Downloaded linear-map v1.2.0
+  Downloaded iana-time-zone v0.1.65
+  Downloaded console v0.16.4
+  Downloaded tracing-log v0.2.0
+  Downloaded crossbeam-deque v0.8.7
+  Downloaded strum_macros v0.28.0
+  Downloaded serde_test v1.0.177
+  Downloaded num-complex v0.4.6
+  Downloaded string-interner v0.20.0
+  Downloaded powerfmt v0.2.0
+  Downloaded pin-project-lite v0.2.17
+  Downloaded os_info v3.15.0
+  Downloaded toml_writer v1.1.1+spec-1.1.0
+  Downloaded thiserror v1.0.69
+  Downloaded num-integer v0.1.46
+  Downloaded crossbeam-epoch v0.9.20
+  Downloaded crossbeam-utils v0.8.22
+  Downloaded rustc-demangle v0.1.28
+  Downloaded toml_datetime v1.1.1+spec-1.1.0
+  Downloaded signal-hook-registry v1.4.8
+  Downloaded parking_lot_core v0.9.12
+  Downloaded smallvec v1.15.2
+  Downloaded const-oid v0.9.6
+  Downloaded num-rational v0.4.2
+  Downloaded once_cell v1.21.4
+  Downloaded litrs v1.0.0
+  Downloaded tracing-attributes v0.1.31
+  Downloaded tracing-tree v0.4.1
+  Downloaded nu-ansi-term v0.50.3
+  Downloaded parking_lot v0.12.5
+  Downloaded fastrand v2.4.1
+  Downloaded tempfile v3.27.0
+  Downloaded toml_parser v1.1.2+spec-1.1.0
+  Downloaded time-macros v0.2.31
+  Downloaded sharded-slab v0.1.7
+  Downloaded num-traits v0.2.19
+  Downloaded log v0.4.33
+  Downloaded lock_api v0.4.14
+  Downloaded tracing-core v0.1.36
+  Downloaded bitflags v2.13.0
+  Downloaded getrandom v0.4.3
+  Downloaded toml v1.1.2+spec-1.1.0
+  Downloaded bytes v1.12.1
+  Downloaded comfy-table v7.2.2
+  Downloaded rayon-core v1.13.0
+  Downloaded indexmap v2.14.0
+  Downloaded mio v1.2.1
+  Downloaded num-bigint v0.4.8
+  Downloaded typenum v1.20.1
+  Downloaded unicode-segmentation v1.13.3
+  Downloaded aho-corasick v1.1.4
+  Downloaded crossterm v0.29.0
+  Downloaded itertools v0.15.0
+  Downloaded hashbrown v0.16.1
+  Downloaded regex v1.13.0
+  Downloaded hashbrown v0.17.1
+  Downloaded rayon v1.12.0
+  Downloaded tracing-subscriber v0.3.23
+  Downloaded chrono v0.4.45
+  Downloaded time v0.3.53
+  Downloaded unicode-width v0.2.2
+  Downloaded nix v0.31.3
+  Downloaded regex-syntax v0.8.11
+  Downloaded rustix v1.1.4
+  Downloaded tracing v0.1.44
+  Downloaded regex-automata v0.4.15
+  Downloaded sha1-checked v0.10.0
+  Downloaded tokio v1.52.3
+  Downloaded linux-raw-sys v0.12.1
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling proc-macro2 v1.0.106
+   Compiling serde_core v1.0.228
+   Compiling libc v0.2.186
+   Compiling cfg-if v1.0.4
+   Compiling autocfg v1.5.1
+   Compiling serde v1.0.228
+   Compiling once_cell v1.21.4
+   Compiling num-traits v0.2.19
+   Compiling bitflags v2.13.0
+   Compiling memchr v2.8.3
+   Compiling syn v2.0.118
+   Compiling tracing-core v0.1.36
+   Compiling version_check v0.9.5
+   Compiling log v0.4.33
+   Compiling num-integer v0.1.46
+   Compiling generic-array v0.14.7
+   Compiling pin-project-lite v0.2.17
+   Compiling zmij v1.0.22
+   Compiling smallvec v1.15.2
+   Compiling aho-corasick v1.1.4
+   Compiling regex-syntax v0.8.11
+   Compiling serde_json v1.0.150
+   Compiling hashbrown v0.17.1
+   Compiling serde_derive v1.0.228
+   Compiling tracing-attributes v0.1.31
+   Compiling lazy_static v1.5.0
+   Compiling cfg_aliases v0.2.1
+   Compiling utf8parse v0.2.2
+   Compiling typenum v1.20.1
+   Compiling crossbeam-utils v0.8.22
+   Compiling equivalent v1.0.2
+   Compiling tracing v0.1.44
+   Compiling indexmap v2.14.0
+   Compiling anstyle-parse v1.0.0
+   Compiling nix v0.31.3
+   Compiling regex-automata v0.4.15
+   Compiling num-bigint v0.4.8
+   Compiling itoa v1.0.18
+   Compiling colorchoice v1.0.5
+   Compiling is_terminal_polyfill v1.70.2
+   Compiling parking_lot_core v0.9.12
+   Compiling anstyle-query v1.1.5
+   Compiling crossbeam-epoch v0.9.20
+   Compiling rustix v1.1.4
+   Compiling anstyle v1.0.14
+   Compiling anyhow v1.0.103
+   Compiling foldhash v0.2.0
+   Compiling heck v0.5.0
+   Compiling hashbrown v0.16.1
+   Compiling anstream v1.0.0
+   Compiling num-rational v0.4.2
+   Compiling serde_test v1.0.177
+   Compiling num-iter v0.1.46
+   Compiling num-complex v0.4.6
+   Compiling crossbeam-deque v0.8.7
+   Compiling clap_lex v1.1.0
+   Compiling scopeguard v1.2.0
+   Compiling strsim v0.11.1
+   Compiling linux-raw-sys v0.12.1
+   Compiling lock_api v0.4.14
+   Compiling num v0.4.3
+   Compiling clap_builder v4.6.0
+   Compiling linear-map v1.2.0
+   Compiling string-interner v0.20.0
+   Compiling clap_derive v4.6.1
+   Compiling matchers v0.2.0
+   Compiling tracing-serde v0.2.0
+   Compiling crypto-common v0.1.7
+   Compiling block-buffer v0.10.4
+   Compiling sharded-slab v0.1.7
+   Compiling tracing-log v0.2.0
+   Compiling thread_local v1.1.10
+   Compiling thiserror v2.0.18
+   Compiling either v1.16.0
+   Compiling getrandom v0.4.3
+   Compiling rustc-hash v2.1.3
+   Compiling kani-verifier v0.67.0 (/work/kani)
+   Compiling litrs v1.0.0
+   Compiling camino v1.2.4
+   Compiling thiserror v1.0.69
+   Compiling const-oid v0.9.6
+   Compiling nu-ansi-term v0.50.3
+   Compiling rayon-core v1.13.0
+   Compiling document-features v0.2.12
+   Compiling tracing-subscriber v0.3.23
+   Compiling digest v0.10.7
+   Compiling cprover_bindings v0.67.0 (/work/kani/cprover_bindings)
+   Compiling clap v4.6.1
+   Compiling parking_lot v0.12.5
+   Compiling os_info v3.15.0
+   Compiling strum_macros v0.28.0
+   Compiling thiserror-impl v2.0.18
+   Compiling thiserror-impl v1.0.69
+   Compiling errno v0.3.14
+   Compiling strum v0.28.0
+   Compiling cpufeatures v0.2.17
+   Compiling home v0.5.12
+   Compiling unicode-width v0.2.2
+   Compiling winnow v1.0.3
+   Compiling kani_metadata v0.67.0 (/work/kani/kani_metadata)
+   Compiling sha1 v0.10.7
+   Compiling toml_parser v1.1.2+spec-1.1.0
+   Compiling signal-hook-registry v1.4.8
+   Compiling crossterm v0.29.0
+   Compiling regex v1.13.0
+   Compiling semver v1.0.28
+   Compiling serde_spanned v1.1.1
+   Compiling cargo-platform v0.3.3
+   Compiling toml_datetime v1.1.1+spec-1.1.0
+   Compiling mio v1.2.1
+   Compiling kani-driver v0.67.0 (/work/kani/kani-driver)
+   Compiling deranged v0.5.8
+   Compiling num-conv v0.2.2
+   Compiling bytes v1.12.1
+   Compiling iana-time-zone v0.1.65
+   Compiling kani-compiler v0.67.0 (/work/kani/kani-compiler)
+   Compiling fastrand v2.4.1
+   Compiling time-core v0.1.9
+   Compiling unicode-segmentation v1.13.3
+   Compiling toml_writer v1.1.1+spec-1.1.0
+   Compiling powerfmt v0.2.0
+   Compiling tempfile v3.27.0
+   Compiling tokio v1.52.3
+   Compiling time v0.3.53
+   Compiling comfy-table v7.2.2
+   Compiling toml v1.1.2+spec-1.1.0
+   Compiling chrono v0.4.45
+   Compiling cargo_metadata v0.23.1
+   Compiling rayon v1.12.0
+   Compiling sha1-checked v0.10.0
+   Compiling to_markdown_table v0.1.5
+   Compiling console v0.16.4
+   Compiling tracing-tree v0.4.1
+   Compiling itertools v0.15.0
+   Compiling which v8.0.4
+   Compiling rustc-demangle v0.1.28
+   Compiling pathdiff v0.2.3
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 1m 34s
+ Downloading crates ...
+  Downloaded proc-macro2-diagnostics v0.10.1
+   Compiling proc-macro2 v1.0.106
+   Compiling unicode-ident v1.0.24
+   Compiling quote v1.0.46
+   Compiling version_check v0.9.5
+   Compiling heck v0.5.0
+   Compiling kani_macros v0.67.0 (/work/kani/library/kani_macros)
+   Compiling strum v0.28.0
+   Compiling proc-macro2-diagnostics v0.10.1
+   Compiling syn v2.0.118
+   Compiling strum_macros v0.28.0
+   Compiling kani_core v0.67.0 (/work/kani/library/kani_core)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 15.25s
+    Updating crates.io index
+ Downloading crates ...
+  Downloaded adler2 v2.0.1
+  Downloaded rustc-literal-escaper v0.0.7
+  Downloaded rustc-demangle v0.1.27
+  Downloaded getopts v0.2.24
+  Downloaded addr2line v0.25.1
+  Downloaded miniz_oxide v0.8.9
+  Downloaded memchr v2.7.6
+  Downloaded gimli v0.32.3
+  Downloaded object v0.37.3
+  Downloaded libc v0.2.178
+   Compiling compiler_builtins v0.1.160 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.178
+   Compiling object v0.37.3
+   Compiling std v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling test v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test)
+   Compiling kani_macros v0.67.0 (/work/kani/library/kani_macros)
+   Compiling kani v0.67.0 (/work/kani/library/kani)
+   Compiling rustc-std-workspace-core v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling adler2 v2.0.1
+   Compiling memchr v2.7.6
+   Compiling rustc-demangle v0.1.27
+   Compiling cfg-if v1.0.4
+   Compiling panic_abort v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling rustc-literal-escaper v0.0.7
+   Compiling unwind v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling rustc-std-workspace-alloc v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling gimli v0.32.3
+   Compiling std_detect v0.1.5 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling miniz_oxide v0.8.9
+   Compiling hashbrown v0.16.1
+   Compiling addr2line v0.25.1
+   Compiling rustc-std-workspace-std v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-std)
+   Compiling proc_macro v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling getopts v0.2.24
+   Compiling kani_core v0.67.0 (/work/kani/library/kani_core)
+   Compiling std v0.67.0 (/work/kani/library/std)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 28.68s
+   Compiling compiler_builtins v0.1.160 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/compiler-builtins/compiler-builtins)
+   Compiling core v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/core)
+   Compiling libc v0.2.178
+   Compiling object v0.37.3
+   Compiling std v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std)
+   Compiling test v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/test)
+   Compiling kani v0.67.0 (/work/kani/library/kani)
+   Compiling rustc-std-workspace-core v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/alloc)
+   Compiling adler2 v2.0.1
+   Compiling memchr v2.7.6
+   Compiling panic_abort v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_abort)
+   Compiling rustc-demangle v0.1.27
+   Compiling cfg-if v1.0.4
+   Compiling unwind v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/unwind)
+   Compiling rustc-literal-escaper v0.0.7
+   Compiling rustc-std-workspace-alloc v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/panic_unwind)
+   Compiling gimli v0.32.3
+   Compiling std_detect v0.1.5 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/std_detect)
+   Compiling hashbrown v0.16.1
+   Compiling miniz_oxide v0.8.9
+   Compiling addr2line v0.25.1
+   Compiling rustc-std-workspace-std v1.99.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/rustc-std-workspace-std)
+   Compiling proc_macro v0.0.0 (/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/lib/rustlib/src/rust/library/proc_macro)
+   Compiling getopts v0.2.24
+   Compiling kani_core v0.67.0 (/work/kani/library/kani_core)
+   Compiling std v0.67.0 (/work/kani/library/std)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 27.85s
++ dpkg-query -W '-f=${Package}\t${Version}\n'
+++ command -v cbmc
+++ command -v goto-instrument
+++ rustup which rustc
+++ rustup which cargo
++ sha256sum /usr/bin/cbmc /usr/bin/goto-instrument /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/rustc /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/cargo target/kani/bin/kani-compiler target/kani/bin/kani-driver
+05f93fd2f2ba6247b345f2bfb3d74c38402966515c65ff69f94adf7a674593f0  /usr/bin/cbmc
+b133df201974059fd519237466c3dd7363aca2e4a085a5a010a0d1cdd3fa41c0  /usr/bin/goto-instrument
+181a371a65516cb852f4876eee82f0affc34e462f191bccfeedebd17744919e3  /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/rustc
+a54cf835bf757a44b24d0fbbbee6610a4b91a6ae134b5bfb2e5aa316f8b432b6  /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/cargo
+d2f87e2dc1cd6517fa66e1214896d2cca9b6a37e775f0747ac6e52132f162bb2  target/kani/bin/kani-compiler
+06231f122ceb69df57195a4209220f99e04c4c4fea7506012c6c5de8b71e2bb5  target/kani/bin/kani-driver
++ scripts/kani --version
+kani 0.67.0
++ scripts/kani verify-std -Z unstable-options --help
+Verify the rust standard library
+
+Usage: kani verify-std [OPTIONS] <STD_PATH>
+
+Arguments:
+  <STD_PATH>
+          The path to the folder containing the crates for the Rust standard library. Note that this directory must be named `library` as used in the Rust toolchain and repository
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+Verification Options:
+      --cbmc-args [<CBMC_ARGS>...]
+          Pass through directly to CBMC; must be the last flag. This feature is unstable and it requires `-Z unstable-options` to be used
+
+      --concrete-playback <CONCRETE_PLAYBACK>
+          Generate concrete playback unit test. If value supplied is 'print', Kani prints the unit test to stdout. If value supplied is 'inplace', Kani automatically adds the unit test to your source code. This option does not work with `--output-format old`
+          
+          [possible values: print, inplace]
+
+      --coverage
+          Enable Kani coverage output alongside verification result
+
+      --default-unwind <DEFAULT_UNWIND>
+          Specify the value used for loop unwinding in CBMC
+
+      --exact
+          When specified, the harness filter will only match the exact fully qualified name of a harness
+
+      --extra-pointer-checks
+          Enable extra pointer checks such as invalid pointers in relation operations and pointer arithmetic overflow. This feature is unstable and it may yield false counter examples. It requires `-Z unstable-options` to be used
+
+      --fail-fast
+          Stop the verification process as soon as one of the harnesses fails
+
+      --force-build
+          Force Kani to rebuild all packages before the verification
+
+      --gen-c
+          Generate C file equivalent to inputted program for debug purpose. This feature is unstable, and it requires `-Z unstable-options` to be used
+
+      --harness <HARNESS_FILTER>
+          If specified, only run harnesses that match this filter. This option can be provided multiple times, which will run all tests matching any of the filters. If used with --exact, the harness filter will only match the exact fully qualified name of a harness
+
+      --harness-timeout <HARNESS_TIMEOUT>
+          Timeout for each harness with optional suffix ('s': seconds, 'm': minutes, 'h': hours). Default is seconds. This option is experimental and requires `-Z unstable-options` to be used
+
+      --ignore-global-asm
+          Do not error out for crates containing `global_asm!`. This option may impact the soundness of the analysis and may cause false proofs and/or counterexamples
+
+  -j, --jobs [<JOBS>]
+          Number of threads to spawn to verify harnesses in parallel. Omit the flag entirely to run sequentially (i.e. one thread). Pass -j to run with the thread pool's default number of threads. Pass -j <N> to specify N threads
+
+      --keep-temps
+          Keep temporary files generated throughout Kani process. This is already the default behavior for `cargo-kani`
+
+      --no-assert-contracts
+          Do not assert the function contracts of dependencies. Requires -Z function-contracts
+
+      --no-assertion-reach-checks
+          Turn off assertion reachability checks
+
+      --no-codegen
+          Run Kani without codegen. Useful for quick feedback on whether the code would compile successfully (similar to `cargo check`). This feature is unstable and requires `-Z unstable-options` to be used
+
+      --no-restrict-vtable
+          Disable restricting the targets of virtual table function pointer calls
+
+      --no-slice-formula
+          Disable CBMC's slice formula which prevents values from being assigned to redundant variables in traces
+
+      --only-codegen
+          Kani will only compile the crate. No verification will be performed
+
+      --output-format <OUTPUT_FORMAT>
+          Toggle between different styles of output
+          
+          [default: regular]
+          [possible values: regular, terse, old]
+
+      --output-into-files
+          Write verification results into per-harness files, rather than to stdout
+
+      --prove-safety-only
+          Compute verification results under the assumption that no panic occurs. This feature is unstable, and it requires `-Z unstable-options` to be used
+
+      --randomize-layout [<RANDOMIZE_LAYOUT>]
+          Randomize the layout of structures. This option can help catching code that relies on a specific layout chosen by the compiler that is not guaranteed to be stable in the future. If a value is given, it will be used as the seed for randomization See the `-Z randomize-layout` and `-Z layout-seed` arguments of the rust compiler
+
+      --run-sanity-checks
+          Execute CBMC's sanity checks to ensure the goto-program we generate is correct
+
+      --sarif <PATH>
+          Write SARIF output (Static Analysis Results Interchange Format) to the given path
+
+      --solver <SOLVER>
+          Specify the CBMC solver to use. Overrides the harness `solver` attribute. If no solver is specified (with --solver or harness attribute), Kani will use CaDiCaL
+          
+          [possible values: bitwuzla, cadical, cvc5, kissat, minisat, z3, bin=<SAT_SOLVER_BINARY>]
+
+      --synthesize-loop-contracts
+          Synthesize loop contracts for all loops
+
+      --target-dir <TARGET_DIR>
+          Directory for all generated artifacts
+
+      --tests
+          Enable test function verification. Only use this option when the entry point is a test function
+
+      --unwind <UNWIND>
+          Specify the value used for loop unwinding for the specified harness in CBMC
+
+Memory Checks:
+      --no-default-checks
+          Turn off all default checks
+
+      --no-memory-safety-checks
+          Turn off default memory safety checks
+
+      --no-overflow-checks
+          Turn off default overflow checks
+
+      --no-undefined-function-checks
+          Turn off undefined function checks
+
+      --no-unwinding-checks
+          Turn off default unwinding checks
+
+Common Options:
+      --debug
+          Produce full debug information
+
+  -q, --quiet
+          Produces no output, just an exit code and requested artifacts; overrides --verbose
+
+  -v, --verbose
+          Output processing stages and commands, along with minor debug information
+
+  -Z, --unstable <UNSTABLE_FEATURE>
+          Possible values:
+          - async-lib:          Enable Kani's unstable async library
+          - autoharness:        Enable the autoharness subcommand
+          - concrete-playback:  Enable concrete playback flow
+          - c-ffi:              Allow Kani to link against C code
+          - float-lib:          Kani APIs related to floating-point operations (e.g. `float_to_int_in_range`)
+          - function-contracts: Enable function contracts [RFC 9](https://model-checking.github.io/kani/rfc/rfcs/0009-function-contracts.html)
+          - gen-c:              Generate a C-like file equivalent to input program used for debugging purpose
+          - ghost-state:        Ghost state and shadow memory APIs
+          - lean:               Enabled Lean backend (Aeneas/LLBC)
+          - loop-contracts:     Enable loop contracts [RFC 12](https://model-checking.github.io/kani/rfc/rfcs/0012-loop-contracts.html)
+          - mem-predicates:     Memory predicate APIs
+          - restrict-vtable:    Enable vtable restriction
+          - source-coverage:    Enable source-based code coverage workflow. See [RFC-0011](https://model-checking.github.io/kani/rfc/rfcs/0011-source-coverage.html)
+          - stubbing:           Allow replacing certain items with stubs (mocks). See [RFC-0002](https://model-checking.github.io/kani/rfc/rfcs/0002-function-stubbing.html)
+          - quantifiers:        Enable quantifiers [RFC 10](https://model-checking.github.io/kani/rfc/rfcs/0010-quantifiers.html)
+          - uninit-checks:      Automatically check that uninitialized memory is not used
+          - unstable-options:   Enable an unstable option or subcommand
+          - valid-value-checks: Automatically check that no invalid value is produced which is considered UB in Rust. Note that this does not include checking uninitialized value
+
+Cargo Common Options:
+      --all-features
+          Activate all package features
+
+  -e, --exclude <EXCLUDE>...
+          Exclude the specified packages
+
+  -F, --features <FEATURES>
+          Comma separated list of package features to activate
+
+      --manifest-path <PATH>
+          Path to Cargo.toml
+
+      --no-default-features
+          Do not activate the `default` feature
+
+  -p, --package <PACKAGE>...
+          Run Kani on the specified packages (see `cargo help pkgid` for the accepted format)
+
+      --workspace
+          Build all packages in the workspace
+
+Cargo Target Options:
+      --bin <BIN>
+          Check only the specified binary target
+
+      --bins
+          Check all binaries
+
+      --lib
+          Check only the package's library unit tests
++ scripts/kani list -Z unstable-options --help
+List contracts and harnesses
+
+Usage: kani list [OPTIONS] <INPUT>
+
+Arguments:
+  <INPUT>
+          Rust file to verify
+
+Options:
+  -h, --help
+          Print help (see a summary with '-h')
+
+Common Options:
+      --debug
+          Produce full debug information
+
+  -q, --quiet
+          Produces no output, just an exit code and requested artifacts; overrides --verbose
+
+  -v, --verbose
+          Output processing stages and commands, along with minor debug information
+
+  -Z, --unstable <UNSTABLE_FEATURE>
+          Possible values:
+          - async-lib:          Enable Kani's unstable async library
+          - autoharness:        Enable the autoharness subcommand
+          - concrete-playback:  Enable concrete playback flow
+          - c-ffi:              Allow Kani to link against C code
+          - float-lib:          Kani APIs related to floating-point operations (e.g. `float_to_int_in_range`)
+          - function-contracts: Enable function contracts [RFC 9](https://model-checking.github.io/kani/rfc/rfcs/0009-function-contracts.html)
+          - gen-c:              Generate a C-like file equivalent to input program used for debugging purpose
+          - ghost-state:        Ghost state and shadow memory APIs
+          - lean:               Enabled Lean backend (Aeneas/LLBC)
+          - loop-contracts:     Enable loop contracts [RFC 12](https://model-checking.github.io/kani/rfc/rfcs/0012-loop-contracts.html)
+          - mem-predicates:     Memory predicate APIs
+          - restrict-vtable:    Enable vtable restriction
+          - source-coverage:    Enable source-based code coverage workflow. See [RFC-0011](https://model-checking.github.io/kani/rfc/rfcs/0011-source-coverage.html)
+          - stubbing:           Allow replacing certain items with stubs (mocks). See [RFC-0002](https://model-checking.github.io/kani/rfc/rfcs/0002-function-stubbing.html)
+          - quantifiers:        Enable quantifiers [RFC 10](https://model-checking.github.io/kani/rfc/rfcs/0010-quantifiers.html)
+          - uninit-checks:      Automatically check that uninitialized memory is not used
+          - unstable-options:   Enable an unstable option or subcommand
+          - valid-value-checks: Automatically check that no invalid value is produced which is considered UB in Rust. Note that this does not include checking uninitialized value
+
+      --format <FORMAT>
+          Output format
+
+          Possible values:
+          - pretty:   Print output in human-readable format
+          - markdown: Write output to a Markdown file
+          - json:     Write output to a JSON file
+          
+          [default: pretty]
+
+      --std
+          Pass this flag to run the `list` command on the standard library. Ensure that the provided `path` is the `library` folder

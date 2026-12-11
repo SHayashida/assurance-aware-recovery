@@ -1,0 +1,42 @@
+{
+  "git_sources": {
+    "ContractChecking": {
+      "url": "https://github.com/xbreu/ContractChecking",
+      "revision": "a0e1fd17c1b607c01f1b2ea7e7d484a5e5100dcf"
+    },
+    "DafnyFix": {
+      "url": "https://github.com/VeriFixer/DafnyFix",
+      "revision": "257a4cdd9fa1b7ee4ffa221122cbbc51218a6fb0"
+    },
+    "TAR": {
+      "url": "https://github.com/Kaixi26/TAR",
+      "revision": "aad990e405b811bd245518cbb63ecc4f065c5275"
+    },
+    "ICEBAR": {
+      "url": "https://github.com/saiema/ICEBAR",
+      "revision": "5a9fa69692654356d8e975ad84682a873b82d00f"
+    },
+    "Proof2Fix": {
+      "url": "https://github.com/proof2fix/proof2fix",
+      "revision": "860e6655e75365e33bc590653784a31868d5c863"
+    }
+  },
+  "specifix": {
+    "revision": 93140,
+    "public_source": "https://svn.eiffel.com/eiffelstudio-public/branches/eth/eve/Src/framework/auto_fix/",
+    "source_file_sha256": {
+      "utility/afx_contract_fixer.e": "27075b84c2bd949b7a1d5dfa9eb7af429c909fd1dcad50143c97b9dc664e3ce7",
+      "utility/afx_contract_fix_per_feature.e": "b87870574ec1194466a00f49ed59f6771b6440745b2088f514e3140d37db821e",
+      "utility/afx_trace_based_contract_weakener.e": "5b211788da59164e49788144e140aca5ce6a466a71513f777783ac7e7fea13f0",
+      "utility/afx_trace_based_contract_strengthener.e": "4553f81eaed2ff1278d1cc0ddb250442067a16e2d541a9b846fe504f3f025b5d",
+      "utility/afx_trace_based_contract_fixer.e": "05642009f3feca11c95a66d6d5be11b969c02a9775c33e8dd2c3b16f6a763789",
+      "logging/afx_result_logger.e": "421220d82ae31eb4e437703dc4a6cc6f7a24593a224925bedfef0e6b1526b865"
+    },
+    "advertised_source_http_status": 401,
+    "benchmark_archive_http_status": {
+      "tests_with_regular_contracts.7z": 404,
+      "tests_with_relaxed_contracts.7z": 404,
+      "result.7z": 404
+    }
+  }
+}

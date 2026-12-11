@@ -1,0 +1,12 @@
+{
+  "base_archive_sha256": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c",
+  "base_ptr_sha256": "3ae1bf59f9697c83ebc909a6b20292eafe21ce07fe3d66f85fc4427010629fe1",
+  "inputs": {
+    "/replay/protocol/standalone622.py": "0ee2e65b6191c53537b366687ccbe6fd1e52eb4573a9a635e7299c2c590b326f",
+    "/replay/reference/standalone622.rs": "a7f5d488d6f4045bb6b1b8b74a17249a62686e3d3f364654a2e402f1c36c2b1c",
+    "/work/kani/scripts/kani": "28a81c48fd72627ed2449993730636bc830abeffeaea4d85d9297b2ec4393af2",
+    "/work/kani/target/kani/bin/kani-compiler": "d2f87e2dc1cd6517fa66e1214896d2cca9b6a37e775f0747ac6e52132f162bb2",
+    "/work/kani/target/kani/bin/kani-driver": "06231f122ceb69df57195a4209220f99e04c4c4fea7506012c6c5de8b71e2bb5"
+  },
+  "scope": "extracted modular-inverse helper, synthetic Rust harnesses"
+}

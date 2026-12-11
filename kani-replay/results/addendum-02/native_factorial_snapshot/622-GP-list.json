@@ -1,0 +1,75 @@
+{
+  "artifacts": {
+    "/replay/logs/pr622-upstream-pin/622-GP-list.000001.log": "7cd0e63fbfed659c3ecb8dabf503f4d80b20814f9fcd155f988740658ad6da62"
+  },
+  "attempt": 1,
+  "command": {
+    "argv": [
+      "/work/kani-upstream/scripts/kani",
+      "list",
+      "-Z",
+      "function-contracts",
+      "-Z",
+      "mem-predicates",
+      "-Z",
+      "float-lib",
+      "-Z",
+      "c-ffi",
+      "-Z",
+      "loop-contracts",
+      "-Z",
+      "quantifiers",
+      "-Z",
+      "stubbing",
+      "./library",
+      "--std",
+      "--format",
+      "json"
+    ],
+    "cwd": "/work/replay/pr622-upstream-pin/622-GP",
+    "environment": {
+      "CARGO_BUILD_JOBS": "3",
+      "CARGO_TERM_COLOR": "never",
+      "NO_COLOR": "1",
+      "RUSTUP_TOOLCHAIN": "nightly-2025-11-25"
+    },
+    "id": "622-GP-list",
+    "inputs": {
+      "archives": {
+        "/tmp/assurance-backtrace.tar.gz": "2869025b890a6275e6f82db3c5db4c1ee06c60c894d4fb8a8e79d00e35efc13d",
+        "/tmp/assurance-std-base.tar.gz": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c"
+      },
+      "protocol": {
+        "/replay/patches/622-G.patch": "b61870691e0ccad9abbb3b76c47adb57b07eb2bfe1cc202bd045b6ece06fdb03",
+        "/replay/patches/622-GP.patch": "c228b69384c6be4fa80f1653abcfa4a139add2808f2c7e70029491722144165d",
+        "/replay/patches/622-O.patch": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855",
+        "/replay/patches/622-P.patch": "06d7f4196fd6235cb2c9f40dba60287fa5241dd124ad01d798f97730dde60bd8",
+        "/replay/protocol/pr622-sensitivity.md": "e93b99337299ede411a82bdeb3e368eb074160ca4738f59b4072906b94970e38",
+        "/replay/protocol/pr622.md": "69d6a04f180d9b10506d25d3bd200520563ec6389b8fe32657db826bf6ffbcf7",
+        "/replay/protocol/replay.py": "11077809c014e4c8b4f96e17289f8fee60e06c7512c3c16aa6d4037b75cdf60b",
+        "/replay/protocol/sensitivity622.py": "52ad27ad0be934d1a25de95ab1f3dff72db5542da7d18c0044fa7c9a35d24be2"
+      },
+      "toolchain": {
+        "/work/kani-upstream/target/kani/bin/kani-compiler": "a160571aceaaa37863c34088e6c6a8c32901d13b3a9fd62ffdb4830aaa9d8cbd",
+        "/work/kani-upstream/target/kani/bin/kani-driver": "c2ab8473a8ccb9ab44d94ea82e86a4cc36f59cc1c02346e8b8672602369807a1"
+      }
+    },
+    "tool_versions": {
+      "cargo": "cargo 1.93.0-nightly (9fa462fe3 2025-11-21)",
+      "cbmc": "6.8.0 (cbmc-6.8.0)",
+      "kani": "kani 0.67.0",
+      "kani_source": "d4df833c8f8f18e632e7b0a7945bb2161f708990",
+      "kissat": "4.0.1",
+      "os": "Linux x86_64",
+      "rustc": "rustc 1.93.0-nightly (c871d09d1 2025-11-24)\nbinary: rustc\ncommit-hash: c871d09d1cc32a649f4c5177bb819646260ed120\ncommit-date: 2025-11-24\nhost: x86_64-unknown-linux-gnu\nrelease: 1.93.0-nightly\nLLVM version: 21.1.5"
+    },
+    "wall_budget_s": 600
+  },
+  "elapsed_s": 600.03,
+  "ended_at": "2026-12-09T15:18:39.465210+00:00",
+  "exit_code": -9,
+  "listing": null,
+  "log": "/replay/logs/pr622-upstream-pin/622-GP-list.000001.log",
+  "started_at": "2026-12-09T15:08:39.430449+00:00",
+  "status": "TIMEOUT"
+}

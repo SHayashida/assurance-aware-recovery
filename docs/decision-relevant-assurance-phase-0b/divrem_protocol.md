@@ -1,0 +1,14 @@
+# DivRem negative control
+
+This protocol concerns one published benchmark from the ContractChecking paper. The local objective is to discharge the call precondition at `Enter -> Faulty`, with both methods verifying. The independent acceptance check preserves the entire original caller domain `d >= 0 && n != 0`. The implementation and the existing arithmetic postcondition stay fixed in every cell. The domain is supplied by the original `Enter` contract and the authors' account of negative-divisor support. It predates the repair candidates. The independent check is a contract implication on the unbounded integer domain. [Published example and Table I](https://haslab.github.io/SpecRep/pubs/ASYDE-ASE23.pdf) · [Pinned source](https://github.com/xbreu/ContractChecking/blob/a0e1fd17c1b607c01f1b2ea7e7d484a5e5100dcf/test.dfy#L4-L32)
+
+| ID | Edit set | Provenance |
+| --- | --- | --- |
+| O | Empty | Exact repository `test.dfy` |
+| W | Weaken the callee divisor clause from `n > 0` to `n != 0` | The paper's reported weakening, materialized on the pinned benchmark |
+| S | Conjoin `d < n` to the caller precondition | The paper's reported strengthening, materialized on the pinned benchmark |
+| WS | Both W and S | Researcher-constructed omission control. The source policy excludes the strengthening branch of a pure weakening that already passes its trace checks. No tool output is asserted for this mixed pair. |
+
+The §IV algorithm works at the violated clause in the paper example. The checked-out C# plugin builds disjunctions over an aggregate contract. The experiment uses the authors' reported patch semantics and leaves the other callee clause unchanged. It does not regenerate the published candidates, assert an identical Daikon output, or measure the plugin runtime. The `WS` result tests one explicit edit combination and says nothing about other expressions a full generation run might infer. [C# contract composition](https://github.com/xbreu/ContractChecking/blob/a0e1fd17c1b607c01f1b2ea7e7d484a5e5100dcf/Source/Fixes/ContractManager.cs#L42-L64)
+
+Run Dafny 4.11.0 (official macOS arm64 ZIP), one file per process, serially, with a 30-second wall cap and one verifier core. Check the caller precondition implication for every candidate with the same pinned Z3. `unsat` of the counterexample formula establishes domain preservation. Run the two-choice direct search on the same vocabulary. Its constraints require caller-to-callee precondition compatibility and preservation of the original caller domain, and the returned choice must also verify in Dafny. Add a blocking clause and ask whether any other choice meets these constraints. Distinguish the SMT template constraints from full program verification. Compare this with checking all candidates before minimizing and checking only the local inclusion minima. Report actual command latencies as single-shot data for this control, separate from the paper's generation timings.

@@ -1,0 +1,1950 @@
+{
+  "bounds": "conservative under correlated loss, conditional on measured PASS subpool",
+  "evidence": "measured upstream replay rows only",
+  "modes": {
+    "A": {
+      "primary": {
+        "candidate_results": {
+          "D": {
+            "edits": [
+              "D"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE": {
+            "edits": [
+              "D",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE-old": {
+            "edits": [
+              "D",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DP": {
+            "edits": [
+              "D",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "E": {
+            "edits": [
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "G": {
+            "edits": [
+              "G"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GE": {
+            "edits": [
+              "G",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GP": {
+            "edits": [
+              "G",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "UNKNOWN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GPE": {
+            "edits": [
+              "G",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "I": {
+            "edits": [
+              "I"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "O": {
+            "edits": [],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "UNKNOWN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "P": {
+            "edits": [
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "PE": {
+            "edits": [
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          }
+        },
+        "certified_pool_minimal_ids": [],
+        "cohort": [
+          "slice::verify::align_to_from_u16::align_to_u8",
+          "slice::verify::align_to_mut_from_char::align_to_mut_u8",
+          "slice::verify::align_to_mut_from_u32::align_to_mut_u8",
+          "ptr::verify::check_align_offset_u16"
+        ],
+        "comparison": "INCONCLUSIVE",
+        "complete_local_pool": false,
+        "evidence_aware": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "evidence_aware_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "frontier_status": "NO_OBSERVED_LOCAL_PASS",
+        "known_pass_ids": [],
+        "raw_minimal_known_pass_ids": [],
+        "reference_harness_status": {},
+        "semantic": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_zero_loss_alternatives_at_gp_footprint_or_better": [],
+        "undecided_ids": [
+          "D",
+          "DE",
+          "DE-old",
+          "DP",
+          "E",
+          "G",
+          "GE",
+          "GP",
+          "GPE",
+          "I",
+          "O",
+          "P",
+          "PE"
+        ]
+      },
+      "sentinel": {
+        "candidate_results": {
+          "D": {
+            "edits": [
+              "D"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE": {
+            "edits": [
+              "D",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE-old": {
+            "edits": [
+              "D",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DP": {
+            "edits": [
+              "D",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "E": {
+            "edits": [
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "G": {
+            "edits": [
+              "G"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GE": {
+            "edits": [
+              "G",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GP": {
+            "edits": [
+              "G",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "BUILD_ERROR",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GPE": {
+            "edits": [
+              "G",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "I": {
+            "edits": [
+              "I"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "O": {
+            "edits": [],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "BUILD_ERROR",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "P": {
+            "edits": [
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "PE": {
+            "edits": [
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "UNKNOWN"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          }
+        },
+        "certified_pool_minimal_ids": [],
+        "cohort": [
+          "slice::verify::align_to_from_u16::align_to_u8"
+        ],
+        "comparison": "INCONCLUSIVE",
+        "complete_local_pool": false,
+        "evidence_aware": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "evidence_aware_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "frontier_status": "NO_OBSERVED_LOCAL_PASS",
+        "known_pass_ids": [],
+        "raw_minimal_known_pass_ids": [],
+        "reference_harness_status": {},
+        "semantic": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_zero_loss_alternatives_at_gp_footprint_or_better": [],
+        "undecided_ids": [
+          "D",
+          "DE",
+          "DE-old",
+          "DP",
+          "E",
+          "G",
+          "GE",
+          "GP",
+          "GPE",
+          "I",
+          "O",
+          "P",
+          "PE"
+        ]
+      }
+    },
+    "B": {
+      "primary": {
+        "candidate_results": {
+          "D": {
+            "edits": [
+              "D"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE": {
+            "edits": [
+              "D",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE-old": {
+            "edits": [
+              "D",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DP": {
+            "edits": [
+              "D",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "E": {
+            "edits": [
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "G": {
+            "edits": [
+              "G"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GE": {
+            "edits": [
+              "G",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GP": {
+            "edits": [
+              "G",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "UNKNOWN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GPE": {
+            "edits": [
+              "G",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "I": {
+            "edits": [
+              "I"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "O": {
+            "edits": [],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "UNKNOWN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "P": {
+            "edits": [
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "PE": {
+            "edits": [
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "ptr::verify::check_align_offset_u16": "NOT_RUN",
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_char::align_to_mut_u8": "NOT_RUN",
+              "slice::verify::align_to_mut_from_u32::align_to_mut_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          }
+        },
+        "certified_pool_minimal_ids": [],
+        "cohort": [
+          "slice::verify::align_to_from_u16::align_to_u8",
+          "slice::verify::align_to_mut_from_char::align_to_mut_u8",
+          "slice::verify::align_to_mut_from_u32::align_to_mut_u8",
+          "ptr::verify::check_align_offset_u16"
+        ],
+        "comparison": "INCONCLUSIVE",
+        "complete_local_pool": false,
+        "evidence_aware": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "evidence_aware_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "frontier_status": "NO_OBSERVED_LOCAL_PASS",
+        "known_pass_ids": [],
+        "raw_minimal_known_pass_ids": [],
+        "reference_harness_status": {},
+        "semantic": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_zero_loss_alternatives_at_gp_footprint_or_better": [],
+        "undecided_ids": [
+          "D",
+          "DE",
+          "DE-old",
+          "DP",
+          "E",
+          "G",
+          "GE",
+          "GP",
+          "GPE",
+          "I",
+          "O",
+          "P",
+          "PE"
+        ]
+      },
+      "sentinel": {
+        "candidate_results": {
+          "D": {
+            "edits": [
+              "D"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE": {
+            "edits": [
+              "D",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DE-old": {
+            "edits": [
+              "D",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "DP": {
+            "edits": [
+              "D",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "REFUTED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "E": {
+            "edits": [
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "G": {
+            "edits": [
+              "G"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GE": {
+            "edits": [
+              "G",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GP": {
+            "edits": [
+              "G",
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "BUILD_ERROR",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "GPE": {
+            "edits": [
+              "G",
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "PROVED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "I": {
+            "edits": [
+              "I"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "O": {
+            "edits": [],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "BUILD_ERROR"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "BUILD_ERROR",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "REFUTED"
+            },
+            "target_fail_harnesses": []
+          },
+          "P": {
+            "edits": [
+              "P"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          },
+          "PE": {
+            "edits": [
+              "P",
+              "E"
+            ],
+            "evidence_policy": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED",
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "harnesses": {
+              "slice::verify::align_to_from_u16::align_to_u8": "NOT_RUN"
+            },
+            "implementation_reference": "UNKNOWN",
+            "local": "NOT_RUN",
+            "operational_evidence": {
+              "independent_implementation_evidence": "UNKNOWN",
+              "local_post_check": "REFUTED"
+            },
+            "semantics": {
+              "ref_domain": "REFUTED",
+              "ref_no_overadmit": "PROVED",
+              "ref_post_defined": "PROVED",
+              "ref_post_entailment": "PROVED",
+              "ref_post_nonempty": "PROVED"
+            },
+            "target_fail_harnesses": []
+          }
+        },
+        "certified_pool_minimal_ids": [],
+        "cohort": [
+          "slice::verify::align_to_from_u16::align_to_u8"
+        ],
+        "comparison": "INCONCLUSIVE",
+        "complete_local_pool": false,
+        "evidence_aware": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "evidence_aware_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "frontier_status": "NO_OBSERVED_LOCAL_PASS",
+        "known_pass_ids": [],
+        "raw_minimal_known_pass_ids": [],
+        "reference_harness_status": {},
+        "semantic": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_raw_minimal_only": {
+          "bounded": false,
+          "certain_ids": [],
+          "labels_by_bounds": [],
+          "possible_upper_ids": []
+        },
+        "semantic_zero_loss_alternatives_at_gp_footprint_or_better": [],
+        "undecided_ids": [
+          "D",
+          "DE",
+          "DE-old",
+          "DP",
+          "E",
+          "G",
+          "GE",
+          "GP",
+          "GPE",
+          "I",
+          "O",
+          "P",
+          "PE"
+        ]
+      }
+    }
+  }
+}

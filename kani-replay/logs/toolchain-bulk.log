@@ -1,0 +1,178 @@
++ export PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ PATH=/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin
++ export RUSTUP_HOME=/work/rustup-bulk
++ RUSTUP_HOME=/work/rustup-bulk
++ export RUSTUP_TOOLCHAIN=nightly-2026-02-05
++ RUSTUP_TOOLCHAIN=nightly-2026-02-05
++ export RUSTUP_AUTO_INSTALL=0
++ RUSTUP_AUTO_INSTALL=0
++ export CARGO_NET_GIT_FETCH_WITH_CLI=true
++ CARGO_NET_GIT_FETCH_WITH_CLI=true
++ export CARGO_BUILD_JOBS=5
++ CARGO_BUILD_JOBS=5
+++ uname -sm
++ test 'Linux x86_64' = 'Linux x86_64'
++ cd /work/rust-dist-replay
++ sha256sum channel.toml
+be10e511e6ee820b1bbe6a3ad0f1e8eb5b1a50519ab13422392e3e851830bec6  channel.toml
++ prefix=/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu
++ mkdir -p /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu
++ read -r hash url
++ archive=rustc-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '8b433e5fdfd8bc5ab10a311657203e8e187cc6fb79a848305981307e5c8358b0  rustc-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustc-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustc-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ etc != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/etc /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ libexec != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/libexec /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a rustc-nightly-x86_64-unknown-linux-gnu/rustc/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ archive=cargo-nightly-x86_64-unknown-linux-gnu.tar.xz
++ sha256sum -c -
++ echo 'b403b2302f855b0a8e3423581f2d3f28341af89b57bf62b481282ee197e53451  cargo-nightly-x86_64-unknown-linux-gnu.tar.xz'
+cargo-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=cargo-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ etc != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/etc /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a cargo-nightly-x86_64-unknown-linux-gnu/cargo/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo 'eb758c9a0273033679a2dd9e645e95cb9c012cfb77702856a0fa52c32fd5a2a6  rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rust-std-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rust-std-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rust-std-nightly-x86_64-unknown-linux-gnu/rust-std-x86_64-unknown-linux-gnu/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rust-src-nightly.tar.xz
++ echo 'c4bb5dac234d3221d3b8b43432cec214bd65c268f20c74f422bb9064ba1921cd  rust-src-nightly.tar.xz'
++ sha256sum -c -
+rust-src-nightly.tar.xz: OK
++ dir=rust-src-nightly
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rust-src-nightly/rust-src/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '9dce08c3f8460ef794445d1915841236474dd33297329d4a206985ec56e1ea5b  rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustc-dev-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustc-dev-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a rustc-dev-nightly-x86_64-unknown-linux-gnu/rustc-dev/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz
++ sha256sum -c -
++ echo '8d354ef709e53e46463794c37d0e5060a5461ef8807ae2502de2b6cbe90f7d4c  llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz'
+llvm-tools-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=llvm-tools-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ lib != manifest.in ]]
++ cp -a llvm-tools-nightly-x86_64-unknown-linux-gnu/llvm-tools-preview/lib /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ IFS=
++ read -r component
++ read -r hash url
++ archive=rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz
++ echo '09e7e62752bef0156c8644f4ce430b2c5fe196a62e6ebe9416fa531002f7f902  rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz'
++ sha256sum -c -
+rustfmt-nightly-x86_64-unknown-linux-gnu.tar.xz: OK
++ dir=rustfmt-nightly-x86_64-unknown-linux-gnu
++ IFS=
++ read -r component
++ for payload in "$dir/$component/"*
++ [[ bin != manifest.in ]]
++ cp -a rustfmt-nightly-x86_64-unknown-linux-gnu/rustfmt-preview/bin /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ for payload in "$dir/$component/"*
++ [[ manifest.in != manifest.in ]]
++ for payload in "$dir/$component/"*
++ [[ share != manifest.in ]]
++ cp -a rustfmt-nightly-x86_64-unknown-linux-gnu/rustfmt-preview/share /work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/
++ IFS=
++ read -r component
++ read -r hash url
++ rustup which rustc
+/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/rustc
++ rustc -vV
+rustc 1.95.0-nightly (db3e99bba 2026-02-04)
+binary: rustc
+commit-hash: db3e99bbab28c6ca778b13222becdea54533d908
+commit-date: 2026-02-04
+host: x86_64-unknown-linux-gnu
+release: 1.95.0-nightly
+LLVM version: 22.1.0
++ cargo -V
+cargo 1.95.0-nightly (fe2f314ae 2026-01-30)
++ cbmc --version
+6.10.0 (cbmc-6.10.0)
++ cd /work/kani
+++ git rev-parse HEAD
++ test 152c6a8c875d9886a67e229247b4826d6105ccfd = 152c6a8c875d9886a67e229247b4826d6105ccfd
++ cargo build-dev -- --locked
+    Updating crates.io index
+error: failed to get `charon` as a dependency of package `kani-compiler v0.67.0 (/work/kani/kani-compiler)`
+
+Caused by:
+  failed to load source for dependency `charon`
+
+Caused by:
+  Unable to update /work/kani/charon/charon
+
+Caused by:
+  failed to read `/work/kani/charon/charon/Cargo.toml`
+
+Caused by:
+  No such file or directory (os error 2)

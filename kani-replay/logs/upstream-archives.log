@@ -1,0 +1,20 @@
++ cd /work
++ git init backtrace
+hint: Using 'master' as the name for the initial branch. This default branch name
+hint: is subject to change. To configure the initial branch name to use in all
+hint: of your new repositories, which will suppress this warning, call:
+hint: 
+hint: 	git config --global init.defaultBranch <name>
+hint: 
+hint: Names commonly chosen instead of 'master' are 'main', 'trunk' and
+hint: 'development'. The just-created branch can be renamed via this command:
+hint: 
+hint: 	git branch -m <name>
+Initialized empty Git repository in /work/backtrace/.git/
++ git -C backtrace fetch --depth=1 https://github.com/rust-lang/backtrace-rs b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c
+From https://github.com/rust-lang/backtrace-rs
+ * branch            b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c -> FETCH_HEAD
++ git -C backtrace archive --format=tar.gz -o /tmp/assurance-backtrace.tar.gz b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c
++ sha256sum /tmp/assurance-backtrace.tar.gz /tmp/assurance-std-base.tar.gz
+2869025b890a6275e6f82db3c5db4c1ee06c60c894d4fb8a8e79d00e35efc13d  /tmp/assurance-backtrace.tar.gz
+c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c  /tmp/assurance-std-base.tar.gz

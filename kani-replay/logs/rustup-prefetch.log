@@ -1,0 +1,3 @@
++ chmod +x /tmp/rustup-staged
++ /tmp/rustup-staged -y --no-modify-path --default-toolchain none
+error: unknown proxy name: 'rustup-staged'; valid proxy names are 'rustc', 'rustdoc', 'cargo', 'rust-lldb', 'rust-gdb', 'rust-gdbgui', 'rls', 'cargo-clippy', 'clippy-driver', 'cargo-miri', 'rust-analyzer', 'rustfmt', 'cargo-fmt'

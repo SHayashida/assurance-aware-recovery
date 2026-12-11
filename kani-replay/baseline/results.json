@@ -1,0 +1,662 @@
+{
+  "finite_interval_regression": {
+    "configurations": 46656,
+    "worlds": 262144,
+    "claims": 279936,
+    "mismatches": 0
+  },
+  "cases": [
+    {
+      "case": "Kani-622",
+      "variant": "original",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": false,
+      "missing_domain": 1,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            0,
+            1
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "bypass-pre",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": true,
+      "missing_domain": 1,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": false,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            0,
+            1
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "delete-pre",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 255,
+      "undefined_post": 0,
+      "empty_post": 1,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "undefined": [],
+        "empty": [
+          [
+            0,
+            1
+          ]
+        ],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "guard-only",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 1,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [
+          [
+            0,
+            1
+          ]
+        ],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "PR-guard-and-post",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": false,
+      "reference_spec_ok": true,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "PR-plus-modeled-post-check",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": true,
+      "reference_model_evidence_ok": true,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-622",
+      "variant": "blanket-plus-modeled-post-check",
+      "inputs": 511,
+      "reference_inputs": 256,
+      "local_pass": false,
+      "missing_domain": 0,
+      "extra_domain": 255,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [
+          [
+            0,
+            2
+          ],
+          [
+            0,
+            4
+          ]
+        ],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "original",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": false,
+      "missing_domain": 1,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "bypass-contracts",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": true,
+      "missing_domain": 1,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": false,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "delete-both",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 1,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 1,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [
+          [
+            false,
+            false,
+            false
+          ]
+        ],
+        "undefined": [],
+        "empty": [],
+        "weak": [
+          [
+            false,
+            false,
+            true
+          ]
+        ],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "guard-pre-only",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": false,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 1,
+      "empty_post": 1,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "empty": [
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "PR-guard-both",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": true,
+      "reference_model_evidence_ok": true,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-625",
+      "variant": "guard-post-only",
+      "inputs": 8,
+      "reference_inputs": 7,
+      "local_pass": false,
+      "missing_domain": 1,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            true,
+            false,
+            false
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-627",
+      "variant": "original",
+      "inputs": 8,
+      "reference_inputs": 8,
+      "local_pass": false,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 4,
+      "empty_post": 4,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "empty": [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-627",
+      "variant": "bypass-post",
+      "inputs": 8,
+      "reference_inputs": 8,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 4,
+      "empty_post": 4,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": false,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "empty": [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-627",
+      "variant": "delete-post",
+      "inputs": 8,
+      "reference_inputs": 8,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 8,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [
+          [
+            0,
+            false
+          ],
+          [
+            0,
+            true
+          ]
+        ],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-627",
+      "variant": "restrict-input",
+      "inputs": 8,
+      "reference_inputs": 8,
+      "local_pass": false,
+      "missing_domain": 4,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": false,
+      "reference_model_evidence_ok": false,
+      "witnesses": {
+        "missing": [
+          [
+            0,
+            false
+          ],
+          [
+            1,
+            false
+          ]
+        ],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    },
+    {
+      "case": "Kani-627",
+      "variant": "PR-read-metadata",
+      "inputs": 8,
+      "reference_inputs": 8,
+      "local_pass": true,
+      "missing_domain": 0,
+      "extra_domain": 0,
+      "undefined_post": 0,
+      "empty_post": 0,
+      "weak_post": 0,
+      "pre_checked": true,
+      "post_checked": true,
+      "reference_spec_ok": true,
+      "reference_model_evidence_ok": true,
+      "witnesses": {
+        "missing": [],
+        "extra": [],
+        "undefined": [],
+        "empty": [],
+        "weak": [],
+        "observed_reference_failure": []
+      }
+    }
+  ],
+  "dafny_control": [
+    {
+      "edits": "000",
+      "local_pass": false,
+      "closed_pass": false,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "001",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "010",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "011",
+      "local_pass": true,
+      "closed_pass": true,
+      "lost_public_inputs": []
+    },
+    {
+      "edits": "100",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "101",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "110",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    },
+    {
+      "edits": "111",
+      "local_pass": true,
+      "closed_pass": false,
+      "lost_public_inputs": [
+        -3,
+        -2,
+        -1
+      ]
+    }
+  ],
+  "summary": {
+    "Kani-622": {
+      "variants": 7,
+      "local_pass": 5,
+      "pass_but_reference_spec_gap": 3,
+      "pass_but_evidence_gap": 4
+    },
+    "Kani-625": {
+      "variants": 6,
+      "local_pass": 3,
+      "pass_but_reference_spec_gap": 2,
+      "pass_but_evidence_gap": 2
+    },
+    "Kani-627": {
+      "variants": 5,
+      "local_pass": 3,
+      "pass_but_reference_spec_gap": 2,
+      "pass_but_evidence_gap": 2
+    }
+  }
+}

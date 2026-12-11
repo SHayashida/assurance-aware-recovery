@@ -1,0 +1,59 @@
+{
+  "argv": [
+    "/usr/bin/python3",
+    "/replay/protocol/analyze.py",
+    "--output",
+    "/replay/results/pr622-pinned",
+    "--case",
+    "622",
+    "--input",
+    "/replay/results/pr622-pinned/actual_replay.csv"
+  ],
+  "artifacts": {
+    "/replay/results/pr622-pinned/frontier_actual.json": "1ff8215d61fa234f414efbbe5ea4dc777c52d9af001e4153a7e92e05d654e9c1",
+    "/replay/results/pr622-pinned/measurement_summary.json": "d659a5363b01235c1e5f7b105978294ce26560dfccd9bd9f66bd5f4bfa34ce2c",
+    "/replay/results/pr622-pinned/variant_aggregate.csv": "966a5e29ad427d755ce330ecb85bff267db7532aff7abd9fa44e113cdace2e65",
+    "/replay/state/pr622-pinned/aggregate/000002/stage.log": "20a37d02d84577dabfc1e4d7e103738066080cafefb2090214344deffb7ed6f1"
+  },
+  "attempt": 2,
+  "cwd": "/replay",
+  "ended_at": "2026-12-09T14:46:36.352366+00:00",
+  "environment": {
+    "CARGO_BUILD_JOBS": "5",
+    "CARGO_NET_GIT_FETCH_WITH_CLI": "true",
+    "PATH": "/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTUP_AUTO_INSTALL": "0",
+    "RUSTUP_HOME": "/work/rustup-bulk",
+    "RUSTUP_TOOLCHAIN": "nightly-2026-02-05"
+  },
+  "exit_code": 0,
+  "inputs": {
+    "/replay/logs/pr622-pinned/622-GP-A-slice-verify-align_to_from_u16-align_to_u8.000001.log": "915eca3db365fe4728e879fcee80661d5f85a81130edae7508b7e6ba04e98b9f",
+    "/replay/logs/pr622-pinned/622-GP-B-slice-verify-align_to_from_u16-align_to_u8.000001.log": "0d0252447e91da9ae50b2ce3be7f1f68b60a430b3486ac55d175696b89cc757d",
+    "/replay/logs/pr622-pinned/622-O-A-slice-verify-align_to_from_u16-align_to_u8.000001.log": "9a7dd3fef5733dd8848ae93b5bc30059d0dece5fb4e480ea43a9a971cf8374d0",
+    "/replay/logs/pr622-pinned/622-O-B-slice-verify-align_to_from_u16-align_to_u8.000001.log": "97e9c54fa33b2f288eab32e94d7afc93acdc2444c1bc4efca858b00e68ff0c77",
+    "/replay/protocol/analyze.py": "13d8c6f296c6567968809b56fa2a78e80452ed9e3e6aadf9b8714cdc09c068a0",
+    "/replay/protocol/journal.py": "d1e5909a40cc704522c3ab0bf714256bea4f411e0e52dfe37cdb54529aacb177",
+    "/replay/protocol/pipeline.py": "197aafcd26a149e96d1c77f5e7b01dc987c2a5fa22b9eab8948eff1181e1aae4",
+    "/replay/protocol/prepare.py": "9ac001d8cf76ebebdda4f5f57d1427f57ca543d816a69143fa79f0ef4c989e1d",
+    "/replay/protocol/replay.py": "11077809c014e4c8b4f96e17289f8fee60e06c7512c3c16aa6d4037b75cdf60b",
+    "/replay/results/pr622-pinned/actual_replay.csv": "02270ed7d2721fd3e554d516adf80a1126f7ecb5b8371489b56645fad442b112"
+  },
+  "log": "/replay/state/pr622-pinned/aggregate/000002/stage.log",
+  "stage": "aggregate",
+  "stage_invocation": [
+    "/usr/bin/python3",
+    "/replay/protocol/pipeline.py",
+    "all",
+    "--run-id",
+    "pr622-pinned",
+    "--adopt-build-log",
+    "/replay/logs/toolchain-bulk-retry.log"
+  ],
+  "started_at": "2026-12-09T14:46:36.162511+00:00",
+  "status": "SUCCEEDED",
+  "tool_versions": {
+    "python": "3.12.3 (main, Nov 25 2026, 18:13:16) [GCC 13.3.0]"
+  }
+}

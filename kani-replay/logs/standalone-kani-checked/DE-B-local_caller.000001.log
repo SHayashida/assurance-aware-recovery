@@ -1,0 +1,127 @@
+$ cd /replay/results/standalone-kani-checked
+$ /work/kani/scripts/kani /replay/results/standalone-kani-checked/DE.rs -Z unstable-options -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness local_caller --exact --no-assert-contracts --cbmc-args --object-bits 12
+Kani Rust Verifier 0.67.0 (standalone)
+warning: crate `DE` should have a snake case name
+  |
+  = help: convert the identifier to snake case: `de`
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: 1 warning emitted
+
+Checking harness local_caller...
+CBMC 6.10.0 (cbmc-6.10.0)
+CBMC version 6.10.0 (cbmc-6.10.0) 64-bit x86_64 linux
+Reading GOTO program from file /replay/results/standalone-kani-checked/DE__RNvCsbhuRTsfBpTI_2DE12local_caller.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 12 object bits, 52 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvCsbhuRTsfBpTI_2DE7mod_invB1_.0 iteration 1 file /replay/results/standalone-kani-checked/DE.rs line 40 column 5 function mod_inv thread 0
+Unwinding loop _RNvCsbhuRTsfBpTI_2DE7mod_invB1_.0 iteration 2 file /replay/results/standalone-kani-checked/DE.rs line 40 column 5 function mod_inv thread 0
+Unwinding loop _RNvCsbhuRTsfBpTI_2DE7mod_invB1_.0 iteration 3 file /replay/results/standalone-kani-checked/DE.rs line 40 column 5 function mod_inv thread 0
+Runtime Symex: 0.0431532s
+size of program expression: 530 steps
+slicing removed 312 assignments
+Generated 14 VCC(s), 12 remaining after simplification
+Runtime Postprocess Equation: 0.000318292s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.0409847s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000551583s
+Solving with CaDiCaL 3.0.0
+22112 variables, 118437 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00696367s
+Runtime decision procedure: 0.0499673s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+22113 variables, 118438 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00236496s
+Runtime decision procedure: 0.00273933s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+22114 variables, 118439 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.0022685s
+Runtime decision procedure: 0.00237733s
+
+RESULTS:
+Check 1: mod_inv::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: DE.rs:14:18 in function mod_inv::{closure#1}
+
+Check 2: mod_inv::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: DE.rs:14:18 in function mod_inv::{closure#0}
+
+Check 3: local_caller.cover.1
+	 - Status: SATISFIED
+	 - Description: "modulus-one caller reached"
+	 - Location: DE.rs:66:5 in function local_caller
+
+Check 4: local_caller.cover.2
+	 - Status: SATISFIED
+	 - Description: "modulus-one caller returned"
+	 - Location: DE.rs:68:5 in function local_caller
+
+Check 5: local_caller.assertion.1
+	 - Status: SUCCESS
+	 - Description: ""caller range""
+	 - Location: DE.rs:69:5 in function local_caller
+
+Check 6: mod_inv::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: DE.rs:14:18 in function mod_inv::{closure#3}
+
+Check 7: mod_inv.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: DE.rs:28:32 in function mod_inv
+
+Check 8: mod_inv.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: DE.rs:29:45 in function mod_inv
+
+Check 9: mod_inv.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: DE.rs:29:40 in function mod_inv
+
+Check 10: mod_inv.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: DE.rs:29:23 in function mod_inv
+
+Check 11: mod_inv::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: DE.rs:14:18 in function mod_inv::{closure#2}
+
+Check 12: mod_inv.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: DE.rs:29:23 in function mod_inv
+
+
+SUMMARY:
+ ** 0 of 10 failed
+
+ ** 2 of 2 cover properties satisfied
+
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 0.43781018s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+[replay exit=0 timeout=False]

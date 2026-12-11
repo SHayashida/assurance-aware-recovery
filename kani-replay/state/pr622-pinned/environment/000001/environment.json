@@ -1,0 +1,23 @@
+{
+  "backtrace": "b65ab935fb2e0d59dba8966ffca09c9cc5a5f57c",
+  "base": "6503980d324f6b44bf372da0d1204920bfbf6f97",
+  "charon": "30cab88265206f4fa849736e704983e39a404d96",
+  "environment": {
+    "CARGO_BUILD_JOBS": "5",
+    "PATH": "/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTUP_HOME": "/work/rustup-bulk",
+    "RUSTUP_TOOLCHAIN": "nightly-2026-02-05"
+  },
+  "kani": "152c6a8c875d9886a67e229247b4826d6105ccfd",
+  "tools": {
+    "cargo": "cargo 1.95.0-nightly (fe2f314ae 2026-01-30)",
+    "cbmc": "6.10.0 (cbmc-6.10.0)",
+    "git": "git version 2.43.0",
+    "goto-instrument": "6.10.0 (cbmc-6.10.0)",
+    "kissat": "4.0.1",
+    "os": "Linux x86_64",
+    "python": "Python 3.12.3",
+    "rustc": "rustc 1.95.0-nightly (db3e99bba 2026-02-04)\nbinary: rustc\ncommit-hash: db3e99bbab28c6ca778b13222becdea54533d908\ncommit-date: 2026-02-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0-nightly\nLLVM version: 22.1.0"
+  }
+}

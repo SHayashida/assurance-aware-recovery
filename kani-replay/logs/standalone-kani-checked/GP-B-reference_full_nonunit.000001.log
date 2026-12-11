@@ -1,0 +1,60 @@
+$ cd /replay/results/standalone-kani-checked
+$ /work/kani/scripts/kani /replay/results/standalone-kani-checked/GP.rs -Z unstable-options -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness reference_full_nonunit --exact --no-assert-contracts --cbmc-args --object-bits 12
+Kani Rust Verifier 0.67.0 (standalone)
+warning: crate `GP` should have a snake case name
+  |
+  = help: convert the identifier to snake case: `gp`
+  = note: `#[warn(non_snake_case)]` (part of `#[warn(nonstandard_style)]`) on by default
+
+warning: 1 warning emitted
+
+Checking harness reference_full_nonunit...
+CBMC 6.10.0 (cbmc-6.10.0)
+CBMC version 6.10.0 (cbmc-6.10.0) 64-bit x86_64 linux
+Reading GOTO program from file /replay/results/standalone-kani-checked/GP__RNvCshEAR7e8lBsp_2GP22reference_full_nonunit.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 12 object bits, 52 offset bits (user-specified)
+Starting Bounded Model Checking
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 1 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 2 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Unwinding loop _RNvCshEAR7e8lBsp_2GP7mod_invB1_.0 iteration 3 file /replay/results/standalone-kani-checked/GP.rs line 42 column 5 function mod_inv thread 0
+Runtime Symex: 0.0517797s
+size of program expression: 881 steps
+slicing removed 523 assignments
+Generated 77 VCC(s), 25 remaining after simplification
+Runtime Postprocess Equation: 0.000496709s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.150944s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.000563584s
+Solving with CaDiCaL 3.0.0
+99879 variables, 532168 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0254128s
+Runtime decision procedure: 0.179364s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+99880 variables, 532169 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00890454s
+Runtime decision procedure: 0.00988017s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+99881 variables, 532170 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.00947258s
+Runtime decision procedure: 0.0102673s
+Running propositional reduction
+Solving with CaDiCaL 3.0.0
+99882 variables, 532171 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.042449s
+Runtime decision procedure: 0.0432778s
+Running propositional reduction
+
+[replay exit=-9 timeout=True]

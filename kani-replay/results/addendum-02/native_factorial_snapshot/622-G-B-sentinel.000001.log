@@ -1,0 +1,1368 @@
+$ cd /work/replay/pr622-upstream-pin/622-G
+$ /work/kani-upstream/scripts/kani verify-std -Z unstable-options ./library -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing --harness slice::verify::align_to_from_u16::align_to_u8 --exact -p core --features core/kani --no-assert-contracts --cbmc-args --object-bits 12
+Kani Rust Verifier 0.67.0 (standalone)
+warning: /work/replay/pr622-upstream-pin/622-G/target/kani_verify_std/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+    Updating crates.io index
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling proc-macro-error-attr v1.0.4
+   Compiling syn v1.0.109
+   Compiling proc-macro-error v1.0.4
+   Compiling safety v0.1.0 (/work/replay/pr622-upstream-pin/622-G/library/contracts/safety)
+   Compiling syn v2.0.119
+   Compiling compiler_builtins v0.1.160 (/work/replay/pr622-upstream-pin/622-G/library/compiler-builtins/compiler-builtins)
+   Compiling libc v0.2.177
+   Compiling object v0.37.3
+   Compiling std v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/std)
+   Compiling core v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/core)
+   Compiling rustc-std-workspace-core v1.99.0 (/work/replay/pr622-upstream-pin/622-G/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/alloc)
+   Compiling unwind v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/unwind)
+   Compiling memchr v2.7.6
+   Compiling adler2 v2.0.1
+   Compiling rustc-std-workspace-alloc v1.99.0 (/work/replay/pr622-upstream-pin/622-G/library/rustc-std-workspace-alloc)
+   Compiling panic_unwind v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/panic_unwind)
+   Compiling cfg-if v1.0.4
+   Compiling gimli v0.32.3
+   Compiling miniz_oxide v0.8.9
+   Compiling hashbrown v0.16.1
+   Compiling addr2line v0.25.1
+   Compiling std_detect v0.1.5 (/work/replay/pr622-upstream-pin/622-G/library/std_detect)
+   Compiling panic_abort v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/panic_abort)
+   Compiling rustc-demangle v0.1.26
+   Compiling rustc-std-workspace-std v1.99.0 (/work/replay/pr622-upstream-pin/622-G/library/rustc-std-workspace-std)
+   Compiling rustc-literal-escaper v0.0.5
+   Compiling proc_macro v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/proc_macro)
+   Compiling dummy v0.1.0 (/work/replay/pr622-upstream-pin/622-G/target/kani_verify_std)
+    Finished `dev` profile [unoptimized + debuginfo] target(s) in 48.93s
+warning: the following packages contain code that will be rejected by a future version of Rust: core v0.0.0 (/work/replay/pr622-upstream-pin/622-G/library/core)
+note: to see what the problems were, use the option `--future-incompat-report`, or run `cargo report future-incompatibilities --id 1`
+Checking harness slice::verify::align_to_from_u16::align_to_u8...
+CBMC 6.8.0 (cbmc-6.8.0)
+CBMC version 6.8.0 (cbmc-6.8.0) 64-bit x86_64 linux
+Reading GOTO program from file /work/replay/pr622-upstream-pin/622-G/target/kani_verify_std/target/x86_64-unknown-linux-gnu/debug/deps/core-4ca9a2a14896335b__RNvNtNtNtCsh8T0uW2ymU6_4core5slice6verify17align_to_from_u1611align_to_u8.out
+Generating GOTO Program
+Adding CPROVER library (x86_64)
+Removal of function pointers and virtual functions
+Generic Property Instrumentation
+Running with 12 object bits, 52 offset bits (user-specified)
+Starting Bounded Model Checking
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 435 column 5 function <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 40 column 9 function slice::index::slice_index_fail::do_panic::runtime thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/intrinsics/mod.rs line 2455 column 9 function slice::index::slice_index_fail::do_panic thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/panic.rs line 178 column 9 function slice::index::slice_index_fail thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 49 column 9 function slice::index::slice_index_fail::do_panic::runtime thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/intrinsics/mod.rs line 2455 column 9 function slice::index::slice_index_fail::do_panic thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/panic.rs line 178 column 9 function slice::index::slice_index_fail thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 58 column 9 function slice::index::slice_index_fail::do_panic::runtime thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/intrinsics/mod.rs line 2455 column 9 function slice::index::slice_index_fail::do_panic thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/panic.rs line 178 column 9 function slice::index::slice_index_fail thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 68 column 5 function slice::index::slice_index_fail::do_panic::runtime thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/intrinsics/mod.rs line 2455 column 9 function slice::index::slice_index_fail::do_panic thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/panic.rs line 178 column 9 function slice::index::slice_index_fail thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/index.rs line 443 column 13 function <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/mod.rs line 1961 column 15 function slice::<impl [u16]>::split_at thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/mod.rs line 1963 column 21 function slice::<impl [u16]>::split_at thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/mem.rs line 184 column 9 function kani::mem::is_inbounds::<[u8]> thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::is_inbounds::<[u8]> thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/mod.rs line 1961 column 15 function slice::<impl [u16]>::split_at thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/slice/mod.rs line 1963 column 21 function slice::<impl [u16]>::split_at thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+aborting path on assume(false) at file /work/kani-upstream/library/kani_core/src/models.rs line 176 column 17 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function <usize as kani::rustc_intrinsics::ToISize>::to_isize thread 0
+aborting path on assume(false) at file /work/replay/pr622-upstream-pin/622-G/library/core/src/lib.rs line 366 column 1 function kani::mem::cbmc::same_allocation thread 0
+Runtime Symex: 0.315214s
+size of program expression: 11732 steps
+slicing removed 7122 assignments
+Generated 281 VCC(s), 93 remaining after simplification
+Runtime Postprocess Equation: 0.00427508s
+Passing problem to propositional reduction
+converting SSA
+Runtime Convert SSA: 0.252139s
+Running propositional reduction
+Post-processing
+Runtime Post-process: 0.0105361s
+Solving with CaDiCaL 2.0.0
+61682 variables, 402972 clauses
+SAT checker: instance is SATISFIABLE
+Runtime Solver: 0.0383838s
+Runtime decision procedure: 0.292957s
+Running propositional reduction
+Solving with CaDiCaL 2.0.0
+61683 variables, 402973 clauses
+SAT checker: instance is UNSATISFIABLE
+Runtime Solver: 0.13094s
+Runtime decision procedure: 0.131447s
+
+RESULTS:
+Check 1: ptr::const_ptr::<impl *const u16>::add::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u16>::add::{closure#0}
+
+Check 2: slice::index::slice_index_fail::do_panic::runtime.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/slice/index.rs:49:9 in function slice::index::slice_index_fail::do_panic::runtime
+
+Check 3: ptr::align_offset::mod_inv::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2244:5 in function ptr::align_offset::mod_inv::{closure#1}
+
+Check 4: ptr::non_null::NonNull::<usize>::cast::<()>::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:532:5 in function ptr::non_null::NonNull::<usize>::cast::<()>::{closure#3}
+
+Check 5: kani::rustc_intrinsics::offset::<u8, *const u8, usize>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::rustc_intrinsics::offset::<u8, *const u8, usize>
+
+Check 6: kani::rustc_intrinsics::offset::<u8, *const u8, usize>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::rustc_intrinsics::offset::<u8, *const u8, usize>
+
+Check 7: slice::index::slice_index_fail::do_panic::runtime.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/slice/index.rs:40:9 in function slice::index::slice_index_fail::do_panic::runtime
+
+Check 8: slice::<impl [u16]>::align_to::<u8>.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to subtract with overflow"
+	 - Location: library/core/src/slice/mod.rs:4142:54 in function slice::<impl [u16]>::align_to::<u8>
+
+Check 9: slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "|(prefix, _, suffix): &(&[T], &[U], &[T])|
+((U::IS_ZST || T::IS_ZST) && prefix.len() == self.len()) ||
+((prefix.len() * size_of::<T>() < align_of::<U>()) &&
+(suffix.len() * size_of::<T>() < size_of::<U>()))"
+	 - Location: library/core/src/slice/mod.rs:4097:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}
+
+Check 10: slice::<impl [u16]>::align_to::<u8>::{closure#2}.assertion.2
+	 - Status: SUCCESS
+	 - Description: "|(prefix, middle, suffix): &(&[T], &[U], &[T])| prefix.as_ptr() ==
+self.as_ptr() &&
+(prefix.len() == self.len() ||
+(((prefix.as_ptr()).add(prefix.len()) as *const u8 == middle.as_ptr() as
+*const u8) &&
+((middle.as_ptr()).add(middle.len()) as *const u8 == suffix.as_ptr() as *const
+u8) &&
+((suffix.as_ptr()).add(suffix.len()) == (self.as_ptr()).add(self.len()))))"
+	 - Location: library/core/src/slice/mod.rs:4105:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}
+
+Check 11: slice::index::slice_index_fail::do_panic::runtime.assertion.3
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/slice/index.rs:58:9 in function slice::index::slice_index_fail::do_panic::runtime
+
+Check 12: ptr::align_offset::mod_inv::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2244:5 in function ptr::align_offset::mod_inv::{closure#2}
+
+Check 13: slice::<impl [u16]>::align_to_offsets::<u8>.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4040:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 14: slice::<impl [u16]>::align_to_offsets::<u8>.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4040:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 15: slice::<impl [u16]>::align_to_offsets::<u8>.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4041:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 16: slice::<impl [u16]>::align_to_offsets::<u8>.arithmetic_overflow.2
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4041:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 17: slice::<impl [u16]>::align_to_offsets::<u8>.assertion.3
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4044:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 18: slice::<impl [u16]>::align_to_offsets::<u8>.arithmetic_overflow.3
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/slice/mod.rs:4044:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 19: slice::<impl [u16]>::align_to_offsets::<u8>.assertion.4
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: library/core/src/slice/mod.rs:4044:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 20: slice::<impl [u16]>::align_to_offsets::<u8>.assertion.5
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/core/src/slice/mod.rs:4046:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 21: slice::<impl [u16]>::align_to_offsets::<u8>.arithmetic_overflow.4
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/core/src/slice/mod.rs:4046:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 22: ptr::const_ptr::<impl *const ()>::is_aligned_to.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to subtract with overflow"
+	 - Location: library/core/src/ptr/const_ptr.rs:1488:23 in function ptr::const_ptr::<impl *const ()>::is_aligned_to
+
+Check 23: ptr::const_ptr::<impl *const ()>::is_aligned_to.assertion.2
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/ptr/const_ptr.rs:1485:13 in function ptr::const_ptr::<impl *const ()>::is_aligned_to
+
+Check 24: ptr::align_offset::mod_inv::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2244:5 in function ptr::align_offset::mod_inv::{closure#3}
+
+Check 25: ptr::align_offset::<u16>::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2195:1 in function ptr::align_offset::<u16>::{closure#0}
+
+Check 26: fmt::Arguments::<'_>::from_str.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to shift left with overflow"
+	 - Location: library/core/src/fmt/mod.rs:820:38 in function fmt::Arguments::<'_>::from_str
+
+Check 27: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 28: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to multiply with overflow"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 29: ptr::align_offset::mod_inv::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2244:5 in function ptr::align_offset::mod_inv::{closure#0}
+
+Check 30: ptr::const_ptr::<impl *const u8>::add::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u8>::add::{closure#0}
+
+Check 31: kani::mem::is_ptr_aligned::<[u8]>.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../kani-upstream/library/kani_core/src/mem.rs:207:9 in function kani::mem::is_ptr_aligned::<[u8]>
+
+Check 32: kani::mem::is_ptr_aligned::<[u8]>.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: ../../../kani-upstream/library/kani_core/src/mem.rs:210:38 in function kani::mem::is_ptr_aligned::<[u8]>
+
+Check 33: kani::mem::is_ptr_aligned::<[u8]>.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: ../../../kani-upstream/library/kani_core/src/mem.rs:212:45 in function kani::mem::is_ptr_aligned::<[u8]>
+
+Check 34: kani::mem::assert_is_initialized::<[u8]>.assertion.1
+	 - Status: SUCCESS
+	 - Description: "Undefined Behavior: Reading from an uninitialized pointer"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::mem::assert_is_initialized::<[u8]>
+
+Check 35: ptr::align_offset::<u16>.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/ptr/mod.rs:2298:32 in function ptr::align_offset::<u16>
+
+Check 36: ptr::align_offset::<u16>.arithmetic_overflow.2
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/core/src/ptr/mod.rs:2309:33 in function ptr::align_offset::<u16>
+
+Check 37: ptr::align_offset::<u16>.arithmetic_overflow.3
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: library/core/src/ptr/mod.rs:2360:24 in function ptr::align_offset::<u16>
+
+Check 38: ptr::align_offset::<u16>.arithmetic_overflow.4
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/ptr/mod.rs:2362:24 in function ptr::align_offset::<u16>
+
+Check 39: ptr::align_offset::<u16>.arithmetic_overflow.5
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: library/core/src/ptr/mod.rs:2386:27 in function ptr::align_offset::<u16>
+
+Check 40: ptr::align_offset::<u16>.arithmetic_overflow.6
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/ptr/mod.rs:2389:33 in function ptr::align_offset::<u16>
+
+Check 41: ptr::align_offset::<u16>.arithmetic_overflow.7
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: library/core/src/ptr/mod.rs:2392:27 in function ptr::align_offset::<u16>
+
+Check 42: ptr::align_offset::<u16>.arithmetic_overflow.8
+	 - Status: SUCCESS
+	 - Description: "attempt to shift by excessive shift distance"
+	 - Location: library/core/src/ptr/mod.rs:2396:50 in function ptr::align_offset::<u16>
+
+Check 43: ptr::align_offset::<u16>.arithmetic_overflow.9
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/ptr/mod.rs:2396:32 in function ptr::align_offset::<u16>
+
+Check 44: ptr::align_offset::<u16>.assume.1
+	 - Status: SUCCESS
+	 - Description: "Rust intrinsic assumption failed"
+	 - Location: library/core/src/ptr/mod.rs:2332:18 in function ptr::align_offset::<u16>
+
+Check 45: ptr::align_offset::<u16>.arithmetic_overflow.10
+	 - Status: SUCCESS
+	 - Description: "attempt to calculate the remainder with a divisor of zero"
+	 - Location: library/core/src/ptr/mod.rs:2335:40 in function ptr::align_offset::<u16>
+
+Check 46: ptr::align_offset::<u16>.exact_div.1
+	 - Status: SUCCESS
+	 - Description: "exact_div arguments divide exactly"
+	 - Location: library/core/src/ptr/mod.rs:2340:22 in function ptr::align_offset::<u16>
+
+Check 47: ptr::align_offset::<u16>.exact_div.2
+	 - Status: SUCCESS
+	 - Description: "exact_div divisor is nonzero"
+	 - Location: library/core/src/ptr/mod.rs:2340:22 in function ptr::align_offset::<u16>
+
+Check 48: ptr::align_offset::<u16>.exact_div.3
+	 - Status: SUCCESS
+	 - Description: "exact_div division does not overflow"
+	 - Location: library/core/src/ptr/mod.rs:2340:22 in function ptr::align_offset::<u16>
+
+Check 49: free.frees.1
+	 - Status: SUCCESS
+	 - Description: "Check that ptr is freeable"
+	 - Location: <builtin-library-free>:43 in function free
+
+Check 50: ptr::non_null::NonNull::<usize>::as_ptr::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:424:5 in function ptr::non_null::NonNull::<usize>::as_ptr::{closure#1}
+
+Check 51: ub_checks::is_valid_allocation_size.assertion.1
+	 - Status: UNREACHABLE
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/ub_checks.rs:149:54 in function ub_checks::is_valid_allocation_size
+
+Check 52: ub_checks::is_valid_allocation_size.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to divide by zero"
+	 - Location: library/core/src/ub_checks.rs:149:54 in function ub_checks::is_valid_allocation_size
+
+Check 53: ptr::align_offset::<u16>::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2195:1 in function ptr::align_offset::<u16>::{closure#1}
+
+Check 54: slice::raw::from_raw_parts::<'_, u8>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: library/core/src/slice/raw.rs:139:9 in function slice::raw::from_raw_parts::<'_, u8>
+
+Check 55: slice::raw::from_raw_parts::<'_, u8>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/raw.rs:139:9 in function slice::raw::from_raw_parts::<'_, u8>
+
+Check 56: slice::<impl [u16]>::split_at_checked.assigns.1
+	 - Status: SUCCESS
+	 - Description: "Check that *((unsigned char **)&temp_1) is assignable"
+	 - Location: library/core/src/slice/mod.rs:2167:13 in function slice::<impl [u16]>::split_at_checked
+
+Check 57: ptr::const_ptr::<impl *const T>::add::runtime_add_nowrap::runtime.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/intrinsics/mod.rs:2443:9 in function ptr::const_ptr::<impl *const T>::add::runtime_add_nowrap::runtime
+
+Check 58: ptr::const_ptr::<impl *const u8>::add::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u8>::add::{closure#1}
+
+Check 59: ptr::align_offset::<u16>::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2195:1 in function ptr::align_offset::<u16>::{closure#3}
+
+Check 60: ptr::non_null::NonNull::<usize>::cast::<()>::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:532:5 in function ptr::non_null::NonNull::<usize>::cast::<()>::{closure#1}
+
+Check 61: ptr::const_ptr::<impl *const u16>::add::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u16>::add::{closure#3}
+
+Check 62: slice::index::slice_index_fail::do_panic::runtime.assertion.4
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/slice/index.rs:68:5 in function slice::index::slice_index_fail::do_panic::runtime
+
+Check 63: slice::raw::from_raw_parts::<'_, u16>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: library/core/src/slice/raw.rs:139:9 in function slice::raw::from_raw_parts::<'_, u16>
+
+Check 64: slice::raw::from_raw_parts::<'_, u16>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/raw.rs:139:9 in function slice::raw::from_raw_parts::<'_, u16>
+
+Check 65: <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/slice/index.rs:435:5 in function <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index
+
+Check 66: <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "misaligned pointer to reference cast: address must be a multiple of its type's alignment"
+	 - Location: library/core/src/slice/index.rs:441:22 in function <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index
+
+Check 67: <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/index.rs:441:22 in function <ops::range::Range<usize> as slice::index::SliceIndex<[u16]>>::index
+
+Check 68: panicking::panic_nounwind_fmt::runtime.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "call to foreign "Rust" function `_RNvCsgMG9zBUy57e_7___rustc17rust_begin_unwind` is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/new/choose"
+	 - Location: library/core/src/panicking.rs:110:17 in function panicking::panic_nounwind_fmt::runtime
+
+Check 69: __CPROVER_contracts_write_set_check_assignment.assertion.1
+	 - Status: SUCCESS
+	 - Description: "ptr NULL or writable up to size"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:805 in function __CPROVER_contracts_write_set_check_assignment
+
+Check 70: __CPROVER_contracts_write_set_check_assignment.assertion.2
+	 - Status: SUCCESS
+	 - Description: "CAR size is less than __CPROVER_max_malloc_size"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:822 in function __CPROVER_contracts_write_set_check_assignment
+
+Check 71: __CPROVER_contracts_write_set_check_assignment.assertion.3
+	 - Status: SUCCESS
+	 - Description: "no offset bits overflow on CAR upper bound computation"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:828 in function __CPROVER_contracts_write_set_check_assignment
+
+Check 72: __CPROVER_contracts_write_set_check_assignment.unwind.1
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:837 in function __CPROVER_contracts_write_set_check_assignment
+
+Check 73: kani::mem::is_inbounds::<[u8]>.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../kani-upstream/library/kani_core/src/mem.rs:184:9 in function kani::mem::is_inbounds::<[u8]>
+
+Check 74: kani::mem::is_inbounds::<[u8]>.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "Kani does not support reasoning about pointer to unallocated memory"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::mem::is_inbounds::<[u8]>
+
+Check 75: ptr::non_null::NonNull::<usize>::as_ptr::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:424:5 in function ptr::non_null::NonNull::<usize>::as_ptr::{closure#2}
+
+Check 76: ptr::align_offset::mod_inv.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/ptr/mod.rs:2261:36 in function ptr::align_offset::mod_inv
+
+Check 77: ptr::align_offset::mod_inv.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: library/core/src/ptr/mod.rs:2262:49 in function ptr::align_offset::mod_inv
+
+Check 78: ptr::align_offset::mod_inv.assertion.2
+	 - Status: SUCCESS
+	 - Description: "attempt to shift right with overflow"
+	 - Location: library/core/src/ptr/mod.rs:2262:44 in function ptr::align_offset::mod_inv
+
+Check 79: ptr::align_offset::mod_inv.assertion.3
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: library/core/src/ptr/mod.rs:2262:27 in function ptr::align_offset::mod_inv
+
+Check 80: kani::mem::cbmc::same_allocation.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "Kani does not support reasoning about pointer to unallocated memory"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::mem::cbmc::same_allocation
+
+Check 81: ptr::non_null::NonNull::<usize>::cast::<()>::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:532:5 in function ptr::non_null::NonNull::<usize>::cast::<()>::{closure#2}
+
+Check 82: ptr::align_offset::<u16>::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/mod.rs:2195:1 in function ptr::align_offset::<u16>::{closure#2}
+
+Check 83: num::<impl usize>::checked_sub.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/num/uint_macros.rs:814:31 in function num::<impl usize>::checked_sub
+
+Check 84: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#2}.assertion.1
+	 - Status: SUCCESS
+	 - Description: "attempt to subtract with overflow"
+	 - Location: library/core/src/slice/mod.rs:4142:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#2}
+
+Check 85: ptr::non_null::NonNull::<usize>::cast::<()>::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:532:5 in function ptr::non_null::NonNull::<usize>::cast::<()>::{closure#0}
+
+Check 86: slice::<impl [u16]>::split_at_unchecked.arithmetic_overflow.1
+	 - Status: SUCCESS
+	 - Description: "attempt to compute `unchecked_sub` which would overflow"
+	 - Location: library/core/src/slice/mod.rs:2061:74 in function slice::<impl [u16]>::split_at_unchecked
+
+Check 87: ptr::non_null::NonNull::<usize>::as_ptr::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:424:5 in function ptr::non_null::NonNull::<usize>::as_ptr::{closure#3}
+
+Check 88: slice::<impl [u16]>::align_to::<u8>::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#0}
+
+Check 89: slice::<impl [u16]>::split_at.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/slice/mod.rs:1961:15 in function slice::<impl [u16]>::split_at
+
+Check 90: slice::<impl [u16]>::split_at.assertion.1
+	 - Status: SUCCESS
+	 - Description: "This is a placeholder message; Kani doesn't support message formatted at runtime"
+	 - Location: library/core/src/slice/mod.rs:1963:21 in function slice::<impl [u16]>::split_at
+
+Check 91: ptr::const_ptr::<impl *const u16>::add::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u16>::add::{closure#2}
+
+Check 92: kani::rustc_intrinsics::offset::<u16, *const u16, usize>.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset in bytes overflows isize"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::rustc_intrinsics::offset::<u16, *const u16, usize>
+
+Check 93: kani::rustc_intrinsics::offset::<u16, *const u16, usize>.safety_check.2
+	 - Status: SUCCESS
+	 - Description: "Offset result and original pointer must point to the same allocation"
+	 - Location: library/core/src/lib.rs:366:1 in function kani::rustc_intrinsics::offset::<u16, *const u16, usize>
+
+Check 94: ptr::non_null::NonNull::<usize>::as_ptr::{closure#0}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/non_null.rs:424:5 in function ptr::non_null::NonNull::<usize>::as_ptr::{closure#0}
+
+Check 95: <usize as kani::rustc_intrinsics::ToISize>::to_isize.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: ../../../kani-upstream/library/kani_core/src/models.rs:176:17 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 96: <usize as kani::rustc_intrinsics::ToISize>::to_isize.safety_check.1
+	 - Status: SUCCESS
+	 - Description: "Offset value overflows isize"
+	 - Location: library/core/src/lib.rs:366:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 97: <usize as kani::rustc_intrinsics::ToISize>::to_isize.assertion.1
+	 - Status: SUCCESS
+	 - Description: "internal error: entered unreachable code"
+	 - Location: library/core/src/lib.rs:366:1 in function <usize as kani::rustc_intrinsics::ToISize>::to_isize
+
+Check 98: ptr::const_ptr::<impl *const u16>::add::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u16>::add::{closure#1}
+
+Check 99: slice::<impl [u16]>::align_to::<u8>::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#3}
+
+Check 100: __CPROVER_contracts_write_set_record_deallocated.unwind.1
+	 - Status: SUCCESS
+	 - Description: "unwinding assertion loop 0"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:740 in function __CPROVER_contracts_write_set_record_deallocated
+
+Check 101: <[u16]>::align_to::<u8>::{closure#2}::{closure#2}.single_top_level_call.1
+	 - Status: SUCCESS
+	 - Description: "Only a single top-level call to function _RNCNCINvMNtCsh8T0uW2ymU6_4core5sliceSt8align_tohEs0_0s0_0B9_ when checking contract _RNCNCINvMNtCsh8T0uW2ymU6_4core5sliceSt8align_tohEs0_0s0_0B9_"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function <[u16]>::align_to::<u8>::{closure#2}::{closure#2}
+
+Check 102: <[u16]>::align_to::<u8>::{closure#2}::{closure#2}.no_alloc_dealloc_in_requires.1
+	 - Status: SUCCESS
+	 - Description: "Check that requires do not allocate or deallocate memory"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function <[u16]>::align_to::<u8>::{closure#2}::{closure#2}
+
+Check 103: <[u16]>::align_to::<u8>::{closure#2}::{closure#2}.no_alloc_dealloc_in_ensures.1
+	 - Status: SUCCESS
+	 - Description: "Check that ensures do not allocate or deallocate memory"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function <[u16]>::align_to::<u8>::{closure#2}::{closure#2}
+
+Check 104: <[u16]>::align_to::<u8>::{closure#2}::{closure#2}.no_recursive_call.1
+	 - Status: SUCCESS
+	 - Description: "No recursive call to function _RNCNCINvMNtCsh8T0uW2ymU6_4core5sliceSt8align_tohEs0_0s0_0B9_ when checking contract _RNCNCINvMNtCsh8T0uW2ymU6_4core5sliceSt8align_tohEs0_0s0_0B9_"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function <[u16]>::align_to::<u8>::{closure#2}::{closure#2}
+
+Check 105: panic::location::Location::<'_>::caller.unsupported_construct.1
+	 - Status: SUCCESS
+	 - Description: "caller_location is not currently supported by Kani. Please post your example at https://github.com/model-checking/kani/issues/374"
+	 - Location: library/core/src/panic/location.rs:147:9 in function panic::location::Location::<'_>::caller
+
+Check 106: ptr::const_ptr::<impl *const u8>::add::{closure#3}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u8>::add::{closure#3}
+
+Check 107: slice::<impl [u16]>::align_to::<u8>::{closure#1}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/slice/mod.rs:4083:5 in function slice::<impl [u16]>::align_to::<u8>::{closure#1}
+
+Check 108: ptr::const_ptr::<impl *const u8>::add::{closure#2}.unreachable.1
+	 - Status: SUCCESS
+	 - Description: "unreachable code"
+	 - Location: library/core/src/ptr/const_ptr.rs:876:5 in function ptr::const_ptr::<impl *const u8>::add::{closure#2}
+
+Check 109: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 110: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 111: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 112: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 113: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 114: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4106:9 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 115: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 116: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 117: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 118: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 119: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 120: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4106:28 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 121: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 122: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 123: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 124: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 125: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 126: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4107:10 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 127: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 128: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 129: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 130: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 131: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 132: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4107:26 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 133: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.25
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 134: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.26
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 135: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.27
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 136: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.28
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 137: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.29
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 138: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.30
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4108:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 139: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.31
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 140: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.32
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 141: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.33
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 142: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.34
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 143: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.35
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 144: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.36
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4108:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 145: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.37
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 146: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.38
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 147: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.39
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 148: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.40
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 149: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.41
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 150: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.42
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4108:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 151: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.43
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 152: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.44
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 153: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.45
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 154: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.46
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 155: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.47
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 156: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.48
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4109:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 157: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.49
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 158: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.50
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 159: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.51
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 160: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.52
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 161: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.53
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 162: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.54
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4109:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 163: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.55
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 164: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.56
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 165: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.57
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 166: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.58
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 167: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.59
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 168: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.60
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4109:66 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 169: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.61
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 170: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.62
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 171: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.63
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 172: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.64
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 173: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.65
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 174: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.66
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4110:15 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 175: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.67
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 176: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.68
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 177: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.69
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 178: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.70
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 179: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.71
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 180: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.72
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4110:36 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 181: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.73
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 182: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.74
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 183: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.75
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 184: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.76
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 185: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.77
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 186: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.78
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4110:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 187: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.79
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 188: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.80
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 189: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.81
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 190: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.82
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 191: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.83
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 192: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}.pointer_dereference.84
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4110:73 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#1}
+
+Check 193: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 194: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 195: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 196: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 197: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 198: __CPROVER_contracts_make_invalid_pointer.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:1186 in function __CPROVER_contracts_make_invalid_pointer
+
+Check 199: __CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.1
+	 - Status: SUCCESS
+	 - Description: "count leading zeros is undefined for value zero"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:264 in function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+
+Check 200: __CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.2
+	 - Status: SUCCESS
+	 - Description: "count leading zeros is undefined for value zero"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:264 in function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+
+Check 201: __CPROVER_contracts_obj_set_create_indexed_by_object_id.bit_count.3
+	 - Status: SUCCESS
+	 - Description: "count leading zeros is undefined for value zero"
+	 - Location: <builtin-library-__CPROVER_contracts_library>:264 in function __CPROVER_contracts_obj_set_create_indexed_by_object_id
+
+Check 202: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.1
+	 - Status: SUCCESS
+	 - Description: "free argument must be NULL or valid pointer"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 203: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.2
+	 - Status: SUCCESS
+	 - Description: "free argument must be dynamic object"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 204: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.3
+	 - Status: SUCCESS
+	 - Description: "free argument has offset zero"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 205: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.4
+	 - Status: SUCCESS
+	 - Description: "double free"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 206: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.5
+	 - Status: SUCCESS
+	 - Description: "free called for new[] object"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 207: slice::verify::align_to_from_u16::align_to_u8.precondition_instance.6
+	 - Status: SUCCESS
+	 - Description: "free called for stack-allocated object"
+	 - Location: library/core/src/slice/mod.rs:5477:13 in function slice::verify::align_to_from_u16::align_to_u8
+
+Check 208: slice::<impl [u16]>::split_at.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:1961:15 in function slice::<impl [u16]>::split_at
+
+Check 209: slice::<impl [u16]>::align_to_offsets::<u8>.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/slice/mod.rs:4040:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 210: slice::<impl [u16]>::align_to_offsets::<u8>.division-by-zero.2
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/slice/mod.rs:4041:25 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 211: slice::<impl [u16]>::align_to_offsets::<u8>.division-by-zero.3
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/slice/mod.rs:4044:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 212: slice::<impl [u16]>::align_to_offsets::<u8>.division-by-zero.4
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/slice/mod.rs:4046:22 in function slice::<impl [u16]>::align_to_offsets::<u8>
+
+Check 213: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 214: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.2
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 215: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.3
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 216: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.4
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 217: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.5
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 218: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.6
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4098:38 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 219: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.7
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 220: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.8
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 221: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.9
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 222: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.10
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 223: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.11
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 224: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.12
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4098:54 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 225: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.13
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 226: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.14
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 227: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.15
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 228: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.16
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 229: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.17
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 230: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.18
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4099:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 231: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.19
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer NULL"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 232: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.20
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer invalid"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 233: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.21
+	 - Status: SUCCESS
+	 - Description: "dereference failure: deallocated dynamic object"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 234: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.22
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 235: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.23
+	 - Status: SUCCESS
+	 - Description: "dereference failure: pointer outside object bounds"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 236: slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}.pointer_dereference.24
+	 - Status: SUCCESS
+	 - Description: "dereference failure: invalid integer address"
+	 - Location: library/core/src/slice/mod.rs:4100:14 in function slice::<impl [u16]>::align_to::<u8>::{closure#2}::{closure#0}
+
+Check 237: ptr::align_offset::<u16>.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/ptr/mod.rs:2309:33 in function ptr::align_offset::<u16>
+
+Check 238: ptr::align_offset::<u16>.bit_count.1
+	 - Status: SUCCESS
+	 - Description: "count trailing zeros is undefined for value zero"
+	 - Location: library/core/src/ptr/mod.rs:2355:17 in function ptr::align_offset::<u16>
+
+Check 239: ptr::align_offset::<u16>.bit_count.2
+	 - Status: SUCCESS
+	 - Description: "count trailing zeros is undefined for value zero"
+	 - Location: library/core/src/ptr/mod.rs:2356:17 in function ptr::align_offset::<u16>
+
+Check 240: ptr::align_offset::<u16>.division-by-zero.2
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/ptr/mod.rs:2335:40 in function ptr::align_offset::<u16>
+
+Check 241: ptr::align_offset::<u16>.division-by-zero.3
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/ptr/mod.rs:2340:22 in function ptr::align_offset::<u16>
+
+Check 242: ptr::align_offset::<u16>.division-by-zero.4
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/ptr/mod.rs:2340:22 in function ptr::align_offset::<u16>
+
+Check 243: ub_checks::is_valid_allocation_size.division-by-zero.1
+	 - Status: SUCCESS
+	 - Description: "division by zero"
+	 - Location: library/core/src/ub_checks.rs:149:54 in function ub_checks::is_valid_allocation_size
+
+Check 244: slice::<impl [u16]>::split_at_checked.pointer_dereference.1
+	 - Status: SUCCESS
+	 - Description: "dereference failure: dead object"
+	 - Location: library/core/src/slice/mod.rs:2167:13 in function slice::<impl [u16]>::split_at_checked
+
+Check 245: ptr::align_offset::mod_inv.array_bounds.1
+	 - Status: SUCCESS
+	 - Description: "index out of bounds: the length is less than or equal to the given index"
+	 - Location: library/core/src/ptr/mod.rs:2262:27 in function ptr::align_offset::mod_inv
+
+
+SUMMARY:
+ ** 0 of 245 failed (4 unreachable)
+
+VERIFICATION:- SUCCESSFUL
+Verification Time: 3.2070773s
+
+Manual Harness Summary:
+Complete - 1 successfully verified harnesses, 0 failures, 1 total.
+
+[replay exit=0 timeout=False]

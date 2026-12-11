@@ -1,0 +1,165 @@
+{
+  "tool_versions": {
+    "dafny": "4.11.0+fcb2042d6d043a2634f0854338c08feeaaaf4ae2",
+    "z3": "Z3 version 4.12.1 - 64 bit"
+  },
+  "official_zip_sha256": "c90c75e7d5db9c6ccbb7127840dfe43f0ac938b039a7ebed146d8ead383a572f",
+  "platform": "arm64 macOS",
+  "wall_cap_seconds": 30,
+  "cases": {
+    "O": {
+      "local": {
+        "argv": [
+          "dafny",
+          "verify",
+          "O.dfy",
+          "--cores",
+          "1",
+          "--verification-time-limit",
+          "15",
+          "--solver-path",
+          "z3-4.12.1"
+        ],
+        "started_at": "2026-12-10T12:53:48.367296+00:00",
+        "wall_seconds": 1.1225,
+        "exit_code": 4,
+        "process_status": "COMPLETED",
+        "input_sha256": "fbbf94f4b7969ab74e8fd3010e8c09bccbec6f27699be9897a48bf60cb0be4c5",
+        "output": "O.dfy(31,15): Error: a precondition for this call could not be proved\n   |\n31 |  x, r := Faulty(d, n);\n   |                ^\n\nO.dfy(7,12): Related location: this is the precondition that could not be proved\n  |\n7 |  requires n > 0\n  |             ^\n\n\nDafny program verifier finished with 1 verified, 1 error\n"
+      },
+      "domain": {
+        "argv": [
+          "z3-4.12.1",
+          "-smt2",
+          "O-domain.smt2"
+        ],
+        "started_at": "2026-12-10T12:53:49.489894+00:00",
+        "wall_seconds": 0.0065,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "19a2c510ed6716087eb9ac5f0e3e87e6c6bd8943cd4b4509543a62ae4554141e",
+        "output": "unsat\n"
+      },
+      "domain_input": "(set-logic QF_LIA)\n(declare-const d Int)\n(declare-const n Int)\n(assert (and (>= d 0) (distinct n 0) (not (and (>= d 0) (distinct n 0)))))\n(check-sat)\n"
+    },
+    "W": {
+      "local": {
+        "argv": [
+          "dafny",
+          "verify",
+          "W.dfy",
+          "--cores",
+          "1",
+          "--verification-time-limit",
+          "15",
+          "--solver-path",
+          "z3-4.12.1"
+        ],
+        "started_at": "2026-12-10T12:53:49.496830+00:00",
+        "wall_seconds": 1.0764,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "f1bbfcd1a80b5c3acbfd988800adfa32f1920c2a863611dc5cff7f1adf826ad8",
+        "output": "\nDafny program verifier finished with 2 verified, 0 errors\n"
+      },
+      "domain": {
+        "argv": [
+          "z3-4.12.1",
+          "-smt2",
+          "W-domain.smt2"
+        ],
+        "started_at": "2026-12-10T12:53:50.573273+00:00",
+        "wall_seconds": 0.007,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "19a2c510ed6716087eb9ac5f0e3e87e6c6bd8943cd4b4509543a62ae4554141e",
+        "output": "unsat\n"
+      },
+      "domain_input": "(set-logic QF_LIA)\n(declare-const d Int)\n(declare-const n Int)\n(assert (and (>= d 0) (distinct n 0) (not (and (>= d 0) (distinct n 0)))))\n(check-sat)\n"
+    },
+    "S": {
+      "local": {
+        "argv": [
+          "dafny",
+          "verify",
+          "S.dfy",
+          "--cores",
+          "1",
+          "--verification-time-limit",
+          "15",
+          "--solver-path",
+          "z3-4.12.1"
+        ],
+        "started_at": "2026-12-10T12:53:50.580677+00:00",
+        "wall_seconds": 1.0407,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "f8eeebd9295060869ddfa1c30df95ddedbf3bd5554f5cd6954a073f452f79d53",
+        "output": "\nDafny program verifier finished with 2 verified, 0 errors\n"
+      },
+      "domain": {
+        "argv": [
+          "z3-4.12.1",
+          "-smt2",
+          "S-domain.smt2"
+        ],
+        "started_at": "2026-12-10T12:53:51.621369+00:00",
+        "wall_seconds": 0.0111,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "b41a66a66e8b4e94cf7dd6f43141293eedbbefeb0efebcfb0defdd69ad1feed8",
+        "output": "sat\n"
+      },
+      "domain_input": "(set-logic QF_LIA)\n(declare-const d Int)\n(declare-const n Int)\n(assert (and (>= d 0) (distinct n 0) (not (and (>= d 0) (distinct n 0) (< d n)))))\n(check-sat)\n"
+    },
+    "WS": {
+      "local": {
+        "argv": [
+          "dafny",
+          "verify",
+          "WS.dfy",
+          "--cores",
+          "1",
+          "--verification-time-limit",
+          "15",
+          "--solver-path",
+          "z3-4.12.1"
+        ],
+        "started_at": "2026-12-10T12:53:51.632879+00:00",
+        "wall_seconds": 1.0578,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "e3ab91e3fffe7918fcd6bf502edd48fa3a7a0778cc51515ba2dbe78a19e90a4d",
+        "output": "\nDafny program verifier finished with 2 verified, 0 errors\n"
+      },
+      "domain": {
+        "argv": [
+          "z3-4.12.1",
+          "-smt2",
+          "WS-domain.smt2"
+        ],
+        "started_at": "2026-12-10T12:53:52.690738+00:00",
+        "wall_seconds": 0.0067,
+        "exit_code": 0,
+        "process_status": "COMPLETED",
+        "input_sha256": "b41a66a66e8b4e94cf7dd6f43141293eedbbefeb0efebcfb0defdd69ad1feed8",
+        "output": "sat\n"
+      },
+      "domain_input": "(set-logic QF_LIA)\n(declare-const d Int)\n(declare-const n Int)\n(assert (and (>= d 0) (distinct n 0) (not (and (>= d 0) (distinct n 0) (< d n)))))\n(check-sat)\n"
+    }
+  },
+  "direct_input": "(set-logic LIA)\n(declare-const weaken Bool)\n(declare-const strengthen Bool)\n(define-fun old-domain ((d Int) (n Int)) Bool (and (>= d 0) (distinct n 0)))\n(define-fun caller ((d Int) (n Int)) Bool (and (old-domain d n) (or (not strengthen) (< d n))))\n(define-fun callee ((d Int) (n Int)) Bool (and (>= d 0) (ite weaken (distinct n 0) (> n 0))))\n(assert (forall ((d Int) (n Int)) (=> (caller d n) (callee d n))))\n(assert (forall ((d Int) (n Int)) (=> (old-domain d n) (caller d n))))\n(check-sat)\n(get-value (weaken strengthen))\n(assert (or (not weaken) strengthen))\n(check-sat)\n",
+  "direct": {
+    "argv": [
+      "z3-4.12.1",
+      "-smt2",
+      "direct.smt2"
+    ],
+    "started_at": "2026-12-10T12:53:52.697695+00:00",
+    "wall_seconds": 0.0099,
+    "exit_code": 0,
+    "process_status": "COMPLETED",
+    "input_sha256": "c90b5cee142f6abe576f93b2eb5e85a86a750ce5ac03cbf50d3bb0529e85d1fe",
+    "output": "sat\n((weaken true)\n (strengthen false))\nunsat\n"
+  }
+}

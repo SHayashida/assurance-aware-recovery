@@ -1,0 +1,32 @@
+test_client_only_candidate_has_separate_open_eligibility (test_addendum_01.AddendumTests) ... ok
+test_compiled_out_and_suppression_are_distinct (test_addendum_01.AddendumTests) ... ok
+test_ge_failure_on_different_property_is_not_refutation (test_addendum_01.AddendumTests) ... ok
+test_ge_target_failure_keeps_the_unsatisfied_return_cover (test_addendum_01.AddendumTests) ... ok
+test_identified_success_still_requires_nonvacuity (test_addendum_01.AddendumTests) ... ok
+test_resource_outcomes_stay_separate (test_addendum_01.AddendumTests) ... ok
+test_source_enablement_without_measurement_is_unknown (test_addendum_01.AddendumTests) ... ok
+test_exact_gp_subset_and_incomplete_pool (test_replay.ReplayTests) ... ok
+test_exact_pass (test_replay.ReplayTests) ... ok
+test_failure_with_property_id (test_replay.ReplayTests) ... ok
+test_nonmonotone_minimum_checks_all_subsets (test_replay.ReplayTests) ... ok
+test_tied_candidate_ids (test_replay.ReplayTests) ... ok
+test_timeout_wins (test_replay.ReplayTests) ... ok
+test_unwind_failure_is_unknown (test_replay.ReplayTests) ... ok
+test_zero_harness (test_replay.ReplayTests) ... ok
+test_break_between_directory_and_record_keeps_attempt_number_unique (test_resume.ResumeTests) ... ok
+test_build_error_does_not_count_as_validation_or_unexecuted (test_resume.ResumeTests) ... ok
+test_interrupted_attempt_retains_original_record (test_resume.ResumeTests) ... ok
+test_reuses_terminal_attempt_and_retries_tampered_log (test_resume.ResumeTests) ... harness
+harness
+ok
+test_exact_reachable_guard_with_unwinding_is_a_pass (test_targeted_replay_02.TargetedReplayTests) ... ok
+test_gp_certificate_excludes_unmeasured_candidates_without_dropping_them (test_targeted_replay_02.TargetedReplayTests) ... ok
+test_missing_unwind_or_unverified_input_is_unknown (test_targeted_replay_02.TargetedReplayTests) ... ok
+test_public_policy_keeps_implementation_assurance_open (test_targeted_replay_02.TargetedReplayTests) ... ok
+test_suppression_pass_checks_multiline_slice_post_only (test_targeted_replay_02.TargetedReplayTests) ... ok
+test_unreachable_guard_is_not_a_pass (test_targeted_replay_02.TargetedReplayTests) ... ok
+
+----------------------------------------------------------------------
+Ran 25 tests in 0.053s
+
+OK

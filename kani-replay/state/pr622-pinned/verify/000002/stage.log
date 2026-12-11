@@ -1,0 +1,3 @@
+$ cd /replay
+$ /usr/bin/python3 /replay/protocol/replay.py --kani-dir /work/kani --archive /tmp/assurance-std-base.tar.gz --backtrace /tmp/assurance-backtrace.tar.gz --run-id pr622-pinned --work-dir /work/replay/pr622-pinned --case 622 --suite all --toolchain-record /replay/state/pr622-pinned/build/000001/record.json
+protocol/pr622.md: OK

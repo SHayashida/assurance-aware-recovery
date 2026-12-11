@@ -1,0 +1,112 @@
+[
+  {
+    "case": "622",
+    "grammar": "constant",
+    "cells": 1,
+    "guards_tested": 2,
+    "admissible": 0,
+    "least_guard_size": null,
+    "least_new_admissions": null,
+    "conflict_examples": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "622",
+    "grammar": "parity",
+    "cells": 2,
+    "guards_tested": 4,
+    "admissible": 0,
+    "least_guard_size": null,
+    "least_new_admissions": null,
+    "conflict_examples": [
+      [
+        0,
+        2
+      ],
+      [
+        0,
+        4
+      ]
+    ]
+  },
+  {
+    "case": "622",
+    "grammar": "modulus-one",
+    "cells": 2,
+    "guards_tested": 4,
+    "admissible": 1,
+    "least_guard_size": 1,
+    "least_new_admissions": 1,
+    "conflict_examples": []
+  },
+  {
+    "case": "622",
+    "grammar": "parity+modulus-one",
+    "cells": 3,
+    "guards_tested": 8,
+    "admissible": 2,
+    "least_guard_size": 1,
+    "least_new_admissions": 1,
+    "conflict_examples": []
+  },
+  {
+    "case": "625",
+    "grammar": "constant",
+    "cells": 1,
+    "guards_tested": 2,
+    "admissible": 0,
+    "least_guard_size": null,
+    "least_new_admissions": null,
+    "conflict_examples": [
+      [
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "case": "625",
+    "grammar": "allocation-or-ZST",
+    "cells": 2,
+    "guards_tested": 4,
+    "admissible": 0,
+    "least_guard_size": null,
+    "least_new_admissions": null,
+    "conflict_examples": [
+      [
+        false,
+        false,
+        false
+      ]
+    ]
+  },
+  {
+    "case": "625",
+    "grammar": "zero-offset",
+    "cells": 2,
+    "guards_tested": 4,
+    "admissible": 1,
+    "least_guard_size": 4,
+    "least_new_admissions": 1,
+    "conflict_examples": []
+  },
+  {
+    "case": "625",
+    "grammar": "zero-offset+allocation-or-ZST",
+    "cells": 4,
+    "guards_tested": 16,
+    "admissible": 4,
+    "least_guard_size": 1,
+    "least_new_admissions": 1,
+    "conflict_examples": []
+  }
+]

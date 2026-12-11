@@ -1,0 +1,57 @@
+{
+  "argv": null,
+  "artifacts": {
+    "/replay/state/pr622-pinned/environment/000001/environment.json": "6fc77b5eb453dc058d334c6e512c22979fd35dcfd84c181f346347e8699c12e5",
+    "/replay/state/pr622-pinned/environment/000001/stage.log": "e3b0c44298fc1c149afbf4c8996fb92427ae41e4649b934ca495991b7852b855"
+  },
+  "attempt": 1,
+  "cwd": "/replay",
+  "ended_at": "2026-12-09T14:40:37.677380+00:00",
+  "environment": {
+    "CARGO_BUILD_JOBS": "5",
+    "PATH": "/root/.cargo/bin:/usr/local/sbin:/usr/local/bin:/usr/sbin:/usr/bin:/sbin:/bin",
+    "PYTHONDONTWRITEBYTECODE": "1",
+    "RUSTUP_HOME": "/work/rustup-bulk",
+    "RUSTUP_TOOLCHAIN": "nightly-2026-02-05"
+  },
+  "exit_code": 0,
+  "inputs": {
+    "/etc/os-release": "87458b3b1f1ca0e5c693ade771de7007c3783bdc692fa6b39eb6414bf2af2763",
+    "/replay/protocol/journal.py": "727d20f0f6fccaa4e19c7452d5c10ab07622a99d636dd22894d61f019df65a54",
+    "/replay/protocol/pipeline.py": "e12a80c39b2adb1852cecaa2172c5ff27e427b63564969fe3b2714b4b7fd022d",
+    "/tmp/assurance-backtrace.tar.gz": "2869025b890a6275e6f82db3c5db4c1ee06c60c894d4fb8a8e79d00e35efc13d",
+    "/tmp/assurance-std-base.tar.gz": "c77b682e7b2c524818dff280b06f5d233f386db858d5232ccc7d237f933d966c",
+    "/usr/bin/cbmc": "05f93fd2f2ba6247b345f2bfb3d74c38402966515c65ff69f94adf7a674593f0",
+    "/usr/bin/git": "2aec6b5c6b431d8d8dee3ef02158dc01547392f57c6255a27c6d77ecacd2308a",
+    "/usr/bin/goto-instrument": "b133df201974059fd519237466c3dd7363aca2e4a085a5a010a0d1cdd3fa41c0",
+    "/usr/local/bin/kissat": "341509d6f2fc1c9075ebffc94d68f9b82cf051680045869ceb60c5f83211aa6d",
+    "/work/kani/Cargo.lock": "a23ba025ad2ba199e9caf44315e0838e80270669613c1ccd48fe3b02de127308",
+    "/work/kani/rust-toolchain.toml": "833f6f8953ad8bd5178b707c8273a7ca773778684d6a3b92f1379bf96e2e6d3e",
+    "/work/kani/scripts/kani": "28a81c48fd72627ed2449993730636bc830abeffeaea4d85d9297b2ec4393af2",
+    "/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/cargo": "a54cf835bf757a44b24d0fbbbee6610a4b91a6ae134b5bfb2e5aa316f8b432b6",
+    "/work/rustup-bulk/toolchains/nightly-2026-02-05-x86_64-unknown-linux-gnu/bin/rustc": "181a371a65516cb852f4876eee82f0affc34e462f191bccfeedebd17744919e3"
+  },
+  "log": "/replay/state/pr622-pinned/environment/000001/stage.log",
+  "stage": "environment",
+  "stage_invocation": [
+    "/usr/bin/python3",
+    "protocol/pipeline.py",
+    "all",
+    "--run-id",
+    "pr622-pinned",
+    "--adopt-build-log",
+    "/replay/logs/toolchain-bulk-retry.log"
+  ],
+  "started_at": "2026-12-09T14:40:37.672004+00:00",
+  "status": "SUCCEEDED",
+  "tool_versions": {
+    "cargo": "cargo 1.95.0-nightly (fe2f314ae 2026-01-30)",
+    "cbmc": "6.10.0 (cbmc-6.10.0)",
+    "git": "git version 2.43.0",
+    "goto-instrument": "6.10.0 (cbmc-6.10.0)",
+    "kissat": "4.0.1",
+    "os": "Linux x86_64",
+    "python": "Python 3.12.3",
+    "rustc": "rustc 1.95.0-nightly (db3e99bba 2026-02-04)\nbinary: rustc\ncommit-hash: db3e99bbab28c6ca778b13222becdea54533d908\ncommit-date: 2026-02-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0-nightly\nLLVM version: 22.1.0"
+  }
+}

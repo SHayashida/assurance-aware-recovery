@@ -1,0 +1,54 @@
+{
+  "argv": [
+    "/work/kani/scripts/kani",
+    "/replay/results/standalone-kani-checked/GP.rs",
+    "-Z",
+    "unstable-options",
+    "-Z",
+    "function-contracts",
+    "-Z",
+    "mem-predicates",
+    "-Z",
+    "float-lib",
+    "-Z",
+    "c-ffi",
+    "-Z",
+    "loop-contracts",
+    "-Z",
+    "quantifiers",
+    "-Z",
+    "stubbing",
+    "--harness",
+    "local_caller",
+    "--exact",
+    "--no-assert-contracts",
+    "--cbmc-args",
+    "--object-bits",
+    "12"
+  ],
+  "artifacts": {
+    "/replay/logs/standalone-kani-checked/GP-B-local_caller.000001.log": "5d5c92c99ead388e30423b8f1ac7021bc06a645804d7ddd80bdefb74342e72f3"
+  },
+  "attempt": 1,
+  "cwd": "/replay/results/standalone-kani-checked",
+  "elapsed_s": 3.009,
+  "ended_at": "2026-12-09T14:53:28.299413+00:00",
+  "exit_code": 0,
+  "inputs": {
+    "/replay/protocol/standalone622.py": "0ee2e65b6191c53537b366687ccbe6fd1e52eb4573a9a635e7299c2c590b326f",
+    "/replay/reference/standalone622.rs": "a7f5d488d6f4045bb6b1b8b74a17249a62686e3d3f364654a2e402f1c36c2b1c",
+    "/replay/results/standalone-kani-checked/GP.rs": "5f420b93c9bbb1b65ba6206c0b0c5c97cfb0e77f38c4ed2d871cd83a856d0db1",
+    "/work/kani/scripts/kani": "28a81c48fd72627ed2449993730636bc830abeffeaea4d85d9297b2ec4393af2",
+    "/work/kani/target/kani/bin/kani-compiler": "d2f87e2dc1cd6517fa66e1214896d2cca9b6a37e775f0747ac6e52132f162bb2",
+    "/work/kani/target/kani/bin/kani-driver": "06231f122ceb69df57195a4209220f99e04c4c4fea7506012c6c5de8b71e2bb5"
+  },
+  "log": "/replay/logs/standalone-kani-checked/GP-B-local_caller.000001.log",
+  "started_at": "2026-12-09T14:53:25.289486+00:00",
+  "status": "EXITED",
+  "tool_versions": {
+    "cbmc": "6.10.0 (cbmc-6.10.0)",
+    "kani": "kani 0.67.0",
+    "rustc": "rustc 1.95.0-nightly (db3e99bba 2026-02-04)\nbinary: rustc\ncommit-hash: db3e99bbab28c6ca778b13222becdea54533d908\ncommit-date: 2026-02-04\nhost: x86_64-unknown-linux-gnu\nrelease: 1.95.0-nightly\nLLVM version: 22.1.0"
+  },
+  "wall_budget_s": 600
+}

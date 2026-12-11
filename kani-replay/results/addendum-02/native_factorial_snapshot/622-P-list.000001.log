@@ -1,0 +1,40 @@
+$ cd /work/replay/pr622-upstream-pin/622-P
+$ /work/kani-upstream/scripts/kani list -Z function-contracts -Z mem-predicates -Z float-lib -Z c-ffi -Z loop-contracts -Z quantifiers -Z stubbing ./library --std --format json
+Kani Rust Verifier 0.67.0 (standalone)
+warning: /work/replay/pr622-upstream-pin/622-P/target/kani_verify_std/Cargo.toml: no edition set: defaulting to the 2015 edition while the latest is 2024
+    Updating crates.io index
+   Compiling proc-macro2 v1.0.107
+   Compiling version_check v0.9.5
+   Compiling unicode-ident v1.0.27
+   Compiling quote v1.0.47
+   Compiling proc-macro-error-attr v1.0.4
+   Compiling syn v1.0.109
+   Compiling proc-macro-error v1.0.4
+   Compiling safety v0.1.0 (/work/replay/pr622-upstream-pin/622-P/library/contracts/safety)
+   Compiling syn v2.0.119
+   Compiling compiler_builtins v0.1.160 (/work/replay/pr622-upstream-pin/622-P/library/compiler-builtins/compiler-builtins)
+   Compiling libc v0.2.177
+   Compiling object v0.37.3
+   Compiling std v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/std)
+   Compiling core v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/core)
+   Compiling rustc-std-workspace-core v1.99.0 (/work/replay/pr622-upstream-pin/622-P/library/rustc-std-workspace-core)
+   Compiling alloc v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/alloc)
+   Compiling unwind v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/unwind)
+   Compiling memchr v2.7.6
+   Compiling rustc-std-workspace-alloc v1.99.0 (/work/replay/pr622-upstream-pin/622-P/library/rustc-std-workspace-alloc)
+   Compiling gimli v0.32.3
+   Compiling adler2 v2.0.1
+   Compiling miniz_oxide v0.8.9
+   Compiling addr2line v0.25.1
+   Compiling hashbrown v0.16.1
+   Compiling std_detect v0.1.5 (/work/replay/pr622-upstream-pin/622-P/library/std_detect)
+   Compiling panic_unwind v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/panic_unwind)
+   Compiling panic_abort v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/panic_abort)
+   Compiling rustc-demangle v0.1.26
+   Compiling cfg-if v1.0.4
+   Compiling rustc-std-workspace-std v1.99.0 (/work/replay/pr622-upstream-pin/622-P/library/rustc-std-workspace-std)
+   Compiling rustc-literal-escaper v0.0.5
+   Compiling proc_macro v0.0.0 (/work/replay/pr622-upstream-pin/622-P/library/proc_macro)
+   Compiling dummy v0.1.0 (/work/replay/pr622-upstream-pin/622-P/target/kani_verify_std)
+
+[replay exit=-9 timeout=True]

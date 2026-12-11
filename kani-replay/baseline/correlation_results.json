@@ -1,0 +1,34 @@
+{
+  "configurations": 216000,
+  "worlds": 2097152,
+  "claims": 1296000,
+  "mismatches": 0,
+  "fiber_compositions": 3375,
+  "interval_loses_certainty_configurations": 16849,
+  "interval_adds_possibility_configurations": 4944,
+  "counterexample": {
+    "footprints": [
+      1,
+      1
+    ],
+    "loss_families": [
+      [
+        0
+      ],
+      [
+        1,
+        2
+      ]
+    ],
+    "exact_certain": [
+      0
+    ],
+    "exact_possible": [
+      0
+    ],
+    "interval_possible": [
+      0,
+      1
+    ]
+  }
+}

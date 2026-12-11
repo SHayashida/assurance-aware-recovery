@@ -1,0 +1,1181 @@
+{
+  "csv_sha256": "51e1d485d8389ad9a34f9c18d33bda05ffb4e7f9723fc9b6448b1072722604d3",
+  "local_inputs": [
+    [
+      0,
+      1
+    ],
+    [
+      3,
+      8
+    ]
+  ],
+  "local_post_evidence_scope": "two synthetic inputs only",
+  "logs": {
+    "logs/standalone-kani-checked/D-A-local_caller.000001.log": "2fde520fb2e73b92a8ffb7615815fbb1f06cfd0332213a231cd3538e09bc5a1b",
+    "logs/standalone-kani-checked/D-B-local_caller.000001.log": "e3f29937255526bcb123a934fc1b7ce5a171bc8adfa9d994f8714ae81fbe6a2a",
+    "logs/standalone-kani-checked/DE-A-local_caller.000001.log": "a950177a3af73bb16ba235e3d313eb0d0dad3f12b9b82ed3c6af33caa3f5bb6b",
+    "logs/standalone-kani-checked/DE-B-local_caller.000001.log": "0c168d68f00f29f1baa80067377bbd0ceaabd22e3af1ea114abdbbd45364c74a",
+    "logs/standalone-kani-checked/DE-old-A-local_caller.000001.log": "2c6a6738fb57dfd00365354efaad056fda36e232038a9198ae21125ffd1d5972",
+    "logs/standalone-kani-checked/DE-old-B-local_caller.000001.log": "9f56fb7dd46626b9a0cf4c1bb92c9794fcf13fdc56ed53b38b51cde2b57b7655",
+    "logs/standalone-kani-checked/DP-A-local_caller.000001.log": "dfd4229aad628d3689652937a6ee1d4e88049fb831cdccb5c823f9b92eee71a7",
+    "logs/standalone-kani-checked/DP-B-local_caller.000001.log": "52697eb840bc564fe75c5e96a87e03054b930e16bd5e93a58722cf65ca6fcd52",
+    "logs/standalone-kani-checked/E-A-local_caller.000001.log": "5350fe8e7a26e26f416e210c4ac8e81c8e9b2c9d3858bd1a5d4f16bb6960edbb",
+    "logs/standalone-kani-checked/E-B-local_caller.000001.log": "99e011bf4cb6e95244a25f4a737174d44e8612b3e148957838982a92735b995e",
+    "logs/standalone-kani-checked/G-A-local_caller.000001.log": "186cffb11e346ea81acc6da40fa8dda90f63280e91f43f9835dd09193ac0c0d2",
+    "logs/standalone-kani-checked/G-B-local_caller.000001.log": "0003791d4f3655e850113cf5f193f1ebde104479b26cc35e0835025873074a0d",
+    "logs/standalone-kani-checked/GE-A-local_caller.000001.log": "5324ae4170c86ed0e62e34aa51cadd86fdee4818fe09aa3f2e2184b0f8f0948a",
+    "logs/standalone-kani-checked/GE-B-local_caller.000001.log": "b0fde5ce91bad6d48bf7273e91c8c1a62ed69e27334b0759c46392caf97d57cd",
+    "logs/standalone-kani-checked/GP-A-local_caller.000001.log": "ec192e52845f73a84b7b700b99a9b964995068682f649f3993ccc9d4dfee515f",
+    "logs/standalone-kani-checked/GP-B-local_caller.000001.log": "5d5c92c99ead388e30423b8f1ac7021bc06a645804d7ddd80bdefb74342e72f3",
+    "logs/standalone-kani-checked/GP-B-reference_full_nonunit.000001.log": "66eb953c1506ded61d6ec4fd1cd5b1c32182d5a4e93616d3901f62a702041b79",
+    "logs/standalone-kani-checked/GP-B-reference_small.000001.log": "41972a4c95872cae8fa64fc70895857b2c95cec085328cb3b0301bb6418c3ac2",
+    "logs/standalone-kani-checked/GP-B-reference_unit.000001.log": "97e5841447e72059456c50fd24c2b34542e94d96b4ae9a6e1a450bb0d01a8ac0",
+    "logs/standalone-kani-checked/GPE-A-local_caller.000001.log": "f82d70125400e6df43e389a2920bd21a6bdfba57b51e4f4e41fa5e5e0eccf115",
+    "logs/standalone-kani-checked/GPE-B-local_caller.000001.log": "03d2b13e632ec76e616d8b460d046ef501c959c49e277755df369ff006b3558f",
+    "logs/standalone-kani-checked/O-A-local_caller.000001.log": "f4c937fbd33a450fe2494c2113993854175b1e23834b255c16579e43288a803a",
+    "logs/standalone-kani-checked/O-B-local_caller.000001.log": "27e6f17966ac3a4dbadaf3226b0c464ef515857b8cb2366ba737fc211d1f9098",
+    "logs/standalone-kani-checked/P-A-local_caller.000001.log": "ba3c3a3226006e7bf75eaaf0de573e97f0ca0eef0cacb062c1ae6b9f6991dae2",
+    "logs/standalone-kani-checked/P-B-local_caller.000001.log": "08b1808948111bcf6665866ec3b473fc537d4db5323987ee5402d240257102b8",
+    "logs/standalone-kani-checked/PE-A-local_caller.000001.log": "302316cbeabaf27118bbd2e536414d2f45a589c2400d065bcef15115e7d1da00",
+    "logs/standalone-kani-checked/PE-B-local_caller.000001.log": "e455d3651585ec93e82ca217f2b704ea3a23d9c97ed7380fdd8d6f0a527c58e6"
+  },
+  "modes": {
+    "A": {
+      "candidates": {
+        "D": {
+          "edits": [
+            "D"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "DE": {
+          "edits": [
+            "D",
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "PROVED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "PROVED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "DE-old": {
+          "edits": [
+            "D",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "UNKNOWN",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "UNKNOWN",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "FAIL"
+        },
+        "DP": {
+          "edits": [
+            "D",
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "E": {
+          "edits": [
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "PROVED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "PROVED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "FAIL"
+        },
+        "G": {
+          "edits": [
+            "G"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "GE": {
+          "edits": [
+            "G",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "UNKNOWN",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "UNKNOWN",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "FAIL"
+        },
+        "GP": {
+          "edits": [
+            "G",
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "GPE": {
+          "edits": [
+            "G",
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "PROVED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "PROVED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "O": {
+          "edits": [],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "FAIL"
+        },
+        "P": {
+          "edits": [
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "FAIL"
+        },
+        "PE": {
+          "edits": [
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "PROVED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "PROVED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "FAIL"
+        }
+      },
+      "complete_local_pool": true,
+      "evidence_aware": {
+        "bounded": true,
+        "certain_ids": [
+          "G",
+          "GPE"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "GPE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [],
+            "loss_upper": [
+              "independent_full_width_evidence"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "GP"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "DP"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "DE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "ref_no_overadmit"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "ref_no_overadmit"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "D"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "D",
+          "DE",
+          "DP",
+          "G",
+          "GP",
+          "GPE"
+        ]
+      },
+      "raw_minima_evidence_aware": {
+        "bounded": true,
+        "certain_ids": [
+          "G"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "D"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "D",
+          "G"
+        ]
+      },
+      "raw_minima_semantic": {
+        "bounded": false,
+        "certain_ids": [
+          "G"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "G"
+        ]
+      },
+      "raw_minimal_known_pass_ids": [
+        "D",
+        "G"
+      ],
+      "semantic": {
+        "bounded": false,
+        "certain_ids": [
+          "G",
+          "GP",
+          "GPE"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "GP",
+              "GPE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [],
+            "loss_upper": []
+          },
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "G",
+          "GP",
+          "GPE"
+        ]
+      }
+    },
+    "B": {
+      "candidates": {
+        "D": {
+          "edits": [
+            "D"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "DE": {
+          "edits": [
+            "D",
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "DE-old": {
+          "edits": [
+            "D",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "DP": {
+          "edits": [
+            "D",
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "REFUTED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "E": {
+          "edits": [
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "G": {
+          "edits": [
+            "G"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "GE": {
+          "edits": [
+            "G",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "GP": {
+          "edits": [
+            "G",
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "GPE": {
+          "edits": [
+            "G",
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "PROVED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "O": {
+          "edits": [],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "REFUTED"
+          },
+          "verdict": "PASS"
+        },
+        "P": {
+          "edits": [
+            "P"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        },
+        "PE": {
+          "edits": [
+            "P",
+            "E"
+          ],
+          "evidence_policy": {
+            "independent_full_width_evidence": "UNKNOWN",
+            "local_post_check": "REFUTED",
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "local_post_evidence": "REFUTED",
+          "semantics": {
+            "ref_domain": "REFUTED",
+            "ref_no_overadmit": "PROVED",
+            "ref_post_defined": "PROVED",
+            "ref_post_entailment": "PROVED",
+            "ref_post_nonempty": "PROVED"
+          },
+          "verdict": "PASS"
+        }
+      },
+      "complete_local_pool": true,
+      "evidence_aware": {
+        "bounded": true,
+        "certain_ids": [
+          "G",
+          "O"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "O"
+            ],
+            "footprint": [],
+            "loss_lower": [
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "P",
+              "PE"
+            ],
+            "footprint": [
+              "postcondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_domain"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_domain"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "E"
+            ],
+            "footprint": [
+              "postcondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "GP",
+              "GPE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "DE",
+              "DP"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "DE-old"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "GE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "D"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_no_overadmit",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "local_post_check",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "D",
+          "DE",
+          "DE-old",
+          "DP",
+          "E",
+          "G",
+          "GE",
+          "GP",
+          "GPE",
+          "O",
+          "P",
+          "PE"
+        ]
+      },
+      "raw_minima_evidence_aware": {
+        "bounded": true,
+        "certain_ids": [
+          "O"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "O"
+            ],
+            "footprint": [],
+            "loss_lower": [
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "independent_full_width_evidence",
+              "local_post_check",
+              "ref_domain",
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "O"
+        ]
+      },
+      "raw_minima_semantic": {
+        "bounded": false,
+        "certain_ids": [
+          "O"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "O"
+            ],
+            "footprint": [],
+            "loss_lower": [
+              "ref_domain",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "ref_domain",
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "O"
+        ]
+      },
+      "raw_minimal_known_pass_ids": [
+        "O"
+      ],
+      "semantic": {
+        "bounded": false,
+        "certain_ids": [
+          "G",
+          "GP",
+          "GPE",
+          "O",
+          "P",
+          "PE"
+        ],
+        "labels_by_bounds": [
+          {
+            "candidate_ids": [
+              "O"
+            ],
+            "footprint": [],
+            "loss_lower": [
+              "ref_domain",
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "ref_domain",
+              "ref_post_nonempty"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "P",
+              "PE"
+            ],
+            "footprint": [
+              "postcondition"
+            ],
+            "loss_lower": [
+              "ref_domain"
+            ],
+            "loss_upper": [
+              "ref_domain"
+            ]
+          },
+          {
+            "candidate_ids": [
+              "GP",
+              "GPE"
+            ],
+            "footprint": [
+              "postcondition",
+              "precondition"
+            ],
+            "loss_lower": [],
+            "loss_upper": []
+          },
+          {
+            "candidate_ids": [
+              "G"
+            ],
+            "footprint": [
+              "precondition"
+            ],
+            "loss_lower": [
+              "ref_post_nonempty"
+            ],
+            "loss_upper": [
+              "ref_post_nonempty"
+            ]
+          }
+        ],
+        "possible_upper_ids": [
+          "G",
+          "GP",
+          "GPE",
+          "O",
+          "P",
+          "PE"
+        ]
+      }
+    }
+  },
+  "reference_proof_scope": {
+    "reference_full_nonunit": "TIMEOUT",
+    "reference_small": "PASS",
+    "reference_unit": "PASS"
+  },
+  "scope": "synthetic caller of an extracted Rust function; excluded from upstream frontier",
+  "source": "frozen PR #622 contract clauses and extracted unchanged helper body"
+}

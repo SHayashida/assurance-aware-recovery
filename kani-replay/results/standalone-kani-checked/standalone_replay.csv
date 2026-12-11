@@ -1,0 +1,28 @@
+variant,mode,harness,verdict,reason,elapsed_s,exit_code,assertion_status,cover_statuses,failed_property_ids,unwind_status,log_sha256
+GP,B,reference_unit,PASS,successful exact harness with checked properties,2.805,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,97e5841447e72059456c50fd24c2b34542e94d96b4ae9a6e1a450bb0d01a8ac0
+GP,B,reference_small,PASS,successful exact harness with checked properties,3.144,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,41972a4c95872cae8fa64fc70895857b2c95cec085328cb3b0301bb6418c3ac2
+GP,B,reference_full_nonunit,TIMEOUT,wall or solver limit,600.008,-9,,,,UNKNOWN,66eb953c1506ded61d6ec4fd1cd5b1c32182d5a4e93616d3901f62a702041b79
+O,A,local_caller,FAIL,reported property counterexample,2.943,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.2,UNKNOWN,f4c937fbd33a450fe2494c2113993854175b1e23834b255c16579e43288a803a
+O,B,local_caller,PASS,successful exact harness with checked properties,2.633,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,27e6f17966ac3a4dbadaf3226b0c464ef515857b8cb2366ba737fc211d1f9098
+G,A,local_caller,PASS,successful exact harness with checked properties,2.808,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,186cffb11e346ea81acc6da40fa8dda90f63280e91f43f9835dd09193ac0c0d2
+G,B,local_caller,PASS,successful exact harness with checked properties,2.66,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,0003791d4f3655e850113cf5f193f1ebde104479b26cc35e0835025873074a0d
+P,A,local_caller,FAIL,reported property counterexample,2.789,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.2,UNKNOWN,ba3c3a3226006e7bf75eaaf0de573e97f0ca0eef0cacb062c1ae6b9f6991dae2
+P,B,local_caller,PASS,successful exact harness with checked properties,3.132,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,08b1808948111bcf6665866ec3b473fc537d4db5323987ee5402d240257102b8
+GP,A,local_caller,PASS,successful exact harness with checked properties,3.236,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,ec192e52845f73a84b7b700b99a9b964995068682f649f3993ccc9d4dfee515f
+GP,B,local_caller,PASS,successful exact harness with checked properties,3.009,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,5d5c92c99ead388e30423b8f1ac7021bc06a645804d7ddd80bdefb74342e72f3
+E,A,local_caller,FAIL,reported property counterexample,3.608,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.2,UNKNOWN,5350fe8e7a26e26f416e210c4ac8e81c8e9b2c9d3858bd1a5d4f16bb6960edbb
+E,B,local_caller,PASS,successful exact harness with checked properties,3.023,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,99e011bf4cb6e95244a25f4a737174d44e8612b3e148957838982a92735b995e
+GE,A,local_caller,FAIL,reported property counterexample,3.439,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.5,UNKNOWN,5324ae4170c86ed0e62e34aa51cadd86fdee4818fe09aa3f2e2184b0f8f0948a
+GE,B,local_caller,PASS,successful exact harness with checked properties,3.202,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,b0fde5ce91bad6d48bf7273e91c8c1a62ed69e27334b0759c46392caf97d57cd
+PE,A,local_caller,FAIL,reported property counterexample,3.606,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.2,UNKNOWN,302316cbeabaf27118bbd2e536414d2f45a589c2400d065bcef15115e7d1da00
+PE,B,local_caller,PASS,successful exact harness with checked properties,3.094,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,e455d3651585ec93e82ca217f2b704ea3a23d9c97ed7380fdd8d6f0a527c58e6
+GPE,A,local_caller,PASS,successful exact harness with checked properties,3.733,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,f82d70125400e6df43e389a2920bd21a6bdfba57b51e4f4e41fa5e5e0eccf115
+GPE,B,local_caller,PASS,successful exact harness with checked properties,3.215,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,03d2b13e632ec76e616d8b460d046ef501c959c49e277755df369ff006b3558f
+D,A,local_caller,PASS,successful exact harness with checked properties,3.146,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,2fde520fb2e73b92a8ffb7615815fbb1f06cfd0332213a231cd3538e09bc5a1b
+D,B,local_caller,PASS,successful exact harness with checked properties,2.935,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,e3f29937255526bcb123a934fc1b7ce5a171bc8adfa9d994f8714ae81fbe6a2a
+DP,A,local_caller,PASS,successful exact harness with checked properties,3.283,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,dfd4229aad628d3689652937a6ee1d4e88049fb831cdccb5c823f9b92eee71a7
+DP,B,local_caller,PASS,successful exact harness with checked properties,2.811,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,52697eb840bc564fe75c5e96a87e03054b930e16bd5e93a58722cf65ca6fcd52
+DE-old,A,local_caller,FAIL,reported property counterexample,3.034,1,SUCCESS,SATISFIED|UNSATISFIABLE,mod_inv::{closure#3}.assertion.3,UNKNOWN,2c6a6738fb57dfd00365354efaad056fda36e232038a9198ae21125ffd1d5972
+DE-old,B,local_caller,PASS,successful exact harness with checked properties,2.916,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,9f56fb7dd46626b9a0cf4c1bb92c9794fcf13fdc56ed53b38b51cde2b57b7655
+DE,A,local_caller,PASS,successful exact harness with checked properties,3.26,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,a950177a3af73bb16ba235e3d313eb0d0dad3f12b9b82ed3c6af33caa3f5bb6b
+DE,B,local_caller,PASS,successful exact harness with checked properties,3.165,0,SUCCESS,SATISFIED|SATISFIED,,NO_UNWIND_PROPERTY_EMITTED,0c168d68f00f29f1baa80067377bbd0ceaabd22e3af1ea114abdbbd45364c74a

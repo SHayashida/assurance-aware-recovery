@@ -1,0 +1,165 @@
+{
+  "version": "4.13.3.0",
+  "queries": [
+    {
+      "case": "622",
+      "name": "old rejects documented reachable call",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const x Int)(declare-const m Int)(declare-const y Int)\n(assert (and (= x 0) (= m 1) (= (mod x 2) 0)))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun m () Int\n    1)\n  (define-fun x () Int\n    0)\n  (define-fun y () Int\n    0)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "622",
+      "name": "guard rejects that call",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const x Int)(declare-const m Int)(declare-const y Int)\n(assert (and (= x 0) (= m 1) (not (or (= m 1) (distinct (mod x 2) 0)))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "622",
+      "name": "old post impossible at modulus one",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const x Int)(declare-const m Int)(declare-const y Int)\n(assert (and (= m 1) (= (mod (* x y) m) 1)))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "622",
+      "name": "new post can fail at modulus one",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const x Int)(declare-const m Int)(declare-const y Int)\n(assert (and (= m 1) (distinct (mod (* x y) m) (mod 1 m))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "622",
+      "name": "blanket admission includes even noninvertible example",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const x Int)(declare-const m Int)(declare-const y Int)\n(assert (and (= x 0) (= m 2) (not (= (mod (* x y) m) (mod 1 m)))))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun x () Int\n    0)\n  (define-fun m () Int\n    2)\n  (define-fun y () Int\n    0)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "622",
+      "name": "even integer equals one",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const t Int)\n(assert (= (* 2 t) 1))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "625",
+      "name": "old rejects safe zero-offset case",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (and (or z t a) (not (or t a))))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun z () Bool\n    true)\n  (define-fun t () Bool\n    false)\n  (define-fun a () Bool\n    false)\n  (define-fun r () Bool\n    false)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "625",
+      "name": "guard excludes reference domain",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (and (or z t a) (not (or z t a))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "625",
+      "name": "blanket admits outside reference domain",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (not (or z t a)))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun z () Bool\n    false)\n  (define-fun t () Bool\n    false)\n  (define-fun a () Bool\n    false)\n  (define-fun r () Bool\n    false)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "625",
+      "name": "guarded pre with old post undefined on admitted allocationless case",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (and (or z t a) (not t) (not a)))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun z () Bool\n    true)\n  (define-fun t () Bool\n    false)\n  (define-fun a () Bool\n    false)\n  (define-fun r () Bool\n    false)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "625",
+      "name": "guarded post undefined on reference domain",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (and (or z t a) (not z) (not t) (not a)))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "625",
+      "name": "dropped post permits forbidden result",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const z Bool)(declare-const t Bool)(declare-const a Bool)(declare-const r Bool)\n(assert (and (or z t a) (not (or z t r))))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun z () Bool\n    false)\n  (define-fun t () Bool\n    false)\n  (define-fun a () Bool\n    true)\n  (define-fun r () Bool\n    false)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "627",
+      "name": "old contract evaluation undefined",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const n Int)(declare-const r Int)(declare-const valid Bool)\n(assert (and (>= n 0) (>= r 0) (= n r) (not valid)))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun r () Int\n    0)\n  (define-fun valid () Bool\n    false)\n  (define-fun n () Int\n    0)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "627",
+      "name": "metadata equality violates reference",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const n Int)(declare-const r Int)(declare-const valid Bool)\n(assert (and (>= n 0) (>= r 0) (= n r) (distinct n r)))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "627",
+      "name": "deleted post permits wrong metadata",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const n Int)(declare-const r Int)(declare-const valid Bool)\n(assert (and (>= n 0) (>= r 0) (distinct n r)))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun n () Int\n    0)\n  (define-fun r () Int\n    1)\n  (define-fun valid () Bool\n    false)\n)",
+      "status": "sat"
+    },
+    {
+      "case": "Trend",
+      "name": "original",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const s Int)\n(assert (and (distinct s 0) (not (> s 0))))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun s () Int\n    (- 1))\n)",
+      "status": "sat"
+    },
+    {
+      "case": "Trend",
+      "name": "caller-strengthening-local",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const s Int)\n(assert (and (> s 0) (not (> s 0))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "Trend",
+      "name": "caller-strengthening-client",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const s Int)\n(assert (and (distinct s 0) (not (> s 0))))\n(check-sat)\n(get-model)\n",
+      "expected": "sat",
+      "output": "sat\n(\n  (define-fun s () Int\n    (- 1))\n)",
+      "status": "sat"
+    },
+    {
+      "case": "Trend",
+      "name": "callee-weakening",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const s Int)\n(assert (and (distinct s 0) (not (distinct s 0))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    },
+    {
+      "case": "Trend",
+      "name": "guarded-implementation",
+      "smtlib": "(set-option :timeout 5000)\n(declare-const s Int)\n(assert (and (distinct s 0) (not (or (< s 0) (> s 0)))))\n(check-sat)\n",
+      "expected": "unsat",
+      "output": "unsat",
+      "status": "unsat"
+    }
+  ]
+}
